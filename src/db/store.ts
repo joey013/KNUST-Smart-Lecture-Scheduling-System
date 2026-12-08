@@ -1,17 +1,19 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
- * 
- * KNUST Smart Class Scheduling System - Relational State & Data Store
- * Provides full relational persistence, conflict-validated mutations,
- * audit logging, and reactive subscriptions.
+ *
+ * KNUST Smart Class Scheduling System - Authenticated Client Store
+ * Keeps bearer session tokens strictly in JS memory (never localStorage/sessionStorage),
+ * receives server-scoped schedule data per authenticated Session ID,
+ * and sends conflict-validated mutations to the Express API.
  */
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Classroom,
   ConflictCheckResult,
   Course,
+  CsvColumnMapping,
   DayOfWeek,
   Department,
   LectureSession,
@@ -21,19 +23,7 @@ import {
   StudentGroup,
   UserRole
 } from '../types';
-import {
-  INITIAL_AUDIT_HISTORY,
-  INITIAL_CLASSROOMS,
-  INITIAL_COURSES,
-  INITIAL_DEPARTMENTS,
-  INITIAL_LECTURE_SESSIONS,
-  INITIAL_LECTURERS,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_STUDENT_GROUPS
-} from './initialData';
-import { detectConflicts, SchedulingContext } from '../services/schedulingEngine';
-
-const STORAGE_KEY = 'knust_scheduling_store_v1';
+import { SchedulingContext } from '../services/schedulingEngine';
 
 export interface AppStoreData {
   departments: Department[];
@@ -46,62 +36,62 @@ export interface AppStoreData {
   auditHistory: SchedulingHistoryRecord[];
 }
 
-function loadInitialState(): AppStoreData {
-  if (typeof window === 'undefined') {
-    return {
-      departments: INITIAL_DEPARTMENTS,
-      studentGroups: INITIAL_STUDENT_GROUPS,
-      courses: INITIAL_COURSES,
-      lecturers: INITIAL_LECTURERS,
-      classrooms: INITIAL_CLASSROOMS,
-      lectureSessions: INITIAL_LECTURE_SESSIONS,
-      notifications: INITIAL_NOTIFICATIONS,
-      auditHistory: INITIAL_AUDIT_HISTORY
-    };
-  }
-
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed.departments && parsed.lectureSessions && parsed.classrooms) {
-        return parsed;
-      }
-    }
-  } catch {
-    console.warn('Failed to parse cached KNUST scheduling data from localStorage. Falling back to fresh sample data.');
-  }
-
-  return {
-    departments: INITIAL_DEPARTMENTS,
-    studentGroups: INITIAL_STUDENT_GROUPS,
-    courses: INITIAL_COURSES,
-    lecturers: INITIAL_LECTURERS,
-    classrooms: INITIAL_CLASSROOMS,
-    lectureSessions: INITIAL_LECTURE_SESSIONS,
-    notifications: INITIAL_NOTIFICATIONS,
-    auditHistory: INITIAL_AUDIT_HISTORY
-  };
+export interface AuthUser {
+  role: UserRole;
+  entityId: string;
+  displayName: string;
+  departmentId?: string;
+  sessionIdHint?: string;
 }
 
-class KNUSTStore {
-  private data: AppStoreData;
-  private listeners: Set<() => void> = new Set();
+export interface SessionIdRecord {
+  entityId: string;
+  role: 'STUDENT' | 'LECTURER';
+  code: string;
+  departmentId: string;
+  sessionId: string;
+  createdAt: string;
+  rotatedAt?: string;
+}
 
-  constructor() {
-    this.data = loadInitialState();
-  }
+export interface ClassroomAvailabilityResponse {
+  availableClassrooms: Array<{
+    classroom: Classroom;
+    fitsCapacity: boolean;
+    excessSeats: number;
+  }>;
+  occupiedClassrooms: Array<{
+    classroom: Classroom;
+    occupiedBy: {
+      id?: string;
+      day: DayOfWeek;
+      startTime: string;
+      endTime: string;
+      classroomId: string;
+    };
+    courseCodes: string[];
+    lecturerName: string;
+  }>;
+}
 
-  private persist() {
-    if (typeof window !== 'undefined') {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
-      } catch (e) {
-        console.error('Failed to persist store to localStorage', e);
-      }
-    }
-    this.notify();
-  }
+const EMPTY_DATA: AppStoreData = {
+  departments: [],
+  studentGroups: [],
+  courses: [],
+  lecturers: [],
+  classrooms: [],
+  lectureSessions: [],
+  notifications: [],
+  auditHistory: []
+};
+
+class KNUSTClientStore {
+  private token: string | null = null;
+  private user: AuthUser | null = null;
+  private data: AppStoreData = EMPTY_DATA;
+  private adminConfigured: boolean | null = null;
+  private isLoading = false;
+  private listeners = new Set<() => void>();
 
   private notify() {
     for (const listener of this.listeners) {
@@ -116,8 +106,14 @@ class KNUSTStore {
     };
   }
 
-  public getData(): AppStoreData {
-    return this.data;
+  public getSnapshot() {
+    return {
+      user: this.user,
+      isAuthenticated: Boolean(this.token && this.user),
+      adminConfigured: this.adminConfigured,
+      isLoading: this.isLoading,
+      data: this.data
+    };
   }
 
   public getContext(): SchedulingContext {
@@ -131,287 +127,226 @@ class KNUSTStore {
     };
   }
 
-  public resetToSampleData() {
-    this.data = {
-      departments: [...INITIAL_DEPARTMENTS],
-      studentGroups: [...INITIAL_STUDENT_GROUPS],
-      courses: [...INITIAL_COURSES],
-      lecturers: [...INITIAL_LECTURERS],
-      classrooms: [...INITIAL_CLASSROOMS],
-      lectureSessions: [...INITIAL_LECTURE_SESSIONS],
-      notifications: [...INITIAL_NOTIFICATIONS],
-      auditHistory: [...INITIAL_AUDIT_HISTORY]
+  private async apiFetch<T>(url: string, options: RequestInit = {}): Promise<{ ok: boolean; status: number; body: T }> {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      ...(options.headers as Record<string, string> | undefined)
     };
-    this.persist();
-  }
-
-  public importDatabaseJson(jsonString: string): { success: boolean; error?: string } {
-    try {
-      const parsed = JSON.parse(jsonString);
-      if (!parsed.lectureSessions || !parsed.classrooms || !parsed.departments) {
-        return { success: false, error: 'Invalid database backup JSON schema.' };
-      }
-      this.data = {
-        departments: parsed.departments || [],
-        studentGroups: parsed.studentGroups || [],
-        courses: parsed.courses || [],
-        lecturers: parsed.lecturers || [],
-        classrooms: parsed.classrooms || [],
-        lectureSessions: parsed.lectureSessions || [],
-        notifications: parsed.notifications || [],
-        auditHistory: parsed.auditHistory || []
-      };
-      this.persist();
-      return { success: true };
-    } catch {
-      return { success: false, error: 'Malformed JSON payload.' };
+    if (this.token) {
+      headers.Authorization = `Bearer ${this.token}`;
     }
+
+    const res = await fetch(url, { ...options, headers });
+    let body: T;
+    try {
+      body = (await res.json()) as T;
+    } catch {
+      body = {} as T;
+    }
+
+    if (res.status === 401 && this.token) {
+      this.token = null;
+      this.user = null;
+      this.data = EMPTY_DATA;
+      this.notify();
+    }
+
+    return { ok: res.ok, status: res.status, body };
   }
 
-  // --- CLASSROOM MANAGEMENT ---
-  public addClassroom(classroom: Omit<Classroom, 'id'>): Classroom {
-    const id = `room-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
-    const newRoom: Classroom = { ...classroom, id };
-    this.data.classrooms.push(newRoom);
-    this.persist();
-    return newRoom;
-  }
-
-  public updateClassroom(id: string, updates: Partial<Classroom>): boolean {
-    const idx = this.data.classrooms.findIndex(r => r.id === id);
-    if (idx === -1) return false;
-    this.data.classrooms[idx] = { ...this.data.classrooms[idx], ...updates };
-    this.persist();
+  public async fetchAuthStatus(): Promise<boolean> {
+    const res = await this.apiFetch<{ adminConfigured: boolean }>('/api/auth/status');
+    if (res.ok) {
+      this.adminConfigured = res.body.adminConfigured;
+      this.notify();
+      return res.body.adminConfigured;
+    }
     return true;
   }
 
-  public deleteClassroom(id: string): { success: boolean; error?: string } {
-    // Check if room is used by active scheduled sessions
-    const activeUse = this.data.lectureSessions.find(
-      s => s.classroomId === id && s.status !== 'CANCELLED'
-    );
-    if (activeUse) {
-      return {
-        success: false,
-        error: `Cannot delete classroom: It is currently assigned to an active lecture session.`
-      };
+  public async claimAdminPasscode(passcode: string): Promise<{ success: boolean; error?: string }> {
+    this.isLoading = true;
+    this.notify();
+    const res = await this.apiFetch<{ token?: string; user?: AuthUser; error?: string }>('/api/auth/admin/claim', {
+      method: 'POST',
+      body: JSON.stringify({ passcode })
+    });
+    if (!res.ok || !res.body.token || !res.body.user) {
+      this.isLoading = false;
+      this.notify();
+      return { success: false, error: res.body.error || 'Failed to configure administrator passcode.' };
     }
-    this.data.classrooms = this.data.classrooms.filter(r => r.id !== id);
-    this.persist();
+    this.token = res.body.token;
+    this.user = res.body.user;
+    this.adminConfigured = true;
+    await this.refreshBootstrap();
+    this.isLoading = false;
+    this.notify();
     return { success: true };
   }
 
-  // --- LECTURE SESSION CANCELLATION ---
-  public cancelLectureSession(
+  public async loginWithAdminPasscode(passcode: string): Promise<{ success: boolean; error?: string }> {
+    this.isLoading = true;
+    this.notify();
+    const res = await this.apiFetch<{ token?: string; user?: AuthUser; error?: string }>('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ mode: 'ADMIN', passcode })
+    });
+    if (!res.ok || !res.body.token || !res.body.user) {
+      this.isLoading = false;
+      this.notify();
+      return { success: false, error: res.body.error || 'Invalid administrator passcode.' };
+    }
+    this.token = res.body.token;
+    this.user = res.body.user;
+    await this.refreshBootstrap();
+    this.isLoading = false;
+    this.notify();
+    return { success: true };
+  }
+
+  public async loginWithSessionId(
     sessionId: string,
-    reason: string,
-    cancelledBy: { id: string; name: string; role: UserRole }
-  ): { success: boolean; error?: string } {
-    const sessionIndex = this.data.lectureSessions.findIndex(s => s.id === sessionId);
-    if (sessionIndex === -1) {
-      return { success: false, error: 'Lecture session not found.' };
+    mode: 'STUDENT' | 'LECTURER' | 'SESSION_ID' = 'SESSION_ID'
+  ): Promise<{ success: boolean; error?: string }> {
+    this.isLoading = true;
+    this.notify();
+    const res = await this.apiFetch<{ token?: string; user?: AuthUser; error?: string }>('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ mode, sessionId })
+    });
+    if (!res.ok || !res.body.token || !res.body.user) {
+      this.isLoading = false;
+      this.notify();
+      return { success: false, error: res.body.error || 'Invalid Session ID.' };
     }
-
-    const session = this.data.lectureSessions[sessionIndex];
-
-    // Permission check: Admin or the primary lecturer can cancel
-    if (cancelledBy.role !== 'ADMIN' && session.primaryLecturerId !== cancelledBy.id) {
-      return {
-        success: false,
-        error: 'Unauthorized: Lecturers can only cancel their own assigned lecture sessions.'
-      };
-    }
-
-    if (session.status === 'CANCELLED') {
-      return { success: false, error: 'Lecture session is already cancelled.' };
-    }
-
-    const updatedSession: LectureSession = {
-      ...session,
-      status: 'CANCELLED',
-      cancellationReason: reason,
-      cancelledAt: new Date().toISOString(),
-      cancelledByUserId: cancelledBy.id
-    };
-
-    this.data.lectureSessions[sessionIndex] = updatedSession;
-
-    // Room info & course codes for message
-    const room = this.data.classrooms.find(r => r.id === session.classroomId);
-    const courses = this.data.courses.filter(c => session.courseIds.includes(c.id));
-    const courseCodes = courses.map(c => c.code);
-
-    // Create Audit History
-    const historyEntry: SchedulingHistoryRecord = {
-      id: `hist-${Date.now()}`,
-      sessionId: session.id,
-      action: 'CANCELLED',
-      timestamp: new Date().toISOString(),
-      performedBy: cancelledBy,
-      details: `Cancelled ${courseCodes.join('/') || 'Lecture'} on ${session.day} ${session.startTime}-${session.endTime} (${room?.name || 'Room'}). Reason: ${reason}`,
-      previousState: { status: session.status },
-      newState: { status: 'CANCELLED', cancellationReason: reason }
-    };
-    this.data.auditHistory.unshift(historyEntry);
-
-    // Emit In-App Notification to enrolled student groups
-    const notif: NotificationItem = {
-      id: `notif-${Date.now()}`,
-      type: 'CANCELLATION',
-      title: `Lecture Cancelled: ${courseCodes.join(' / ')}`,
-      message: `${courseCodes.join(' / ')} scheduled on ${session.day} at ${session.startTime} - ${session.endTime} (${room?.name || 'Classroom'}) has been cancelled.`,
-      timestamp: new Date().toISOString(),
-      isRead: false,
-      relatedSessionId: session.id,
-      courseCodes,
-      targetDepartmentIds: courses.map(c => c.departmentId),
-      targetGroupIds: session.studentGroupIds,
-      authorName: cancelledBy.name,
-      authorRole: cancelledBy.role,
-      details: {
-        originalTime: `${session.day} ${session.startTime} - ${session.endTime}`,
-        originalRoom: room?.name || 'Room',
-        reason
-      }
-    };
-    this.data.notifications.unshift(notif);
-
-    this.persist();
+    this.token = res.body.token;
+    this.user = res.body.user;
+    await this.refreshBootstrap();
+    this.isLoading = false;
+    this.notify();
     return { success: true };
   }
 
-  // --- LECTURE SESSION RESCHEDULING ---
-  public rescheduleLectureSession(params: {
+  public async logout(): Promise<void> {
+    if (this.token) {
+      await this.apiFetch('/api/auth/logout', { method: 'POST' });
+    }
+    this.token = null;
+    this.user = null;
+    this.data = EMPTY_DATA;
+    this.notify();
+  }
+
+  public async refreshBootstrap(): Promise<boolean> {
+    if (!this.token) return false;
+    const res = await this.apiFetch<{ user?: AuthUser; data?: AppStoreData }>('/api/bootstrap');
+    if (res.ok && res.body.data) {
+      this.data = res.body.data;
+      if (res.body.user) this.user = res.body.user;
+      this.notify();
+      return true;
+    }
+    return false;
+  }
+
+  // --- LECTURER / ADMIN ROOM AVAILABILITY & CONFLICT PREVIEW ---
+
+  public async checkClassroomAvailability(params: {
+    day: DayOfWeek;
+    startTime: string;
+    endTime: string;
+    requiredCapacity: number;
+    excludeSessionId?: string;
+  }): Promise<{ success: boolean; result?: ClassroomAvailabilityResponse; error?: string }> {
+    const res = await this.apiFetch<ClassroomAvailabilityResponse & { error?: string }>('/api/availability/classrooms', {
+      method: 'POST',
+      body: JSON.stringify(params)
+    });
+    if (!res.ok) {
+      return { success: false, error: res.body.error || 'Failed to check classroom availability.' };
+    }
+    return { success: true, result: res.body };
+  }
+
+  public async validateRescheduleSlot(
+    sessionId: string,
+    params: { day: DayOfWeek; startTime: string; endTime: string; classroomId: string }
+  ): Promise<{ success: boolean; conflictResult?: ConflictCheckResult; error?: string }> {
+    const res = await this.apiFetch<ConflictCheckResult & { error?: string }>(
+      `/api/sessions/${encodeURIComponent(sessionId)}/validate-reschedule`,
+      {
+        method: 'POST',
+        body: JSON.stringify(params)
+      }
+    );
+    if (!res.ok) {
+      return { success: false, error: res.body.error || 'Conflict check failed.' };
+    }
+    return { success: true, conflictResult: res.body };
+  }
+
+  // --- SESSION MUTATIONS ---
+
+  public async cancelLectureSession(
+    sessionId: string,
+    reason: string
+  ): Promise<{ success: boolean; error?: string }> {
+    const res = await this.apiFetch<{ success?: boolean; data?: AppStoreData; error?: string }>(
+      `/api/sessions/${encodeURIComponent(sessionId)}/cancel`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ reason })
+      }
+    );
+    if (!res.ok) {
+      return { success: false, error: res.body.error || 'Failed to cancel lecture session.' };
+    }
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
+    }
+    return { success: true };
+  }
+
+  public async rescheduleLectureSession(params: {
     sessionId: string;
     newDay: DayOfWeek;
     newStartTime: string;
     newEndTime: string;
     newClassroomId: string;
     reason: string;
-    user: { id: string; name: string; role: UserRole };
-  }): { success: boolean; conflictResult?: ConflictCheckResult; error?: string } {
-    const sessionIndex = this.data.lectureSessions.findIndex(s => s.id === params.sessionId);
-    if (sessionIndex === -1) {
-      return { success: false, error: 'Lecture session not found.' };
-    }
-
-    const session = this.data.lectureSessions[sessionIndex];
-
-    // Authorization check
-    if (params.user.role !== 'ADMIN' && session.primaryLecturerId !== params.user.id) {
-      return {
-        success: false,
-        error: 'Unauthorized: Lecturers can only reschedule their own assigned lecture sessions.'
-      };
-    }
-
-    // Run strict conflict detection engine for the proposed new slot
-    const conflictResult = detectConflicts(
-      {
-        id: session.id,
-        day: params.newDay,
-        startTime: params.newStartTime,
-        endTime: params.newEndTime,
-        classroomId: params.newClassroomId,
-        primaryLecturerId: session.primaryLecturerId,
-        studentGroupIds: session.studentGroupIds,
-        courseIds: session.courseIds,
-        isMerged: session.isMerged,
-        mergedGroupId: session.mergedGroupId
-      },
-      this.getContext(),
-      session.id // Exclude self during validation
-    );
-
-    if (conflictResult.hasConflicts) {
-      return {
-        success: false,
-        conflictResult,
-        error: 'Cannot reschedule: Conflicts were detected with the proposed time or classroom.'
-      };
-    }
-
-    // Save previous state for history
-    const oldDay = session.originalDay || session.day;
-    const oldStartTime = session.originalStartTime || session.startTime;
-    const oldEndTime = session.originalEndTime || session.endTime;
-    const oldClassroomId = session.originalClassroomId || session.classroomId;
-
-    const oldRoom = this.data.classrooms.find(r => r.id === session.classroomId);
-    const newRoom = this.data.classrooms.find(r => r.id === params.newClassroomId);
-    const courses = this.data.courses.filter(c => session.courseIds.includes(c.id));
-    const courseCodes = courses.map(c => c.code);
-
-    const updatedSession: LectureSession = {
-      ...session,
-      day: params.newDay,
-      startTime: params.newStartTime,
-      endTime: params.newEndTime,
-      classroomId: params.newClassroomId,
-      status: 'RESCHEDULED',
-      originalDay: oldDay,
-      originalStartTime: oldStartTime,
-      originalEndTime: oldEndTime,
-      originalClassroomId: oldClassroomId,
-      rescheduledReason: params.reason,
-      rescheduledAt: new Date().toISOString()
-    };
-
-    this.data.lectureSessions[sessionIndex] = updatedSession;
-
-    // Add Audit History
-    const historyEntry: SchedulingHistoryRecord = {
-      id: `hist-${Date.now()}`,
-      sessionId: session.id,
-      action: 'RESCHEDULED',
-      timestamp: new Date().toISOString(),
-      performedBy: params.user,
-      details: `Rescheduled ${courseCodes.join('/')} from ${oldDay} ${oldStartTime}-${oldEndTime} (${oldRoom?.name}) to ${params.newDay} ${params.newStartTime}-${params.newEndTime} (${newRoom?.name}). Reason: ${params.reason}`,
-      previousState: {
-        day: session.day,
-        startTime: session.startTime,
-        endTime: session.endTime,
-        classroomId: session.classroomId
-      },
-      newState: {
-        day: params.newDay,
-        startTime: params.newStartTime,
-        endTime: params.newEndTime,
-        classroomId: params.newClassroomId
-      }
-    };
-    this.data.auditHistory.unshift(historyEntry);
-
-    // Emit In-App Notification
-    const notif: NotificationItem = {
-      id: `notif-${Date.now()}`,
-      type: 'RESCHEDULE',
-      title: `Lecture Rescheduled: ${courseCodes.join(' / ')}`,
-      message: `${courseCodes.join(' / ')} has been moved to ${params.newDay} at ${params.newStartTime} - ${params.newEndTime} in ${newRoom?.name || 'Classroom'}.`,
-      timestamp: new Date().toISOString(),
-      isRead: false,
-      relatedSessionId: session.id,
-      courseCodes,
-      targetDepartmentIds: courses.map(c => c.departmentId),
-      targetGroupIds: session.studentGroupIds,
-      authorName: params.user.name,
-      authorRole: params.user.role,
-      details: {
-        originalTime: `${oldDay} ${oldStartTime} - ${oldEndTime}`,
-        originalRoom: oldRoom?.name || 'Room',
-        newTime: `${params.newDay} ${params.newStartTime} - ${params.newEndTime}`,
-        newRoom: newRoom?.name || 'Room',
+  }): Promise<{ success: boolean; conflictResult?: ConflictCheckResult; error?: string }> {
+    const res = await this.apiFetch<{
+      success?: boolean;
+      data?: AppStoreData;
+      conflictResult?: ConflictCheckResult;
+      error?: string;
+    }>(`/api/sessions/${encodeURIComponent(params.sessionId)}/reschedule`, {
+      method: 'POST',
+      body: JSON.stringify({
+        newDay: params.newDay,
+        newStartTime: params.newStartTime,
+        newEndTime: params.newEndTime,
+        newClassroomId: params.newClassroomId,
         reason: params.reason
-      }
-    };
-    this.data.notifications.unshift(notif);
-
-    this.persist();
+      })
+    });
+    if (!res.ok) {
+      return {
+        success: false,
+        conflictResult: res.body.conflictResult,
+        error: res.body.error || 'Failed to reschedule lecture.'
+      };
+    }
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
+    }
     return { success: true };
   }
 
-  // --- CREATE NEW LECTURE / MERGED LECTURE ---
-  public createLectureSession(params: {
+  public async createLectureSession(params: {
     title?: string;
     day: DayOfWeek;
     startTime: string;
@@ -422,257 +357,223 @@ class KNUSTStore {
     studentGroupIds: string[];
     isMerged?: boolean;
     mergedTitle?: string;
-    user: { id: string; name: string; role: UserRole };
-  }): { success: boolean; session?: LectureSession; conflictResult?: ConflictCheckResult; error?: string } {
-    if (params.user.role !== 'ADMIN' && params.user.role !== 'LECTURER') {
-      return { success: false, error: 'Unauthorized to create lecture sessions.' };
-    }
-
-    const mergedGroupId = params.isMerged
-      ? `merged-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`
-      : undefined;
-
-    // Check conflicts
-    const conflictResult = detectConflicts(
-      {
-        day: params.day,
-        startTime: params.startTime,
-        endTime: params.endTime,
-        classroomId: params.classroomId,
-        primaryLecturerId: params.primaryLecturerId,
-        studentGroupIds: params.studentGroupIds,
-        courseIds: params.courseIds,
-        isMerged: params.isMerged,
-        mergedGroupId
-      },
-      this.getContext()
-    );
-
-    if (conflictResult.hasConflicts) {
+  }): Promise<{ success: boolean; session?: LectureSession; conflictResult?: ConflictCheckResult; error?: string }> {
+    const res = await this.apiFetch<{
+      success?: boolean;
+      session?: LectureSession;
+      data?: AppStoreData;
+      conflictResult?: ConflictCheckResult;
+      error?: string;
+    }>('/api/sessions', {
+      method: 'POST',
+      body: JSON.stringify(params)
+    });
+    if (!res.ok) {
       return {
         success: false,
-        conflictResult,
-        error: 'Scheduling conflict detected with existing lectures, room capacity, or times.'
+        conflictResult: res.body.conflictResult,
+        error: res.body.error || 'Failed to create lecture session.'
       };
     }
-
-    const newSession: LectureSession = {
-      id: `session-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-      title: params.title || params.mergedTitle,
-      day: params.day,
-      startTime: params.startTime,
-      endTime: params.endTime,
-      classroomId: params.classroomId,
-      primaryLecturerId: params.primaryLecturerId,
-      courseIds: params.courseIds,
-      studentGroupIds: params.studentGroupIds,
-      status: 'SCHEDULED',
-      isMerged: Boolean(params.isMerged),
-      mergedGroupId,
-      mergedTitle: params.mergedTitle,
-      academicYear: '2026/2027',
-      semester: 1
-    };
-
-    this.data.lectureSessions.push(newSession);
-
-    // Audit log
-    const courses = this.data.courses.filter(c => params.courseIds.includes(c.id));
-    const room = this.data.classrooms.find(r => r.id === params.classroomId);
-    this.data.auditHistory.unshift({
-      id: `hist-${Date.now()}`,
-      sessionId: newSession.id,
-      action: params.isMerged ? 'MERGED' : 'CREATED',
-      timestamp: new Date().toISOString(),
-      performedBy: params.user,
-      details: `Scheduled ${courses.map(c => c.code).join('/')} on ${params.day} ${params.startTime}-${params.endTime} in ${room?.name}${params.isMerged ? ' (Merged Class)' : ''}`
-    });
-
-    if (params.isMerged) {
-      this.data.notifications.unshift({
-        id: `notif-${Date.now()}`,
-        type: 'MERGED_CLASS',
-        title: `Merged Class Scheduled: ${courses.map(c => c.code).join(' / ')}`,
-        message: `${params.mergedTitle || 'Combined Lecture'} scheduled on ${params.day} ${params.startTime} - ${params.endTime} in ${room?.name}.`,
-        timestamp: new Date().toISOString(),
-        isRead: false,
-        relatedSessionId: newSession.id,
-        courseCodes: courses.map(c => c.code),
-        targetDepartmentIds: courses.map(c => c.departmentId),
-        targetGroupIds: params.studentGroupIds,
-        authorName: params.user.name,
-        authorRole: params.user.role
-      });
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
     }
-
-    this.persist();
-    return { success: true, session: newSession };
+    return { success: true, session: res.body.session };
   }
 
-  // --- MERGE EXISTING SESSIONS ---
-  public mergeExistingSessions(
-    sessionIds: string[],
-    selectedClassroomId: string,
-    mergedTitle: string,
-    user: { id: string; name: string; role: UserRole }
-  ): { success: boolean; mergedSession?: LectureSession; conflictResult?: ConflictCheckResult; error?: string } {
-    if (sessionIds.length < 2) {
-      return { success: false, error: 'Select at least 2 sessions to merge.' };
+  // --- CLASSROOMS (ADMIN) ---
+
+  public async addClassroom(classroom: Omit<Classroom, 'id'>): Promise<{ success: boolean; error?: string }> {
+    const res = await this.apiFetch<{ success?: boolean; data?: AppStoreData; error?: string }>('/api/classrooms', {
+      method: 'POST',
+      body: JSON.stringify(classroom)
+    });
+    if (!res.ok) return { success: false, error: res.body.error || 'Failed to add classroom.' };
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
     }
+    return { success: true };
+  }
 
-    const sessionsToMerge = this.data.lectureSessions.filter(s => sessionIds.includes(s.id));
-    if (sessionsToMerge.length !== sessionIds.length) {
-      return { success: false, error: 'One or more selected sessions could not be found.' };
-    }
-
-    // Base template from first session
-    const first = sessionsToMerge[0];
-    const combinedCourseIds = Array.from(new Set(sessionsToMerge.flatMap(s => s.courseIds)));
-    const combinedGroupIds = Array.from(new Set(sessionsToMerge.flatMap(s => s.studentGroupIds)));
-    const primaryLecturerId = first.primaryLecturerId;
-
-    const mergedGroupId = `merged-group-${Date.now()}`;
-
-    // Verify conflicts with new merged configuration
-    const conflictResult = detectConflicts(
+  public async updateClassroom(id: string, updates: Partial<Classroom>): Promise<{ success: boolean; error?: string }> {
+    const res = await this.apiFetch<{ success?: boolean; data?: AppStoreData; error?: string }>(
+      `/api/classrooms/${encodeURIComponent(id)}`,
       {
-        day: first.day,
-        startTime: first.startTime,
-        endTime: first.endTime,
-        classroomId: selectedClassroomId,
-        primaryLecturerId,
-        studentGroupIds: combinedGroupIds,
-        courseIds: combinedCourseIds,
-        isMerged: true,
-        mergedGroupId
-      },
-      this.getContext(),
-      first.id
+        method: 'PATCH',
+        body: JSON.stringify(updates)
+      }
     );
-
-    if (conflictResult.hasConflicts) {
-      return {
-        success: false,
-        conflictResult,
-        error: 'Failed to merge sessions due to conflict or insufficient room capacity.'
-      };
+    if (!res.ok) return { success: false, error: res.body.error || 'Failed to update classroom.' };
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
     }
+    return { success: true };
+  }
 
-    // Remove the old independent sessions and replace with 1 consolidated merged session
-    this.data.lectureSessions = this.data.lectureSessions.filter(s => !sessionIds.includes(s.id));
-
-    const mergedSession: LectureSession = {
-      id: `session-merged-${Date.now()}`,
-      title: mergedTitle,
-      day: first.day,
-      startTime: first.startTime,
-      endTime: first.endTime,
-      classroomId: selectedClassroomId,
-      primaryLecturerId,
-      courseIds: combinedCourseIds,
-      studentGroupIds: combinedGroupIds,
-      status: 'SCHEDULED',
-      isMerged: true,
-      mergedGroupId,
-      mergedTitle,
-      academicYear: first.academicYear,
-      semester: first.semester
-    };
-
-    this.data.lectureSessions.push(mergedSession);
-
-    const room = this.data.classrooms.find(r => r.id === selectedClassroomId);
-    const courses = this.data.courses.filter(c => combinedCourseIds.includes(c.id));
-
-    this.data.auditHistory.unshift({
-      id: `hist-${Date.now()}`,
-      sessionId: mergedSession.id,
-      action: 'MERGED',
-      timestamp: new Date().toISOString(),
-      performedBy: user,
-      details: `Merged ${sessionIds.length} sessions into "${mergedTitle}" (${courses.map(c => c.code).join('/')}) in ${room?.name}`
-    });
-
-    this.data.notifications.unshift({
-      id: `notif-${Date.now()}`,
-      type: 'MERGED_CLASS',
-      title: `New Merged Lecture: ${mergedTitle}`,
-      message: `${courses.map(c => c.code).join(' / ')} has been combined into a single merged session on ${first.day} ${first.startTime}-${first.endTime} in ${room?.name}.`,
-      timestamp: new Date().toISOString(),
-      isRead: false,
-      relatedSessionId: mergedSession.id,
-      courseCodes: courses.map(c => c.code),
-      targetDepartmentIds: courses.map(c => c.departmentId),
-      targetGroupIds: combinedGroupIds,
-      authorName: user.name,
-      authorRole: user.role
-    });
-
-    this.persist();
-    return { success: true, mergedSession };
+  public async deleteClassroom(id: string): Promise<{ success: boolean; error?: string }> {
+    const res = await this.apiFetch<{ success?: boolean; data?: AppStoreData; error?: string }>(
+      `/api/classrooms/${encodeURIComponent(id)}`,
+      { method: 'DELETE' }
+    );
+    if (!res.ok) return { success: false, error: res.body.error || 'Failed to delete classroom.' };
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
+    }
+    return { success: true };
   }
 
   // --- NOTIFICATIONS ---
-  public markNotificationAsRead(id: string) {
-    const notif = this.data.notifications.find(n => n.id === id);
-    if (notif) {
-      notif.isRead = true;
-      this.persist();
+
+  public async markNotificationAsRead(id: string) {
+    const res = await this.apiFetch<{ data?: AppStoreData }>(`/api/notifications/${encodeURIComponent(id)}/read`, {
+      method: 'POST'
+    });
+    if (res.ok && res.body.data) {
+      this.data = res.body.data;
+      this.notify();
     }
   }
 
-  public markAllNotificationsAsRead() {
-    this.data.notifications.forEach(n => {
-      n.isRead = true;
+  public async markAllNotificationsAsRead() {
+    const res = await this.apiFetch<{ data?: AppStoreData }>('/api/notifications/read-all', {
+      method: 'POST'
     });
-    this.persist();
+    if (res.ok && res.body.data) {
+      this.data = res.body.data;
+      this.notify();
+    }
   }
 
-  // --- BATCH IMPORT FROM CSV ---
-  public commitImportedSessions(newSessions: LectureSession[], user: { id: string; name: string; role: UserRole }) {
-    this.data.lectureSessions.push(...newSessions);
-    this.data.auditHistory.unshift({
-      id: `hist-${Date.now()}`,
-      sessionId: 'batch-import',
-      action: 'IMPORT',
-      timestamp: new Date().toISOString(),
-      performedBy: user,
-      details: `Successfully imported ${newSessions.length} lecture session records from timetable CSV.`
+  // --- ADMIN CSV IMPORT, RESET & SESSION ID DIRECTORY ---
+
+  public async commitCsvImport(params: {
+    csvText: string;
+    mapping?: CsvColumnMapping;
+    replaceExisting: boolean;
+  }): Promise<{ success: boolean; importedCount?: number; error?: string }> {
+    const res = await this.apiFetch<{
+      success?: boolean;
+      importedCount?: number;
+      data?: AppStoreData;
+      error?: string;
+    }>('/api/import/csv', {
+      method: 'POST',
+      body: JSON.stringify(params)
     });
-    this.persist();
+    if (!res.ok) return { success: false, error: res.body.error || 'CSV import failed.' };
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
+    }
+    return { success: true, importedCount: res.body.importedCount };
+  }
+
+  public async importOfficialDraft4(): Promise<{ success: boolean; importedCount?: number; error?: string }> {
+    const res = await this.apiFetch<{
+      success?: boolean;
+      importedCount?: number;
+      data?: AppStoreData;
+      error?: string;
+    }>('/api/import/draft4', { method: 'POST' });
+    if (!res.ok) return { success: false, error: res.body.error || 'Draft 4 import failed.' };
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
+    }
+    return { success: true, importedCount: res.body.importedCount };
+  }
+
+  public async resetToSampleData(): Promise<{ success: boolean; error?: string }> {
+    const res = await this.apiFetch<{ success?: boolean; data?: AppStoreData; error?: string }>('/api/reset', {
+      method: 'POST'
+    });
+    if (!res.ok) return { success: false, error: res.body.error || 'Reset failed.' };
+    if (res.body.data) {
+      this.data = res.body.data;
+      this.notify();
+    }
+    return { success: true };
+  }
+
+  public async fetchAdminSessionIds(): Promise<{
+    success: boolean;
+    students?: SessionIdRecord[];
+    lecturers?: SessionIdRecord[];
+    error?: string;
+  }> {
+    const res = await this.apiFetch<{
+      students?: SessionIdRecord[];
+      lecturers?: SessionIdRecord[];
+      error?: string;
+    }>('/api/admin/session-ids');
+    if (!res.ok) return { success: false, error: res.body.error || 'Failed to fetch Session IDs.' };
+    return {
+      success: true,
+      students: res.body.students || [],
+      lecturers: res.body.lecturers || []
+    };
+  }
+
+  public async rotateSessionId(
+    role: 'STUDENT' | 'LECTURER',
+    entityId: string
+  ): Promise<{ success: boolean; record?: SessionIdRecord; error?: string }> {
+    const res = await this.apiFetch<{
+      success?: boolean;
+      record?: SessionIdRecord;
+      error?: string;
+    }>('/api/admin/session-ids/rotate', {
+      method: 'POST',
+      body: JSON.stringify({ role, entityId })
+    });
+    if (!res.ok) return { success: false, error: res.body.error || 'Failed to rotate Session ID.' };
+    return { success: true, record: res.body.record };
   }
 }
 
-// Global Singleton Instance
-export const knustStore = new KNUSTStore();
+export const knustStore = new KNUSTClientStore();
 
-/**
- * Custom React Hook to consume store reactively
- */
 export function useKNUSTStore() {
-  const [data, setData] = useState<AppStoreData>(knustStore.getData());
+  const [snap, setSnap] = useState(() => knustStore.getSnapshot());
 
   useEffect(() => {
     const unsubscribe = knustStore.subscribe(() => {
-      setData({ ...knustStore.getData() });
+      setSnap(knustStore.getSnapshot());
     });
     return unsubscribe;
   }, []);
 
   return {
-    ...data,
+    ...snap.data,
+    user: snap.user,
+    isAuthenticated: snap.isAuthenticated,
+    adminConfigured: snap.adminConfigured,
+    isLoading: snap.isLoading,
     context: knustStore.getContext(),
-    addClassroom: knustStore.addClassroom.bind(knustStore),
-    updateClassroom: knustStore.updateClassroom.bind(knustStore),
-    deleteClassroom: knustStore.deleteClassroom.bind(knustStore),
+    fetchAuthStatus: knustStore.fetchAuthStatus.bind(knustStore),
+    claimAdminPasscode: knustStore.claimAdminPasscode.bind(knustStore),
+    loginWithAdminPasscode: knustStore.loginWithAdminPasscode.bind(knustStore),
+    loginWithSessionId: knustStore.loginWithSessionId.bind(knustStore),
+    logout: knustStore.logout.bind(knustStore),
+    refreshBootstrap: knustStore.refreshBootstrap.bind(knustStore),
+    checkClassroomAvailability: knustStore.checkClassroomAvailability.bind(knustStore),
+    validateRescheduleSlot: knustStore.validateRescheduleSlot.bind(knustStore),
     cancelLectureSession: knustStore.cancelLectureSession.bind(knustStore),
     rescheduleLectureSession: knustStore.rescheduleLectureSession.bind(knustStore),
     createLectureSession: knustStore.createLectureSession.bind(knustStore),
-    mergeExistingSessions: knustStore.mergeExistingSessions.bind(knustStore),
+    addClassroom: knustStore.addClassroom.bind(knustStore),
+    updateClassroom: knustStore.updateClassroom.bind(knustStore),
+    deleteClassroom: knustStore.deleteClassroom.bind(knustStore),
     markNotificationAsRead: knustStore.markNotificationAsRead.bind(knustStore),
     markAllNotificationsAsRead: knustStore.markAllNotificationsAsRead.bind(knustStore),
+    commitCsvImport: knustStore.commitCsvImport.bind(knustStore),
+    importOfficialDraft4: knustStore.importOfficialDraft4.bind(knustStore),
     resetToSampleData: knustStore.resetToSampleData.bind(knustStore),
-    importDatabaseJson: knustStore.importDatabaseJson.bind(knustStore),
-    commitImportedSessions: knustStore.commitImportedSessions.bind(knustStore)
+    fetchAdminSessionIds: knustStore.fetchAdminSessionIds.bind(knustStore),
+    rotateSessionId: knustStore.rotateSessionId.bind(knustStore)
   };
 }

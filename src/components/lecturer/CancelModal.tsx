@@ -4,8 +4,8 @@
  */
 
 import React, { useState } from 'react';
-import { AlertTriangle, Clock, MapPin, Users, CheckCircle, Bell } from 'lucide-react';
-import { LectureSession, UserRole } from '../../types';
+import { AlertTriangle, Clock, MapPin, Users, Bell } from 'lucide-react';
+import { LectureSession } from '../../types';
 import { useKNUSTStore } from '../../db/store';
 import { Modal } from '../common/Modal';
 
@@ -13,14 +13,12 @@ interface CancelModalProps {
   isOpen: boolean;
   onClose: () => void;
   session: LectureSession | null;
-  currentUser: { id: string; name: string; role: UserRole };
 }
 
 export const CancelModal: React.FC<CancelModalProps> = ({
   isOpen,
   onClose,
-  session,
-  currentUser
+  session
 }) => {
   const { classrooms, courses, studentGroups, cancelLectureSession } = useKNUSTStore();
   const [reason, setReason] = useState('');
@@ -33,7 +31,7 @@ export const CancelModal: React.FC<CancelModalProps> = ({
   const sessionCourses = courses.filter(c => session.courseIds.includes(c.id));
   const groups = studentGroups.filter(g => session.studentGroupIds.includes(g.id));
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!reason.trim()) {
       setError('Please provide a reason for cancelling this lecture session.');
       return;
@@ -42,7 +40,7 @@ export const CancelModal: React.FC<CancelModalProps> = ({
     setIsSubmitting(true);
     setError(null);
 
-    const res = cancelLectureSession(session.id, reason.trim(), currentUser);
+    const res = await cancelLectureSession(session.id, reason.trim());
     setIsSubmitting(false);
 
     if (!res.success) {
@@ -50,6 +48,7 @@ export const CancelModal: React.FC<CancelModalProps> = ({
       return;
     }
 
+    setReason('');
     onClose();
   };
 
@@ -58,11 +57,10 @@ export const CancelModal: React.FC<CancelModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       title="Cancel Lecture Session"
-      subtitle="Release classroom booking and dispatch notification to all enrolled student groups"
+      subtitle="Release classroom booking and notify enrolled student groups"
       maxWidth="lg"
     >
       <div className="space-y-4">
-        {/* Session details recap */}
         <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="font-bold text-slate-900 text-sm">
@@ -76,11 +74,13 @@ export const CancelModal: React.FC<CancelModalProps> = ({
           <div className="grid grid-cols-2 gap-2 text-slate-600">
             <div className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-slate-400" />
-              <span>{session.day}, {session.startTime} - {session.endTime}</span>
+              <span className="font-mono tabular-nums">
+                {session.day}, {session.startTime}–{session.endTime}
+              </span>
             </div>
             <div className="flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-slate-400" />
-              <span>{room?.name} ({room?.building})</span>
+              <span>{room?.name || 'TBA'}</span>
             </div>
           </div>
 
@@ -90,31 +90,25 @@ export const CancelModal: React.FC<CancelModalProps> = ({
           </div>
         </div>
 
-        {/* Cancellation Reason input */}
         <div>
-          <label className="block text-xs font-bold text-slate-800 mb-1">
-            Reason for Cancellation <span className="text-rose-500">*</span>
+          <label className="block text-xs font-semibold text-slate-800 mb-1">
+            Reason for Cancellation <span className="text-rose-600">*</span>
           </label>
           <textarea
             rows={3}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            placeholder="e.g. Attending mandatory College of Engineering board meeting; review lecture slides on VClass."
-            className="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-rose-500"
+            placeholder="e.g. Attending College Board meeting; slides posted on VClass."
+            className="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500"
           />
-          <p className="text-[11px] text-slate-500 mt-1">
-            This reason will be included in the automated student notification alert and timetable logs.
-          </p>
         </div>
 
-        {/* Notice Box */}
-        <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
-          <Bell className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-          <div className="text-[11px] space-y-0.5">
-            <p className="font-semibold text-amber-950">System Action Notice:</p>
-            <p>1. Status will change to <span className="font-mono font-bold">CANCELLED</span> in all student timetables.</p>
-            <p>2. Classroom <span className="font-bold">{room?.name}</span> will be immediately marked free for other bookings.</p>
-            <p>3. This time slot will be classified as a &quot;Period freed by cancellation&quot; for affected students.</p>
+        <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-[11px] text-slate-600 flex items-start gap-2.5">
+          <Bell className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <p className="font-semibold text-slate-800">Automated updates on confirmation:</p>
+            <p>• Session status updates to CANCELLED across affected student timetables.</p>
+            <p>• Classroom {room?.name || 'hall'} becomes available immediately for reallocation.</p>
           </div>
         </div>
 
@@ -124,7 +118,6 @@ export const CancelModal: React.FC<CancelModalProps> = ({
           </div>
         )}
 
-        {/* Footer actions */}
         <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
           <button
             type="button"
@@ -137,7 +130,7 @@ export const CancelModal: React.FC<CancelModalProps> = ({
             type="button"
             onClick={handleConfirm}
             disabled={isSubmitting}
-            className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+            className="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-60"
           >
             <AlertTriangle className="w-3.5 h-3.5" />
             <span>{isSubmitting ? 'Cancelling...' : 'Confirm Cancellation'}</span>

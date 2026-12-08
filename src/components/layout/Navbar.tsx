@@ -4,202 +4,100 @@
  */
 
 import React from 'react';
-import {
-  GraduationCap,
-  UserCheck,
-  ShieldAlert,
-  Bell,
-  RotateCcw,
-  CheckCircle2,
-  Calendar,
-  Layers,
-  ChevronDown
-} from 'lucide-react';
-import { UserRole } from '../../types';
+import { Bell, LogOut, CheckCircle2, KeyRound } from 'lucide-react';
 import { useKNUSTStore } from '../../db/store';
 
 interface NavbarProps {
-  currentRole: UserRole;
-  onRoleChange: (role: UserRole) => void;
-  selectedGroupId: string;
-  onGroupChange: (groupId: string) => void;
-  selectedLecturerId: string;
-  onLecturerChange: (lecturerId: string) => void;
   onOpenNotifications: () => void;
-  onOpenTestSuite: () => void;
-  onOpenCsvImport?: () => void;
+  onOpenTestSuite?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  currentRole,
-  onRoleChange,
-  selectedGroupId,
-  onGroupChange,
-  selectedLecturerId,
-  onLecturerChange,
   onOpenNotifications,
-  onOpenTestSuite,
-  onOpenCsvImport
+  onOpenTestSuite
 }) => {
-  const { studentGroups, lecturers, notifications, resetToSampleData } = useKNUSTStore();
-
+  const { user, notifications, logout } = useKNUSTStore();
   const unreadCount = notifications.filter(n => !n.isRead).length;
 
-  const handleReset = () => {
-    if (window.confirm('Reset all scheduling data back to clean KNUST College of Engineering sample demonstration dataset?')) {
-      resetToSampleData();
-    }
-  };
+  const roleLabel =
+    user?.role === 'ADMIN'
+      ? 'Academic Affairs'
+      : user?.role === 'LECTURER'
+      ? 'Lecturer'
+      : 'Student Cohort';
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-xs">
-      {/* Top institution banner */}
-      <div className="bg-[#005a36] text-white px-4 py-1.5 text-xs flex flex-wrap items-center justify-between font-medium">
-        <div className="flex items-center gap-2">
-          <span className="font-bold tracking-wider text-amber-300">KNUST</span>
-          <span className="text-emerald-200">|</span>
-          <span>College of Engineering (CoE)</span>
-          <span className="hidden sm:inline text-emerald-200">•</span>
-          <span className="hidden sm:inline text-emerald-100">Smart Timetable & Classroom Allocation Engine</span>
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Zone 1: Brand Wordmark */}
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-lg bg-[#0F3D2E] text-amber-200 flex items-center justify-center font-bold text-sm shrink-0">
+            CoE
+          </div>
+          <div className="min-w-0">
+            <h1 className="font-bold text-slate-900 text-sm sm:text-base leading-tight truncate">
+              KNUST Smart Class Scheduling
+            </h1>
+            <p className="text-[11px] text-slate-500 truncate">
+              College of Engineering • Sem 1 2026/2027
+            </p>
+          </div>
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-emerald-100">
-          <span className="bg-emerald-900/80 px-2 py-0.5 rounded text-amber-200 font-mono">
-            Sem 1 • 2026/2027
-          </span>
+
+        {/* Zone 2: Authenticated Session Scope */}
+        {user && (
+          <div className="hidden md:flex items-center gap-3 text-xs text-slate-600 min-w-0">
+            <span className="text-slate-400">{roleLabel}:</span>
+            <span className="font-semibold text-slate-900 truncate max-w-[220px]">
+              {user.displayName}
+            </span>
+            {user.sessionIdHint && (
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                <KeyRound className="w-3 h-3 text-slate-400" />
+                {user.sessionIdHint}
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* Zone 3: Actions */}
+        <div className="flex items-center gap-2 shrink-0">
+          {user?.role === 'ADMIN' && onOpenTestSuite && (
+            <button
+              type="button"
+              onClick={onOpenTestSuite}
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+              title="Run 23 Automated Scheduling Verification Tests"
+            >
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#0F3D2E]" />
+              <span>Engine Check</span>
+            </button>
+          )}
+
           <button
-            onClick={onOpenTestSuite}
-            className="flex items-center gap-1 text-emerald-100 hover:text-white hover:underline cursor-pointer"
-            title="Run 23 Automated Scenario Verification Tests"
+            type="button"
+            onClick={onOpenNotifications}
+            className="relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+            aria-label="Open notifications"
           >
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" />
-            <span>Verify Engine (23 Tests)</span>
+            <Bell className="w-4 h-4 text-slate-600" />
+            <span className="hidden sm:inline">Alerts</span>
+            {unreadCount > 0 && (
+              <span className="bg-rose-600 text-white font-mono font-semibold text-[10px] px-1.5 py-0.2 rounded-full tabular-nums">
+                {unreadCount}
+              </span>
+            )}
           </button>
-        </div>
-      </div>
 
-      {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-3">
-          {/* Logo & System Brand */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-emerald-800 text-amber-300 flex items-center justify-center font-black text-lg shadow-sm border border-emerald-900">
-              CoE
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-bold text-slate-900 text-base sm:text-lg leading-tight">
-                  Smart Class Scheduling
-                </h1>
-                <span className="hidden md:inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 uppercase">
-                  Active
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 hidden sm:block">
-                Kwame Nkrumah University of Science and Technology
-              </p>
-            </div>
-          </div>
-
-          {/* Role Switcher & Persona Selectors */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Primary Role Tabs */}
-            <div className="bg-slate-100 p-1 rounded-lg flex items-center gap-0.5 border border-slate-200">
-              <button
-                onClick={() => onRoleChange('STUDENT')}
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                  currentRole === 'STUDENT'
-                    ? 'bg-white text-emerald-800 shadow-xs border border-slate-200'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <GraduationCap className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Student</span>
-              </button>
-
-              <button
-                onClick={() => onRoleChange('LECTURER')}
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                  currentRole === 'LECTURER'
-                    ? 'bg-white text-emerald-800 shadow-xs border border-slate-200'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Lecturer</span>
-              </button>
-
-              <button
-                onClick={() => onRoleChange('ADMIN')}
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                  currentRole === 'ADMIN'
-                    ? 'bg-white text-emerald-800 shadow-xs border border-slate-200'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
-                <span>Admin</span>
-              </button>
-            </div>
-
-            {/* Persona Context Dropdown */}
-            {currentRole === 'STUDENT' && (
-              <div className="hidden lg:flex items-center gap-1 bg-slate-50 border border-slate-200 px-2 py-1 rounded-lg text-xs">
-                <span className="text-slate-400 font-medium">Group:</span>
-                <select
-                  value={selectedGroupId}
-                  onChange={(e) => onGroupChange(e.target.value)}
-                  className="bg-transparent font-semibold text-slate-800 focus:outline-hidden cursor-pointer"
-                >
-                  {studentGroups.map(g => (
-                    <option key={g.id} value={g.id}>
-                      {g.name} ({g.population} students)
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {currentRole === 'LECTURER' && (
-              <div className="hidden lg:flex items-center gap-1 bg-slate-50 border border-slate-200 px-2 py-1 rounded-lg text-xs">
-                <span className="text-slate-400 font-medium">Lecturer:</span>
-                <select
-                  value={selectedLecturerId}
-                  onChange={(e) => onLecturerChange(e.target.value)}
-                  className="bg-transparent font-semibold text-slate-800 focus:outline-hidden cursor-pointer"
-                >
-                  {lecturers.map(l => (
-                    <option key={l.id} value={l.id}>
-                      {l.title} {l.fullName} ({l.departmentId.replace('dept-', '').toUpperCase()})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {/* Notifications Button */}
-            <button
-              onClick={onOpenNotifications}
-              className="relative p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer border border-slate-200"
-              aria-label="Open notifications"
-              title="Class Notifications"
-            >
-              <Bell className="w-4 h-4" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-rose-600 text-white font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center animate-bounce">
-                  {unreadCount}
-                </span>
-              )}
-            </button>
-
-            {/* Reset Data Button */}
-            <button
-              onClick={handleReset}
-              className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer border border-slate-200"
-              title="Reset to KNUST Demo Dataset"
-            >
-              <RotateCcw className="w-4 h-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => logout()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition-colors cursor-pointer"
+            title="Sign out and end session"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Sign Out</span>
+          </button>
         </div>
       </div>
     </header>

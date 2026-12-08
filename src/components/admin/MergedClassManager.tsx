@@ -3,21 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import {
-  Layers,
-  Plus,
-  Users,
-  Building,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowRight,
-  BookOpen,
-  Calendar,
-  Clock,
-  ShieldCheck
-} from 'lucide-react';
-import { DayOfWeek, LectureSession } from '../../types';
+import React, { useMemo, useState } from 'react';
+import { Layers, Plus, CheckCircle2, Calendar } from 'lucide-react';
+import { DayOfWeek } from '../../types';
 import { useKNUSTStore } from '../../db/store';
 import { Modal } from '../common/Modal';
 import { CAMPUS_DAYS } from '../../services/schedulingEngine';
@@ -27,7 +15,6 @@ export const MergedClassManager: React.FC = () => {
     lectureSessions,
     courses,
     studentGroups,
-    departments,
     classrooms,
     lecturers,
     createLectureSession
@@ -37,26 +24,35 @@ export const MergedClassManager: React.FC = () => {
   const [mergedTitle, setMergedTitle] = useState('');
   const [selectedCourseIds, setSelectedCourseIds] = useState<string[]>([]);
   const [selectedGroupIds, setSelectedGroupIds] = useState<string[]>([]);
-  const [selectedLecturerId, setSelectedLecturerId] = useState<string>('lec-boateng');
-  const [selectedClassroomId, setSelectedClassroomId] = useState<string>('room-great-hall');
+  const [selectedLecturerId, setSelectedLecturerId] = useState<string>('');
+  const [selectedClassroomId, setSelectedClassroomId] = useState<string>('');
   const [selectedDay, setSelectedDay] = useState<DayOfWeek>('Monday');
   const [startTime, setStartTime] = useState('08:00');
   const [endTime, setEndTime] = useState('10:00');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const mergedSessions = lectureSessions.filter(s => s.isMerged);
+  const roomMap = useMemo(() => new Map(classrooms.map(r => [r.id, r])), [classrooms]);
+  const courseMap = useMemo(() => new Map(courses.map(c => [c.id, c])), [courses]);
+  const groupMap = useMemo(() => new Map(studentGroups.map(g => [g.id, g])), [studentGroups]);
+  const lecturerMap = useMemo(() => new Map(lecturers.map(l => [l.id, l])), [lecturers]);
 
-  // Calculate combined population
-  const selectedGroups = studentGroups.filter(g => selectedGroupIds.includes(g.id));
-  const combinedPopulation = selectedGroups.reduce((acc, g) => acc + g.population, 0);
-  const targetClassroom = classrooms.find(r => r.id === selectedClassroomId);
+  const mergedSessions = useMemo(() => lectureSessions.filter(s => s.isMerged), [lectureSessions]);
+
+  const combinedPopulation = useMemo(
+    () =>
+      selectedGroupIds.reduce((acc, id) => acc + (groupMap.get(id)?.population || 0), 0),
+    [selectedGroupIds, groupMap]
+  );
+
+  const targetClassroom = roomMap.get(selectedClassroomId);
 
   const openCreateModal = () => {
-    setMergedTitle('Joint Applied Mathematics I');
-    setSelectedCourseIds(['course-math151', 'course-ee151']);
-    setSelectedGroupIds(['group-ce-y1', 'group-ee-y1']);
-    setSelectedLecturerId('lec-boateng');
-    setSelectedClassroomId('room-great-hall');
+    setMergedTitle('');
+    setSelectedCourseIds([]);
+    setSelectedGroupIds([]);
+    setSelectedLecturerId(lecturers[0]?.id || '');
+    setSelectedClassroomId(classrooms[0]?.id || '');
     setSelectedDay('Monday');
     setStartTime('08:00');
     setEndTime('10:00');
@@ -76,28 +72,28 @@ export const MergedClassManager: React.FC = () => {
     );
   };
 
-  const handleCreateMerged = () => {
+  const handleCreateMerged = async () => {
     if (!mergedTitle.trim()) {
-      setErrorMsg('Please specify a title for the combined/merged lecture.');
+      setErrorMsg('Specify a title for the merged lecture.');
       return;
     }
-
     if (selectedCourseIds.length === 0) {
-      setErrorMsg('Select at least one course for this merged class.');
+      setErrorMsg('Select at least one course.');
       return;
     }
-
     if (selectedGroupIds.length < 2) {
-      setErrorMsg('A merged class requires at least 2 participating student groups (e.g. CE-Y1 + EE-Y1).');
+      setErrorMsg('Select at least 2 student cohorts to form a merged lecture.');
+      return;
+    }
+    if (!selectedClassroomId || !selectedLecturerId) {
+      setErrorMsg('Select both a lecturer and a classroom.');
       return;
     }
 
-    if (!selectedClassroomId) {
-      setErrorMsg('Select an assigned classroom hall.');
-      return;
-    }
+    setSubmitting(true);
+    setErrorMsg(null);
 
-    const res = createLectureSession({
+    const res = await createLectureSession({
       title: mergedTitle.trim(),
       day: selectedDay,
       startTime,
@@ -107,206 +103,178 @@ export const MergedClassManager: React.FC = () => {
       courseIds: selectedCourseIds,
       studentGroupIds: selectedGroupIds,
       isMerged: true,
-      mergedTitle: mergedTitle.trim(),
-      user: {
-        id: 'admin-1',
-        name: 'Dean of Engineering (Academic Affairs)',
-        role: 'ADMIN'
-      }
+      mergedTitle: mergedTitle.trim()
     });
+
+    setSubmitting(false);
 
     if (!res.success) {
       setErrorMsg(res.error || 'Failed to schedule merged class.');
       return;
     }
-
     setIsCreateModalOpen(false);
   };
 
   return (
     <div className="space-y-4">
-      {/* Overview Banner */}
-      <div className="bg-linear-to-r from-indigo-900 to-slate-900 rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/30 text-indigo-200 text-xs font-semibold mb-2">
-            <Layers className="w-3.5 h-3.5" />
-            <span>Multi-Department Merged Class Engine</span>
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#0F3D2E]">
+            <Layers className="w-4 h-4" />
+            <span>Multi-Department Coordination</span>
           </div>
-          <h2 className="text-2xl font-black text-white">KNUST Merged Class Coordinator</h2>
-          <p className="text-xs text-indigo-200 max-w-xl mt-1">
-            Combines cohorts from multiple departments into one unified session with combined capacity calculations, ensuring single shared lecturer and hall bookings without triggering false conflicts.
+          <h2 className="text-lg font-bold text-slate-900 mt-1">Merged Class Coordinator</h2>
+          <p className="text-xs text-slate-500 max-w-xl mt-0.5">
+            Link cohorts from multiple departments into a single shared session with combined student capacity validation.
           </p>
         </div>
 
         <button
+          type="button"
           onClick={openCreateModal}
-          className="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition-all shadow-xs cursor-pointer flex items-center gap-2 shrink-0"
+          className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#0F3D2E] hover:bg-[#134E3A] text-white transition-colors cursor-pointer inline-flex items-center gap-1.5 self-start sm:self-auto"
         >
-          <Plus className="w-4 h-4 text-slate-900" />
+          <Plus className="w-3.5 h-3.5" />
           <span>Create Merged Lecture</span>
         </button>
       </div>
 
-      {/* Merged Classes List */}
       <div className="space-y-3">
-        <h3 className="font-bold text-slate-900 text-base">
+        <h3 className="font-bold text-slate-900 text-sm">
           Active Merged Sessions ({mergedSessions.length})
         </h3>
 
         {mergedSessions.length === 0 ? (
           <div className="p-8 text-center bg-white rounded-xl border border-slate-200 text-slate-400 text-xs">
-            No merged classes created yet. Click above to establish a joint multi-department class.
+            No merged classes recorded yet.
           </div>
         ) : (
-          mergedSessions.map(session => {
-            const room = classrooms.find(r => r.id === session.classroomId);
-            const sessionCourses = courses.filter(c => session.courseIds.includes(c.id));
-            const groups = studentGroups.filter(g => session.studentGroupIds.includes(g.id));
-            const totalStudents = groups.reduce((acc, g) => acc + g.population, 0);
-            const lecturer = lecturers.find(l => l.id === session.primaryLecturerId);
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {mergedSessions.map(session => {
+              const room = roomMap.get(session.classroomId);
+              const groups = session.studentGroupIds
+                .map(id => groupMap.get(id))
+                .filter((g): g is NonNullable<typeof g> => Boolean(g));
+              const totalStudents = groups.reduce((acc, g) => acc + g.population, 0);
+              const lecturer = lecturerMap.get(session.primaryLecturerId);
+              const courseCodes = session.courseIds
+                .map(id => courseMap.get(id)?.code)
+                .filter(Boolean)
+                .join(' / ');
 
-            return (
-              <div key={session.id} className="p-4 bg-white rounded-xl border border-indigo-200 shadow-xs space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-900 text-base">
-                        {session.mergedTitle || session.title}
+              return (
+                <div key={session.id} className="p-4 bg-white rounded-xl border border-slate-200 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="font-bold text-slate-900 text-sm">
+                        {session.mergedTitle || session.title || courseCodes}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md font-semibold text-xs bg-indigo-100 text-indigo-800">
-                        Official Merged
+                      <div className="text-xs text-slate-500 mt-0.5">{courseCodes}</div>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-mono font-medium text-slate-700 bg-slate-100 px-2.5 py-1 rounded border border-slate-200 tabular-nums shrink-0">
+                      <Calendar className="w-3 h-3 text-slate-500" />
+                      {session.day} {session.startTime}–{session.endTime}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 p-2.5 bg-slate-50 rounded-lg border border-slate-200/70 text-xs">
+                    <div>
+                      <span className="text-slate-400 text-[11px] block">Cohorts</span>
+                      <span className="font-semibold text-slate-800">{groups.map(g => g.code).join(' + ')}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-400 text-[11px] block">Venue</span>
+                      <span className="font-semibold text-slate-800 tabular-nums">
+                        {room?.name || 'TBA'} ({totalStudents}/{room?.capacity || 0})
                       </span>
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      Merged courses: {sessionCourses.map(c => `${c.code} (${c.title})`).join(' • ')}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs font-bold text-indigo-900 bg-indigo-50 px-3 py-1 rounded-lg">
-                    <Calendar className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>{session.day} {session.startTime} - {session.endTime}</span>
-                  </div>
-                </div>
-
-                {/* Relational details grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-slate-50 rounded-xl text-xs">
-                  <div>
-                    <span className="text-slate-400 font-medium block">Participating Cohorts:</span>
-                    <div className="font-semibold text-slate-800 mt-0.5">
-                      {groups.map(g => (
-                        <div key={g.id} className="flex items-center justify-between">
-                          <span>{g.name}</span>
-                          <span className="text-slate-500 font-mono">({g.population})</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <span className="text-slate-400 font-medium block">Combined Room Capacity:</span>
-                    <div className="font-semibold text-slate-900 mt-0.5">
-                      {room?.name} ({room?.capacity} seats)
-                    </div>
-                    <div className="text-[11px] text-emerald-700 font-medium mt-0.5">
-                      ✓ Accommodates combined {totalStudents} students
-                    </div>
-                  </div>
-
-                  <div>
-                    <span className="text-slate-400 font-medium block">Assigned Shared Lecturer:</span>
-                    <div className="font-semibold text-slate-900 mt-0.5">
-                      {lecturer?.title} {lecturer?.fullName}
-                    </div>
-                    <div className="text-[11px] text-slate-500">
-                      Dept: {lecturer?.departmentId.replace('dept-', '').toUpperCase()}
+                    <div>
+                      <span className="text-slate-400 text-[11px] block">Lecturer</span>
+                      <span className="font-semibold text-slate-800 truncate block">
+                        {lecturer ? `${lecturer.title} ${lecturer.fullName}` : 'Staff'}
+                      </span>
                     </div>
                   </div>
                 </div>
-              </div>
-            );
-          })
+              );
+            })}
+          </div>
         )}
       </div>
 
-      {/* Create Merged Class Modal */}
       <Modal
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
-        title="Schedule Official Merged Lecture"
-        subtitle="Links multiple department student groups into one room and verifies joint capacity"
+        title="Schedule Merged Lecture"
+        subtitle="Combine multiple student cohorts into one room with capacity verification"
         maxWidth="2xl"
       >
         <div className="space-y-4 text-xs">
           <div>
-            <label className="font-bold text-slate-800 block mb-1">Merged Lecture Title *</label>
+            <label className="font-semibold text-slate-800 block mb-1">Merged Lecture Title *</label>
             <input
               type="text"
               value={mergedTitle}
               onChange={(e) => setMergedTitle(e.target.value)}
-              placeholder="e.g. Joint Applied Mathematics I or Combined Signals & Systems"
-              className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg font-bold"
+              placeholder="e.g. Joint Applied Mathematics I"
+              className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg font-medium"
             />
           </div>
 
-          {/* Select Multiple Student Groups */}
           <div>
-            <label className="font-bold text-slate-800 block mb-1">
-              Select Participating Student Groups * (Requires at least 2)
+            <label className="font-semibold text-slate-800 block mb-1">
+              Participating Student Groups * (Select at least 2)
             </label>
-            <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1 bg-slate-50 rounded-lg border border-slate-200">
+            <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1.5 bg-slate-50 rounded-lg border border-slate-200">
               {studentGroups.map(group => {
                 const isSelected = selectedGroupIds.includes(group.id);
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={group.id}
                     onClick={() => toggleGroup(group.id)}
-                    className={`p-2 rounded-lg border cursor-pointer transition-all flex items-center justify-between ${
-                      isSelected
-                        ? 'border-indigo-600 bg-indigo-50 font-bold text-indigo-900'
-                        : 'border-slate-200 bg-white hover:border-slate-300'
+                    className={`p-2 rounded-lg border text-left cursor-pointer flex items-center justify-between ${
+                      isSelected ? 'border-[#0F3D2E] bg-emerald-50 font-semibold text-slate-900' : 'border-slate-200 bg-white'
                     }`}
                   >
-                    <span>{group.name}</span>
-                    <span className="text-[11px] font-mono font-medium text-slate-500">
-                      {group.population} students
+                    <span className="truncate">{group.name}</span>
+                    <span className="text-[11px] font-mono text-slate-500 tabular-nums shrink-0 ml-2">
+                      {group.population}
                     </span>
-                  </div>
+                  </button>
                 );
               })}
             </div>
-            <div className="mt-1 text-right text-xs font-bold text-indigo-800">
-              Combined Student Population: {combinedPopulation} students
+            <div className="mt-1 text-right text-xs font-semibold text-[#0F3D2E] tabular-nums">
+              Combined population: {combinedPopulation} students
             </div>
           </div>
 
-          {/* Select Multiple Courses */}
           <div>
-            <label className="font-bold text-slate-800 block mb-1">Select Participating Courses *</label>
-            <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1 bg-slate-50 rounded-lg border border-slate-200">
+            <label className="font-semibold text-slate-800 block mb-1">Participating Courses *</label>
+            <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1.5 bg-slate-50 rounded-lg border border-slate-200">
               {courses.map(course => {
                 const isSelected = selectedCourseIds.includes(course.id);
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={course.id}
                     onClick={() => toggleCourse(course.id)}
-                    className={`p-2 rounded-lg border cursor-pointer transition-all flex items-center justify-between ${
-                      isSelected
-                        ? 'border-indigo-600 bg-indigo-50 font-bold text-indigo-900'
-                        : 'border-slate-200 bg-white hover:border-slate-300'
+                    className={`p-2 rounded-lg border text-left cursor-pointer flex items-center justify-between ${
+                      isSelected ? 'border-[#0F3D2E] bg-emerald-50 font-semibold text-slate-900' : 'border-slate-200 bg-white'
                     }`}
                   >
                     <span>{course.code}</span>
                     <span className="text-[11px] text-slate-500 truncate max-w-[120px]">{course.title}</span>
-                  </div>
+                  </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Date, Time, Room, Lecturer */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="font-bold text-slate-800 block mb-1">Assigned Lecturer</label>
+              <label className="font-semibold text-slate-800 block mb-1">Assigned Lecturer</label>
               <select
                 value={selectedLecturerId}
                 onChange={(e) => setSelectedLecturerId(e.target.value)}
@@ -314,14 +282,14 @@ export const MergedClassManager: React.FC = () => {
               >
                 {lecturers.map(l => (
                   <option key={l.id} value={l.id}>
-                    {l.title} {l.fullName} ({l.departmentId.replace('dept-', '').toUpperCase()})
+                    {l.title} {l.fullName}
                   </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="font-bold text-slate-800 block mb-1">Classroom / Auditorium</label>
+              <label className="font-semibold text-slate-800 block mb-1">Classroom / Auditorium</label>
               <select
                 value={selectedClassroomId}
                 onChange={(e) => setSelectedClassroomId(e.target.value)}
@@ -329,13 +297,13 @@ export const MergedClassManager: React.FC = () => {
               >
                 {classrooms.map(r => (
                   <option key={r.id} value={r.id}>
-                    {r.name} - Capacity: {r.capacity} seats ({r.building})
+                    {r.name} — {r.capacity} seats
                   </option>
                 ))}
               </select>
               {targetClassroom && targetClassroom.capacity < combinedPopulation && (
-                <p className="text-[11px] text-rose-600 font-bold mt-1">
-                  ⚠ Room capacity ({targetClassroom.capacity}) is too small for combined population ({combinedPopulation})!
+                <p className="text-[11px] text-rose-600 font-semibold mt-1">
+                  Hall capacity ({targetClassroom.capacity}) is smaller than {combinedPopulation} students.
                 </p>
               )}
             </div>
@@ -343,7 +311,7 @@ export const MergedClassManager: React.FC = () => {
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="font-bold text-slate-800 block mb-1">Day</label>
+              <label className="font-semibold text-slate-800 block mb-1">Day</label>
               <select
                 value={selectedDay}
                 onChange={(e) => setSelectedDay(e.target.value as DayOfWeek)}
@@ -355,44 +323,47 @@ export const MergedClassManager: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="font-bold text-slate-800 block mb-1">Start Time</label>
+              <label className="font-semibold text-slate-800 block mb-1">Start Time</label>
               <input
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-mono text-center font-bold"
+                className="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-mono text-center font-semibold"
               />
             </div>
             <div>
-              <label className="font-bold text-slate-800 block mb-1">End Time</label>
+              <label className="font-semibold text-slate-800 block mb-1">End Time</label>
               <input
                 type="time"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-mono text-center font-bold"
+                className="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-mono text-center font-semibold"
               />
             </div>
           </div>
 
           {errorMsg && (
-            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-800 font-semibold rounded-lg">
+            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-800 font-medium rounded-lg">
               {errorMsg}
             </div>
           )}
 
           <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
             <button
+              type="button"
               onClick={() => setIsCreateModalOpen(false)}
-              className="px-3 py-1.5 text-slate-600 hover:bg-slate-100 rounded-lg"
+              className="px-3 py-1.5 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer"
             >
               Cancel
             </button>
             <button
+              type="button"
               onClick={handleCreateMerged}
-              className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-bold rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
+              disabled={submitting}
+              className="px-4 py-2 bg-[#0F3D2E] hover:bg-[#134E3A] text-white font-semibold rounded-lg cursor-pointer flex items-center gap-1.5 disabled:opacity-60"
             >
               <CheckCircle2 className="w-4 h-4" />
-              <span>Confirm & Link Departments</span>
+              <span>{submitting ? 'Scheduling...' : 'Create Merged Class'}</span>
             </button>
           </div>
         </div>

@@ -1,0 +1,885 @@
+Course Code,Course Title,Department,Lecturer,Student Group,Class Size,Day,Start Time,End Time,Classroom,Room Capacity,Merged With
+COE 181,Basic Mechanics / Computing Fundamentals,Biomedical Engineering,K.S.O. Kwakye,BME-Y1,80,Monday,08:00,09:55,PB008,220,
+EE 151,Applied Electricity,Chemical Engineering,E. Twumasi,CHE-Y1,95,Monday,08:00,09:55,VSLA,300,M_MON_0800_VSLA_EE151
+MATH 151 A,Applied Mathematics I (Algebra),Electrical and Electronic Engineering,Y. E. Ayekple,EE-Y1,115,Monday,08:00,09:55,NEB-GF,250,
+GE 161,GE 161 (Geomatic Engineering),Geomatic Engineering,J. W. D. Ayer/ Y. M. Asare,GE-Y1,75,Monday,08:00,09:55,PB208,220,
+MSE 155,MSE 155 (Materials Science and Engineering),Materials Science and Engineering,MA Nartey,MSE-Y1,85,Monday,08:00,09:55,PB014,220,M_MON_0800_PB014_MSE155
+ME 195,Workshop Practice I,Mechanical Engineering,A. Agyei-Agyemang,ME-Y1,130,Monday,08:00,14:55,LAB,200,
+MSE 155,MSE 155 (Metallurgical Engineering),Metallurgical Engineering,MA Nartey,METE-Y1,70,Monday,08:00,09:55,PB014,220,M_MON_0800_PB014_MSE155
+EE 151,Applied Electricity,Petrochemical Engineering,E. Twumasi,PCE-Y1,75,Monday,08:00,09:55,VSLA,300,M_MON_0800_VSLA_EE151
+ME 159,Engineering Mechanics (Statics),Petroleum Engineering,P. O. Tawiah,PE-Y1,95,Monday,08:00,09:55,PB020,220,
+ME 159,Engineering Mechanics (Statics),Aerospace Engineering,G.F.K. Tay,AERO-Y1,65,Monday,10:30,12:25,PB001,300,
+CHEM 151,General Chemistry I,Biomedical Engineering,L. Adu-Ansah,BME-Y1,80,Monday,10:30,12:25,PB012,220,
+COE 181,Basic Mechanics / Computing Fundamentals,Computer Engineering,K.O. Gyasi,CE-Y1,110,Monday,10:30,12:25,NEB-GF,250,
+GE 151,GE 151 (Geomatic Engineering),Geomatic Engineering,J. A. Quaye-Ballard,GE-Y1,75,Monday,10:30,12:25,NEB-FF2,220,
+EE 151,Applied Electricity,Industrial Engineering,N. K. Prah II,IE-Y1,65,Monday,10:30,12:25,VCR,300,
+ME 159,Engineering Mechanics (Statics),Marine Engineering,A.K. Sunnu,MME-Y1,55,Monday,10:30,12:25,PB020,220,M_MON_1030_PB020_ME159
+ME 159,Engineering Mechanics (Statics),Materials Science and Engineering,A.K. Sunnu,MSE-Y1,85,Monday,10:30,12:25,PB020,220,M_MON_1030_PB020_ME159
+ME 159,Engineering Mechanics (Statics),Metallurgical Engineering,P.O. Tawiah,METE-Y1,70,Monday,10:30,12:25,A110,180,
+EE 151,Applied Electricity,Agricultural Engineering,N. K. Prah II,AGE-Y1,70,Monday,13:00,14:55,PB208,220,
+MATH 151 A,Applied Mathematics I (Algebra),Automobile Engineering,I. AZURE,AME-Y1,60,Monday,13:00,14:55,PB201,220,M_MON_1300_PB201_MATH151A
+ME 161,Basic Thermodynamics & Fluid Mechanics,Civil Engineering,R. Opoku,CEV-Y1,130,Monday,13:00,14:55,NEB-FF1,220,
+CE 151,CE 151 (Geological Engineering),Geological Engineering,R. O. Afrifa/C.K. Kankam,GED-Y1,70,Monday,13:00,14:55,NEB-FF2,220,
+MATH 151 A,Applied Mathematics I (Algebra),Geomatic Engineering,I. AZURE,GE-Y1,75,Monday,13:00,14:55,PB201,220,M_MON_1300_PB201_MATH151A
+EE 151,Applied Electricity,Petroleum Engineering,E. Twumasi,PE-Y1,95,Monday,13:00,14:55,206,160,
+ME 159,Engineering Mechanics (Statics),Telecommunication Engineering,A.K. Sunnu,TE-Y1,80,Monday,13:00,14:55,PB212,220,
+EE 151,Applied Electricity,Aerospace Engineering,N. K. Prah II,AERO-Y1,65,Monday,15:00,16:55,VCR,300,
+ME 159,Engineering Mechanics (Statics),Automobile Engineering,C. K. K. Sekyere,AME-Y1,60,Monday,15:00,16:55,A110,180,M_MON_1500_A110_ME159
+CHE 151,CHE 151 (Chemical Engineering),Chemical Engineering,F. Opoku,CHE-Y1,95,Monday,15:00,16:55,PB020,220,
+ARC 155,Architectural & Engineering Graphics,Civil Engineering,Dr. V. Kootin-Sanwu,CEV-Y1,130,Monday,15:00,16:55,PB008,220,
+EE 161,Basic Electronics,Electrical and Electronic Engineering,D. Opoku,EE-Y1,115,Monday,15:00,16:55,NEB-GF,250,
+ME 159,Engineering Mechanics (Statics),Geomatic Engineering,D. E. K. Dzebre,GE-Y1,75,Monday,15:00,16:55,304,160,
+ME 159,Engineering Mechanics (Statics),Industrial Engineering,C. K. K. Sekyere,IE-Y1,65,Monday,15:00,16:55,A110,180,M_MON_1500_A110_ME159
+MATH 151 A,Applied Mathematics I (Algebra),Materials Science and Engineering,G. O. FOSU,MSE-Y1,85,Monday,15:00,16:55,PB014,220,M_MON_1500_PB014_MATH151A
+ME 159,Engineering Mechanics (Statics),Mechanical Engineering,A.K. Sunnu,ME-Y1,130,Monday,15:00,16:55,NEB-FF1,220,
+MATH 151 A,Applied Mathematics I (Algebra),Metallurgical Engineering,G. O. FOSU,METE-Y1,70,Monday,15:00,16:55,PB014,220,M_MON_1500_PB014_MATH151A
+ENGL 157,Communication Skills I,Biomedical Engineering,P.O Yeboah,BME-Y1,80,Monday,16:00,17:55,ENG AUDIT,1200,M_MON_1600_ENGAUDIT_ENGL157
+ENGL 157,Communication Skills I,Computer Engineering,B. Ampong,CE-Y1,110,Monday,16:00,17:55,ENG AUDIT,1200,M_MON_1600_ENGAUDIT_ENGL157
+ENGL 157,Communication Skills I,Telecommunication Engineering,Y. Alhassan,TE-Y1,80,Monday,16:00,17:55,ENG AUDIT,1200,M_MON_1600_ENGAUDIT_ENGL157
+ME 159,Engineering Mechanics (Statics),Civil Engineering,J. Aveyire,CEV-Y1,130,Monday,17:00,18:55,NEB-SF,220,
+EE 153,Electrical Engineering Drawing & Lab,Electrical and Electronic Engineering,N. K. Prah II,EE-Y1,115,Monday,17:00,18:55,NEB-GF,250,
+MATH 151 A,Applied Mathematics I (Algebra),Mechanical Engineering,L. Adu-Ansah,ME-Y1,130,Monday,17:00,18:55,NEB-FF1,220,
+PE 153,PE 153 (Petroleum Engineering),Petroleum Engineering,F. Opoku,PE-Y1,95,Monday,17:00,18:55,PB201,220,
+ME 195,Workshop Practice I,Automobile Engineering,J. Ampofo,AME-Y1,60,Tuesday,08:00,09:55,LAB,200,
+COE 153,Introduction to Programming (C/C++),Biomedical Engineering,G.S. Klogo/ M. E. E. Acquah,BME-Y1,80,Tuesday,08:00,12:25,LAB,200,
+ME 159,Engineering Mechanics (Statics),Computer Engineering,F.K.A. Nyarko,CE-Y1,110,Tuesday,08:00,09:55,NEB-TF,220,
+MATH 151 B,Applied Mathematics I (Calculus),Electrical and Electronic Engineering,Y. E. Ayekple,EE-Y1,115,Tuesday,08:00,09:55,ENG AUDIT,1200,
+CE 151,CE 151 (Geological Engineering),Geological Engineering,R. O. Afrifa/C.K. Kankam,GED-Y1,70,Tuesday,08:00,09:55,NEB-FF2,220,
+ME 195,Workshop Practice I,Industrial Engineering,P. O. Tawiah,IE-Y1,65,Tuesday,08:00,14:55,LAB,200,
+MME 195,MME 195 Engineering Laboratory (Marine Engineering),Marine Engineering,K. O. Amoabeng,MME-Y1,55,Tuesday,08:00,12:25,LAB,200,
+MSE 151,MSE 151 (Materials Science and Engineering),Materials Science and Engineering,E Gikunoo,MSE-Y1,85,Tuesday,08:00,09:55,PB208,220,
+ME 159,Engineering Mechanics (Statics),Metallurgical Engineering,P.O. Tawiah,METE-Y1,70,Tuesday,08:00,09:55,A110,180,
+EE 151,Applied Electricity,Mechanical Engineering,K.A. Annan,ME-Y1,130,Tuesday,09:00,09:55,PB214,220,
+ARC 155,Architectural & Engineering Graphics,Civil Engineering,Dr. V. Kootin-Sanwu,CEV-Y1,130,Tuesday,10:30,12:25,VCR,300,
+ME 161,Basic Thermodynamics & Fluid Mechanics,Computer Engineering,G.F. Tay,CE-Y1,110,Tuesday,10:30,12:25,NEB-TF,220,
+MATH 151 A,Applied Mathematics I (Algebra),Geological Engineering,P. A. KWABI,GED-Y1,70,Tuesday,10:30,12:25,NEB-FF1,220,M_TUE_1030_NEBFF1_MATH151A
+ME 159,Engineering Mechanics (Statics),Petrochemical Engineering,S. Boahen,PCE-Y1,75,Tuesday,10:30,12:25,N2,160,
+MATH 151 A,Applied Mathematics I (Algebra),Petroleum Engineering,P. A. KWABI,PE-Y1,95,Tuesday,10:30,12:25,NEB-FF1,220,M_TUE_1030_NEBFF1_MATH151A
+EE 151,Applied Electricity,Telecommunication Engineering,A.R. Ahmed,TE-Y1,80,Tuesday,10:30,11:25,PB008,220,
+EE 153,Electrical Engineering Drawing & Lab,Electrical and Electronic Engineering,N. K. Prah II,EE-Y1,115,Tuesday,11:30,16:55,LAB,200,
+ME 161,Basic Thermodynamics & Fluid Mechanics,Geomatic Engineering,D. E. K. Dzebre,GE-Y1,75,Tuesday,11:30,12:25,PB208,220,
+ME 157,Technical Drawing,Aerospace Engineering,M. N. Sackey,AERO-Y1,65,Tuesday,13:00,14:55,NEB-TF,220,M_TUE_1300_NEBTF_ME157
+ME 159,Engineering Mechanics (Statics),Agricultural Engineering,J. Aveyire,AGE-Y1,70,Tuesday,13:00,14:55,206,160,
+EE 151,Applied Electricity,Automobile Engineering,F.A.ACHEAMPON,AME-Y1,60,Tuesday,13:00,14:55,PB208,220,M_TUE_1300_PB208_EE151
+COE 153,Introduction to Programming (C/C++),Biomedical Engineering,G.S. Klogo/ M. E. E. Acquah,BME-Y1,80,Tuesday,13:00,14:55,NEB-GF,250,M_TUE_1300_NEBGF_COE153
+EE 151,Applied Electricity,Chemical Engineering,E. Twumasi,CHE-Y1,95,Tuesday,13:00,13:55,FOSS B4,250,M_TUE_1300_FOSSB4_EE151
+COE 153,Introduction to Programming (C/C++),Computer Engineering,G.S. Klogo/ M. E. E. Acquah,CE-Y1,110,Tuesday,13:00,14:55,NEB-GF,250,M_TUE_1300_NEBGF_COE153
+ME 161,Basic Thermodynamics & Fluid Mechanics,Geological Engineering,F.W.A. Adam,GED-Y1,70,Tuesday,13:00,13:55,LT,250,
+GE 161 (P),GE 161 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,J. W. D. Ayer/ Y. M. Asare,GE-Y1,75,Tuesday,13:00,18:55,PRACTICALS,250,
+EE 151,Applied Electricity,Marine Engineering,F.A. ACHEAMPONG,MME-Y1,55,Tuesday,13:00,14:55,PB208,220,M_TUE_1300_PB208_EE151
+EE 151,Applied Electricity,Materials Science and Engineering,K.A. Annan,MSE-Y1,85,Tuesday,13:00,14:55,PB214,220,M_TUE_1300_PB214_EE151
+ME 157,Technical Drawing,Mechanical Engineering,M. N. Sackey,ME-Y1,130,Tuesday,13:00,14:55,NEB-TF,220,M_TUE_1300_NEBTF_ME157
+EE 151,Applied Electricity,Metallurgical Engineering,K.A. Annan,METE-Y1,70,Tuesday,13:00,14:55,PB214,220,M_TUE_1300_PB214_EE151
+EE 151,Applied Electricity,Petrochemical Engineering,E. Twumasi,PCE-Y1,75,Tuesday,13:00,13:55,FOSS B4,250,M_TUE_1300_FOSSB4_EE151
+ME 161,Basic Thermodynamics & Fluid Mechanics,Telecommunication Engineering,P. O. Tawiah,TE-Y1,80,Tuesday,13:00,13:55,PB020,220,
+EE 151,Applied Electricity,Petroleum Engineering,E. Twumasi,PE-Y1,95,Tuesday,14:00,14:55,PB020,220,
+MATH 151 A,Applied Mathematics I (Algebra),Aerospace Engineering,G. O. FOSU,AERO-Y1,65,Tuesday,15:00,16:55,PB014,220,M_TUE_1500_PB014_MATH151A
+COE 153,Introduction to Programming (C/C++),Biomedical Engineering,G.S. Klogo/ M. E. E. Acquah,BME-Y1,80,Tuesday,15:00,18:55,LAB,200,
+ENGL 157,Communication Skills I,Civil Engineering,Alhassan,CEV-Y1,130,Tuesday,15:00,16:55,ENG AUDIT,1200,M_TUE_1500_ENGAUDIT_ENGL157
+COE 153,Introduction to Programming (C/C++),Computer Engineering,G.S. Klogo/ M. E. E. Acquah,CE-Y1,110,Tuesday,15:00,18:55,LAB,200,
+GED 151,GED 151 (Geological Engineering),Geological Engineering,S. K. Y. Gawu,GED-Y1,70,Tuesday,15:00,16:55,PB001,300,
+MATH 151 A,Applied Mathematics I (Algebra),Industrial Engineering,G.O. Fosu,IE-Y1,65,Tuesday,15:00,16:55,PB014,220,M_TUE_1500_PB014_MATH151A
+MATH 151 A,Applied Mathematics I (Algebra),Marine Engineering,G.O. FOSU,MME-Y1,55,Tuesday,15:00,16:55,PB014,220,M_TUE_1500_PB014_MATH151A
+ENGL 157,Communication Skills I,Materials Science and Engineering,Alhassan,MSE-Y1,85,Tuesday,15:00,16:55,ENG AUDIT,1200,M_TUE_1500_ENGAUDIT_ENGL157
+ENGL 157,Communication Skills I,Metallurgical Engineering,Alhassan,METE-Y1,70,Tuesday,15:00,16:55,ENG AUDIT,1200,M_TUE_1500_ENGAUDIT_ENGL157
+ENGL 157,Communication Skills I,Petroleum Engineering,A. Yakubu,PE-Y1,95,Tuesday,15:00,16:55,ENG AUDIT,1200,M_TUE_1500_ENGAUDIT_ENGL157
+MATH 151 A,Applied Mathematics I (Algebra),Telecommunication Engineering,L. Adu-Ansah,TE-Y1,80,Tuesday,15:00,16:55,A110,180,
+ME 157 (P),Technical Drawing (Practicals),Mechanical Engineering,M. N. Sackey,ME-Y1,130,Tuesday,16:00,18:55,D/E,200,
+ME 159,Engineering Mechanics (Statics),Chemical Engineering,E. A. Asante,CHE-Y1,95,Tuesday,17:00,18:55,VSLA,300,
+ME 159,Engineering Mechanics (Statics),Geological Engineering,S. Boahen,GED-Y1,70,Tuesday,17:00,18:55,PB001,300,
+MATH 151 A,Applied Mathematics I (Algebra),Agricultural Engineering,J. K. K. ASAMOAH,AGE-Y1,70,Wednesday,08:00,09:55,PB020,220,M_WED_0800_PB020_MATH151A
+MATH 151 A,Applied Mathematics I (Algebra),Biomedical Engineering,J. K. K. ASAMOAH,BME-Y1,80,Wednesday,08:00,09:55,PB020,220,M_WED_0800_PB020_MATH151A
+CHEM 179,Organic & Inorganic Chemistry,Chemical Engineering,E. Menkah,CHE-Y1,95,Wednesday,08:00,14:55,LAB,200,
+CE 151,CE 151 (Civil Engineering),Civil Engineering,R.O. Afrifa/C.K. Kankam,CEV-Y1,130,Wednesday,08:00,09:55,NEB-FF1,220,
+COE 153,Introduction to Programming (C/C++),Computer Engineering,G.S. Klogo/ M. E. E. Acquah,CE-Y1,110,Wednesday,08:00,16:55,LAB,200,
+ME 161,Basic Thermodynamics & Fluid Mechanics,Electrical and Electronic Engineering,D.E.K. Dzebre,EE-Y1,115,Wednesday,08:00,09:55,NEB-SF,220,
+GE 171,GE 171 (Geomatic Engineering),Geomatic Engineering,S. A. Andam-Akorful/K. Obeng,GE-Y1,75,Wednesday,08:00,09:55,LT,250,
+EE 151,Applied Electricity,Industrial Engineering,N. K. Prah II,IE-Y1,65,Wednesday,08:00,08:55,ROOM A,160,
+CHEM 179,Organic & Inorganic Chemistry,Petrochemical Engineering,E. Menkah,PCE-Y1,75,Wednesday,08:00,14:55,LAB,200,
+ME 195,Workshop Practice I,Agricultural Engineering,D. Oppong,AGE-Y1,70,Wednesday,10:30,13:55,LAB,200,
+AME 167,AME 167 (Automobile Engineering),Automobile Engineering,G. F. K. Tay,AME-Y1,60,Wednesday,10:30,12:25,D/E,200,
+COE 153,Introduction to Programming (C/C++),Biomedical Engineering,G.S. Klogo/ M. E. E. Acquah,BME-Y1,80,Wednesday,10:30,12:25,LAB,200,
+EE 151,Applied Electricity,Electrical and Electronic Engineering,F. B. Effah,EE-Y1,115,Wednesday,10:30,12:25,NEB-GF,250,
+ENGL 157,Communication Skills I,Geological Engineering,P. Yeboah,GED-Y1,70,Wednesday,10:30,12:25,ENG AUDIT,1200,M_WED_1030_ENGAUDIT_ENGL157
+ME 161,Basic Thermodynamics & Fluid Mechanics,Geomatic Engineering,D. E. K. Dzebre,GE-Y1,75,Wednesday,10:30,12:25,N2,160,
+ENGL 157,Communication Skills I,Industrial Engineering,P. Yeboah,IE-Y1,65,Wednesday,10:30,12:25,ENG AUDIT,1200,M_WED_1030_ENGAUDIT_ENGL157
+ENGL 157,Communication Skills I,Marine Engineering,P. Yeboah,MME-Y1,55,Wednesday,10:30,12:25,ENG AUDIT,1200,M_WED_1030_ENGAUDIT_ENGL157
+MATH 151 B,Applied Mathematics I (Calculus),Materials Science and Engineering,G. O. Fosu,MSE-Y1,85,Wednesday,10:30,12:25,PB014,220,M_WED_1030_PB014_MATH151B
+ENGL 157,Communication Skills I,Mechanical Engineering,P. Yeboah,ME-Y1,130,Wednesday,10:30,12:25,ENG AUDIT,1200,M_WED_1030_ENGAUDIT_ENGL157
+MATH 151 B,Applied Mathematics I (Calculus),Metallurgical Engineering,G. O. FOSU,METE-Y1,70,Wednesday,10:30,12:25,PB014,220,M_WED_1030_PB014_MATH151B
+ME 157 (P),Technical Drawing (Practicals),Aerospace Engineering,M. N. Sackey,AERO-Y1,65,Wednesday,13:00,16:55,D/E,200,
+COE 181,Basic Mechanics / Computing Fundamentals,Biomedical Engineering,K.S.O. Kwakye,BME-Y1,80,Wednesday,13:00,13:55,A110,180,
+EE 153,Electrical Engineering Drawing & Lab,Electrical and Electronic Engineering,N. K. Prah II,EE-Y1,115,Wednesday,13:00,16:55,LAB,200,
+MSE 155,MSE 155 (Materials Science and Engineering),Materials Science and Engineering,MA Nartey,MSE-Y1,85,Wednesday,13:00,13:55,NEB-FF1,220,M_WED_1300_NEBFF1_MSE155
+MSE 155,MSE 155 (Metallurgical Engineering),Metallurgical Engineering,MA Nartey,METE-Y1,70,Wednesday,13:00,13:55,NEB-FF1,220,M_WED_1300_NEBFF1_MSE155
+CHEM 169,General & Physical Chemistry,Petroleum Engineering,F. Opoku/S. Adjei,PE-Y1,95,Wednesday,13:00,18:55,LAB,200,
+MATH 151 B,Applied Mathematics I (Calculus),Telecommunication Engineering,L. Adu-Ansah,TE-Y1,80,Wednesday,13:00,14:55,PB201,220,
+EE 151,Applied Electricity,Agricultural Engineering,N. K. Prah II,AGE-Y1,70,Wednesday,14:00,14:55,PB020,220,
+COE 153,Introduction to Programming (C/C++),Biomedical Engineering,G.S. Klogo/ M. E. E. Acquah,BME-Y1,80,Wednesday,14:00,18:55,LAB,200,
+GED 151 (P),GED 151 Laboratory Practicals (Geological Engineering),Geological Engineering,Prof. S. K. Y. Gawu,GED-Y1,70,Wednesday,15:00,16:55,PRACTICALS,250,
+MME 155,MME 155 (Marine Engineering),Marine Engineering,K. Miezah,MME-Y1,55,Wednesday,15:00,16:55,ROOM B,160,
+MSE 153,MSE 153 (Materials Science and Engineering),Materials Science and Engineering,J. A. K. Quansah Jnr,MSE-Y1,85,Wednesday,15:00,16:55,A110,180,M_WED_1500_A110_MSE153
+EE 151,Applied Electricity,Mechanical Engineering,K.A. Annan,ME-Y1,130,Wednesday,15:00,16:55,VSLA,300,
+MSE 153,MSE 153 (Metallurgical Engineering),Metallurgical Engineering,J. A. K. Quansah Jnr,METE-Y1,70,Wednesday,15:00,16:55,A110,180,M_WED_1500_A110_MSE153
+CHE 153,CHE 153 (Petrochemical Engineering),Petrochemical Engineering,M. Laryea,PCE-Y1,75,Wednesday,15:00,16:55,304,160,
+EE 153,Electrical Engineering Drawing & Lab,Telecommunication Engineering,K.O. Gyasi,TE-Y1,80,Wednesday,15:00,18:55,N1/N2,320,
+ME 161,Basic Thermodynamics & Fluid Mechanics,Civil Engineering,R. Opoku,CEV-Y1,130,Wednesday,16:00,16:55,ENG AUDIT,1200,
+MATH 151 A,Applied Mathematics I (Algebra),Chemical Engineering,I. Azure,CHE-Y1,95,Wednesday,17:00,18:55,VSLA,300,M_WED_1700_VSLA_MATH151A
+FC 181,French for Communication I,Civil Engineering,C. Boakye-Agyeman,CEV-Y1,130,Wednesday,17:00,18:55,ENG AUDIT,1200,M_WED_1700_ENGAUDIT_FC181
+MATH 151 A,Applied Mathematics I (Algebra),Computer Engineering,J. Ezearn,CE-Y1,110,Wednesday,17:00,18:55,NEB-GF,250,
+FC 181,French for Communication I,Geological Engineering,M. Damoah,GED-Y1,70,Wednesday,17:00,18:55,ENG AUDIT,1200,M_WED_1700_ENGAUDIT_FC181
+FC 181,French for Communication I,Marine Engineering,F. M. Newman,MME-Y1,55,Wednesday,17:00,18:55,ENG AUDIT,1200,M_WED_1700_ENGAUDIT_FC181
+MATH 151 A,Applied Mathematics I (Algebra),Petrochemical Engineering,I. Azure,PCE-Y1,75,Wednesday,17:00,18:55,VSLA,300,M_WED_1700_VSLA_MATH151A
+ENGL 157,Communication Skills I,Aerospace Engineering,P. Yeboah,AERO-Y1,65,Thursday,08:00,09:55,NEB-GF,250,M_THU_0800_NEBGF_ENGL157
+ENGL 157,Communication Skills I,Agricultural Engineering,P. Yeboah,AGE-Y1,70,Thursday,08:00,09:55,NEB-GF,250,M_THU_0800_NEBGF_ENGL157
+ECON 183,Principles of Economics I,Automobile Engineering,P. Owusu-Takyi,AME-Y1,60,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+ME 161,Basic Thermodynamics & Fluid Mechanics,Biomedical Engineering,K. O. Amoabeng,BME-Y1,80,Thursday,08:00,09:55,A110,180,
+ECON 183,Principles of Economics I,Civil Engineering,P. Owusu-Takyi,CEV-Y1,130,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+ECON 183/ACF,Principles of Economics I / Accounting & Finance,Geological Engineering,P. Owusu Takyi/E. Yeboah,GED-Y1,70,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+ENGL 157,Communication Skills I,Geomatic Engineering,P. Yeboah,GE-Y1,75,Thursday,08:00,09:55,NEB-GF,250,M_THU_0800_NEBGF_ENGL157
+ENGL 157,Communication Skills I,Petrochemical Engineering,K. Sarfo-Adu,PCE-Y1,75,Thursday,08:00,09:55,NEB-GF,250,M_THU_0800_NEBGF_ENGL157
+EE 151,Applied Electricity,Telecommunication Engineering,A.R. Ahmed,TE-Y1,80,Thursday,08:00,09:55,PB212,220,
+ME 157,Technical Drawing,Industrial Engineering,C. K. K. Sekyere,IE-Y1,65,Thursday,09:00,11:25,PB201,220,M_THU_0900_PB201_ME157
+ME 157,Technical Drawing,Marine Engineering,C. K. K. Sekyere,MME-Y1,55,Thursday,09:00,11:25,PB201,220,M_THU_0900_PB201_ME157
+EE 151,Applied Electricity,Materials Science and Engineering,K.A. Annan,MSE-Y1,85,Thursday,09:00,09:55,NEB-FF1,220,M_THU_0900_NEBFF1_EE151
+EE 151,Applied Electricity,Metallurgical Engineering,K.A. Annan,METE-Y1,70,Thursday,09:00,09:55,NEB-FF1,220,M_THU_0900_NEBFF1_EE151
+ME 159,Engineering Mechanics (Statics),Aerospace Engineering,G.F.K. Tay,AERO-Y1,65,Thursday,10:30,12:25,304,160,
+MATH 151 A,Applied Mathematics I (Algebra),Civil Engineering,J. Ezearn,CEV-Y1,130,Thursday,10:30,12:25,ENG AUDIT,1200,
+MATH 151 B,Applied Mathematics I (Calculus),Geological Engineering,P. A. KWABI,GED-Y1,70,Thursday,10:30,12:25,NEB-FF1,220,M_THU_1030_NEBFF1_MATH151B
+ME 157 (P),Technical Drawing (Practicals),Mechanical Engineering,M. N. Sackey,ME-Y1,130,Thursday,10:30,14:55,D/E,200,
+METE 151,METE 151 (Metallurgical Engineering),Metallurgical Engineering,B. Koomson,METE-Y1,70,Thursday,10:30,11:25,303,160,
+MATH 151 B,Applied Mathematics I (Calculus),Petroleum Engineering,P. A. KWABI,PE-Y1,95,Thursday,10:30,12:25,NEB-FF1,220,M_THU_1030_NEBFF1_MATH151B
+ME 161,Basic Thermodynamics & Fluid Mechanics,Telecommunication Engineering,P. O. Tawiah,TE-Y1,80,Thursday,10:30,12:25,NEB-FF2,220,
+EE 151,Applied Electricity,Automobile Engineering,F.A.ACHEAMPON,AME-Y1,60,Thursday,11:30,12:25,PB201,220,M_THU_1130_PB201_EE151
+EE 151,Applied Electricity,Marine Engineering,F.A. ACHEAMPONG,MME-Y1,55,Thursday,11:30,12:25,PB201,220,M_THU_1130_PB201_EE151
+ME 195,Workshop Practice I,Materials Science and Engineering,C.K.K. Sekyere,MSE-Y1,85,Thursday,11:30,16:55,LAB,200,
+ME 195,Workshop Practice I,Metallurgical Engineering,C.K.K. Sekyere,METE-Y1,70,Thursday,11:30,15:55,LAB,200,
+MATH 151 B,Applied Mathematics I (Calculus),Agricultural Engineering,J. K. K. ASAMOAH,AGE-Y1,70,Thursday,13:00,14:55,PB020,220,M_THU_1300_PB020_MATH151B
+ENGL 157,Communication Skills I,Automobile Engineering,K. Sarfo-Adu,AME-Y1,60,Thursday,13:00,14:55,ENG AUDIT,1200,M_THU_1300_ENGAUDIT_ENGL157
+MATH 151 B,Applied Mathematics I (Calculus),Biomedical Engineering,J. K. K. ASAMOAH,BME-Y1,80,Thursday,13:00,14:55,PB020,220,M_THU_1300_PB020_MATH151B
+ENGL 157,Communication Skills I,Chemical Engineering,K. Sarfo-Adu,CHE-Y1,95,Thursday,13:00,14:55,ENG AUDIT,1200,M_THU_1300_ENGAUDIT_ENGL157
+MATH 151 B,Applied Mathematics I (Calculus),Computer Engineering,J. Ezearn,CE-Y1,110,Thursday,13:00,14:55,NEB-SF,220,
+ENGL 157,Communication Skills I,Electrical and Electronic Engineering,K. Sarfo-Adu,EE-Y1,115,Thursday,13:00,14:55,ENG AUDIT,1200,M_THU_1300_ENGAUDIT_ENGL157
+ME 159,Engineering Mechanics (Statics),Petroleum Engineering,P. O. Tawiah,PE-Y1,95,Thursday,13:00,14:55,PB001,300,
+ME 159,Engineering Mechanics (Statics),Geomatic Engineering,D. E. K. Dzebre,GE-Y1,75,Thursday,14:00,15:55,PB014,220,
+MATH 151 B,Applied Mathematics I (Calculus),Aerospace Engineering,G. O. FOSU,AERO-Y1,65,Thursday,15:00,16:55,PB214,220,M_THU_1500_PB214_MATH151B
+CE 155,CE 155 (Agricultural Engineering),Agricultural Engineering,R.A. Buamah/Miriam,AGE-Y1,70,Thursday,15:00,16:55,ENG AUDIT,1200,M_THU_1500_ENGAUDIT_CE155
+BME 161,BME 161 (Biomedical Engineering),Biomedical Engineering,P. Adjei,BME-Y1,80,Thursday,15:00,16:55,PB020,220,
+COE 181,Basic Mechanics / Computing Fundamentals,Computer Engineering,K.O. Gyasi,CE-Y1,110,Thursday,15:00,15:55,NEB-SF,220,
+EE 167,Electrical Machines Fundamentals,Electrical and Electronic Engineering,C. Asiedu,EE-Y1,115,Thursday,15:00,16:55,NEB-GF,250,
+MATH 151 B,Applied Mathematics I (Calculus),Industrial Engineering,G.O. Fosu,IE-Y1,65,Thursday,15:00,16:55,PB214,220,M_THU_1500_PB214_MATH151B
+MATH 151 B,Applied Mathematics I (Calculus),Marine Engineering,G.O. FOSU,MME-Y1,55,Thursday,15:00,16:55,PB214,220,M_THU_1500_PB214_MATH151B
+CE 155,CE 155 (Mechanical Engineering),Mechanical Engineering,R.A. Buamah/Miriam,ME-Y1,130,Thursday,15:00,16:55,ENG AUDIT,1200,M_THU_1500_ENGAUDIT_CE155
+ME 159,Engineering Mechanics (Statics),Petrochemical Engineering,S. Boahen,PCE-Y1,75,Thursday,15:00,16:55,PB012,220,
+CE 155,CE 155 (Telecommunication Engineering),Telecommunication Engineering,R.A. Buamah/Miriam,TE-Y1,80,Thursday,15:00,16:55,ENG AUDIT,1200,M_THU_1500_ENGAUDIT_CE155
+ME 161,Basic Thermodynamics & Fluid Mechanics,Geological Engineering,F.W.A. Adam,GED-Y1,70,Thursday,16:00,17:55,PB212,220,
+MATH 151 B,Applied Mathematics I (Calculus),Automobile Engineering,I. AZURE,AME-Y1,60,Thursday,17:00,18:55,PB214,220,M_THU_1700_PB214_MATH151B
+ME 159,Engineering Mechanics (Statics),Chemical Engineering,E. A. Asante,CHE-Y1,95,Thursday,17:00,18:55,VSLA,300,
+CE 153,CE 153 (Civil Engineering),Civil Engineering,V. K. A. Acquaah/F.,CEV-Y1,130,Thursday,17:00,18:55,NEB-GF,250,
+MATH 151 B,Applied Mathematics I (Calculus),Geomatic Engineering,I. AZURE,GE-Y1,75,Thursday,17:00,18:55,PB214,220,M_THU_1700_PB214_MATH151B
+CHE 151,CHE 151 (Petrochemical Engineering),Petrochemical Engineering,F. OPOKU,PCE-Y1,75,Thursday,17:00,18:55,PB020,220,
+PE 151,PE 151 (Petroleum Engineering),Petroleum Engineering,M.K. Laryea,PE-Y1,95,Thursday,17:00,18:55,PB020,220,
+CE 155,CE 155 (Aerospace Engineering),Aerospace Engineering,R.A. Buamah/Miriam,AERO-Y1,65,Friday,08:00,09:55,ENG AUDIT,1200,M_FRI_0800_ENGAUDIT_CE155
+COE 153,Introduction to Programming (C/C++),Biomedical Engineering,G.S. Klogo/ M. E. E. Acquah,BME-Y1,80,Friday,08:00,12:25,LAB,200,
+MATH 151 B,Applied Mathematics I (Calculus),Civil Engineering,J. Ackora -Prah,CEV-Y1,130,Friday,08:00,09:55,NEB-GF,250,
+CE 155,CE 155 (Computer Engineering),Computer Engineering,K. Nyarko,CE-Y1,110,Friday,08:00,09:55,ENG AUDIT,1200,M_FRI_0800_ENGAUDIT_CE155
+ME 161,Basic Thermodynamics & Fluid Mechanics,Electrical and Electronic Engineering,D.E.K. Dzebre,EE-Y1,115,Friday,08:00,08:55,NEB-SF,220,
+GED 153,GED 153 (Geological Engineering),Geological Engineering,D.O.B. Nuamah/A,GED-Y1,70,Friday,08:00,12:25,N1,160,
+GE 151 (P),GE 151 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,J. A. Quaye-Ballard,GE-Y1,75,Friday,08:00,09:55,LT,250,
+CE 155,CE 155 (Industrial Engineering),Industrial Engineering,R.A. Buamah/H.M.K.,IE-Y1,65,Friday,08:00,09:55,ENG AUDIT,1200,M_FRI_0800_ENGAUDIT_CE155
+ME 159,Engineering Mechanics (Statics),Marine Engineering,A.K. Sunnu,MME-Y1,55,Friday,08:00,09:55,PB001,300,M_FRI_0800_PB001_ME159
+ME 159,Engineering Mechanics (Statics),Materials Science and Engineering,A.K. Sunnu,MSE-Y1,85,Friday,08:00,09:55,PB001,300,M_FRI_0800_PB001_ME159
+MATH 151 B,Applied Mathematics I (Calculus),Mechanical Engineering,L. Adu-Ansah,ME-Y1,130,Friday,08:00,09:55,PB214,220,
+PE 155,PE 155 (Petroleum Engineering),Petroleum Engineering,Y. A. Sokama,PE-Y1,95,Friday,08:00,09:55,PB014,220,
+EE 151,Applied Electricity,Electrical and Electronic Engineering,F. B. Effah,EE-Y1,115,Friday,09:00,09:55,NEB-SF,220,
+EE 151,Applied Electricity,Aerospace Engineering,N. K. Prah II,AERO-Y1,65,Friday,10:30,11:25,206,160,
+AE 153,AE 153 (Agricultural Engineering),Agricultural Engineering,E. Bessah,AGE-Y1,70,Friday,10:30,12:25,PB208,220,
+AME 167,AME 167 (Automobile Engineering),Automobile Engineering,G. F. K. Tay,AME-Y1,60,Friday,10:30,12:25,304,160,
+ME 159,Engineering Mechanics (Statics),Computer Engineering,F.K.A. Nyarko,CE-Y1,110,Friday,10:30,12:25,NEB-TF,220,
+ME 157 (P),Technical Drawing (Practicals),Industrial Engineering,C. K. K. Sekyere,IE-Y1,65,Friday,10:30,12:25,D/E,200,
+ME 157 (P),Technical Drawing (Practicals),Marine Engineering,C. K. K. Sekyere,MME-Y1,55,Friday,10:30,12:25,D/E,200,
+MSE 153 (P),MSE 153 Laboratory Practicals (Materials Science and Engineering),Materials Science and Engineering,J. A. K. Quansah Jnr,MSE-Y1,85,Friday,10:30,15:55,LAB,200,
+MSE 153 (P),MSE 153 Laboratory Practicals (Metallurgical Engineering),Metallurgical Engineering,J. A. K. Quansah Jnr,METE-Y1,70,Friday,10:30,15:55,LAB,200,
+PE 155,PE 155 Engineering Laboratory (Petroleum Engineering),Petroleum Engineering,Y. A. Sokama,PE-Y1,95,Friday,10:30,12:25,LAB,200,
+ME 159,Engineering Mechanics (Statics),Telecommunication Engineering,A.K. Sunnu,TE-Y1,80,Friday,10:30,12:25,PB001,300,
+AERO 157,AERO 157 (Aerospace Engineering),Aerospace Engineering,D. K. Oppong,AERO-Y1,65,Friday,13:00,14:55,PB212,220,
+ME 159,Engineering Mechanics (Statics),Agricultural Engineering,J. Aveyire,AGE-Y1,70,Friday,13:00,14:55,PB008,220,
+ME 159,Engineering Mechanics (Statics),Automobile Engineering,C. K. K. Sekyere,AME-Y1,60,Friday,13:00,14:55,PB214,220,M_FRI_1300_PB214_ME159
+ME 161,Basic Thermodynamics & Fluid Mechanics,Biomedical Engineering,K. O. Amoabeng,BME-Y1,80,Friday,13:00,13:55,A110,180,
+ME 159,Engineering Mechanics (Statics),Geological Engineering,S. Boahen,GED-Y1,70,Friday,13:00,14:55,PB014,220,
+ME 159,Engineering Mechanics (Statics),Industrial Engineering,C. K. K. Sekyere,IE-Y1,65,Friday,13:00,14:55,PB214,220,M_FRI_1300_PB214_ME159
+ME 159,Engineering Mechanics (Statics),Mechanical Engineering,A.K. Sunnu,ME-Y1,130,Friday,13:00,14:55,NEB-TF,220,
+CE 151,CE 151 (Civil Engineering),Civil Engineering,R.O. Afrifa/C.K. Kankam,CEV-Y1,130,Friday,14:00,15:55,FOSS B4,250,
+ME 161,Basic Thermodynamics & Fluid Mechanics,Computer Engineering,G.F. Tay,CE-Y1,110,Friday,14:00,14:55,VSLA,300,
+AERO 157,AERO 157 Engineering Laboratory (Aerospace Engineering),Aerospace Engineering,D. K. Oppong,AERO-Y1,65,Friday,15:00,16:55,LAB,200,
+MATH 151 B,Applied Mathematics I (Calculus),Chemical Engineering,I. Azure,CHE-Y1,95,Friday,15:00,16:55,NEB-FF1,220,M_FRI_1500_NEBFF1_MATH151B
+MATH 151 B,Applied Mathematics I (Calculus),Petrochemical Engineering,I. Azure,PCE-Y1,75,Friday,15:00,16:55,NEB-FF1,220,M_FRI_1500_NEBFF1_MATH151B
+CHE 153,CHE 153 (Chemical Engineering),Chemical Engineering,M. K. Laryea,CHE-Y1,95,Friday,17:00,18:55,PB020,220,
+ME 159,Engineering Mechanics (Statics),Civil Engineering,J. Aveyire,CEV-Y1,130,Friday,17:00,18:55,NEB-SF,220,
+MATH 251 A,Differential Equations & Linear Algebra,Aerospace Engineering,F. A. WIREKO,AERO-Y2,65,Monday,08:00,09:55,NEB-FF1,220,M_MON_0800_NEBFF1_MATH251A
+MATH 251 A,Differential Equations & Linear Algebra,Agricultural Engineering,F. A. WIREKO,AGE-Y2,70,Monday,08:00,09:55,NEB-FF1,220,M_MON_0800_NEBFF1_MATH251A
+CE 255,CE 255 (Geological Engineering),Geological Engineering,J.W. Ampofo/J. O. Twumasi,GED-Y2,70,Monday,08:00,09:55,303,160,
+MATH 251 A,Differential Equations & Linear Algebra,Marine Engineering,M. BOATENG,MME-Y2,55,Monday,08:00,09:55,FOSS B4,250,M_MON_0800_FOSSB4_MATH251A
+MSE 251,MSE 251 (Materials Science and Engineering),Materials Science and Engineering,A. A. Adjaottor,MSE-Y2,85,Monday,08:00,09:55,PB212,220,
+MATH 251 A,Differential Equations & Linear Algebra,Mechanical Engineering,M. BOATENG,ME-Y2,130,Monday,08:00,09:55,FOSS B4,250,M_MON_0800_FOSSB4_MATH251A
+CHE 253,CHE 253 (Petrochemical Engineering),Petrochemical Engineering,E.S. Dogbe,PCE-Y2,75,Monday,08:00,09:55,N1,160,
+EE 287,EE 287 (Telecommunication Engineering),Telecommunication Engineering,J. D. Gadze,TE-Y2,80,Monday,08:00,09:55,A110,180,
+BME 291,BME 291 (Biomedical Engineering),Biomedical Engineering,D. A. Addo,BME-Y2,80,Monday,10:30,11:25,303,160,
+CE 251,CE 251 (Civil Engineering),Civil Engineering,"E, AMPONSAH/C.K.",CEV-Y2,130,Monday,10:30,12:25,NEB-TF,220,
+COE 253,Digital Systems Design,Computer Engineering,P. A Kwabi,CE-Y2,110,Monday,10:30,12:25,FOSS B4,250,
+CENG 291,Engineering in Society,Electrical and Electronic Engineering,N. Prah II,EE-Y2,115,Monday,10:30,12:25,NEB-SF,220,
+GED 267,GED 267 (Geological Engineering),Geological Engineering,A. K. Kwaw,GED-Y2,70,Monday,10:30,12:25,LT,250,
+GE 271,GE 271 (Geomatic Engineering),Geomatic Engineering,A. Arko-Adjei/S. Osah,GE-Y2,75,Monday,10:30,12:25,GIS LAB,120,
+MATH 251 A,Differential Equations & Linear Algebra,Materials Science and Engineering,J. K. K. ASAMOAH,MSE-Y2,85,Monday,10:30,12:25,PB014,220,M_MON_1030_PB014_MATH251A
+ME 259,ME 259 (Mechanical Engineering),Mechanical Engineering,M. N. Sackey,ME-Y2,130,Monday,10:30,14:55,D/E,200,
+MATH 251 A,Differential Equations & Linear Algebra,Metallurgical Engineering,J. K. K. ASAMOAH,METE-Y2,70,Monday,10:30,12:25,PB014,220,M_MON_1030_PB014_MATH251A
+CHE 251,CHE 251 (Petrochemical Engineering),Petrochemical Engineering,G. Ohemeng-Boahen,PCE-Y2,75,Monday,10:30,12:25,PB212,220,
+ME 265,ME 265 (Agricultural Engineering),Agricultural Engineering,F. K. Forson,AGE-Y2,70,Monday,13:00,14:55,LT,250,
+MATH 251 A,Differential Equations & Linear Algebra,Automobile Engineering,J. K. K. ASAMOAH,AME-Y2,60,Monday,13:00,14:55,PB001,300,M_MON_1300_PB001_MATH251A
+MATH 251 A,Differential Equations & Linear Algebra,Biomedical Engineering,R. E. EGHAN,BME-Y2,80,Monday,13:00,14:55,FOSS B4,250,M_MON_1300_FOSSB4_MATH251A
+CHE 251,CHE 251 (Chemical Engineering),Chemical Engineering,M. Rockson,CHE-Y2,95,Monday,13:00,14:55,PB014,220,
+MATH 251 A,Differential Equations & Linear Algebra,Civil Engineering,F. A. WIREKO,CEV-Y2,130,Monday,13:00,14:55,NEB-TF,220,
+COE 271,Computer Organisation & Architecture,Computer Engineering,B. Kommey,CE-Y2,110,Monday,13:00,14:55,NEB-GF,250,
+EE 261,EE 261 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,F. B. Effah,EE-Y2,115,Monday,13:00,13:55,NEB-SF,220,
+GE 261,GE 261 (Geomatic Engineering),Geomatic Engineering,J. W. D. Ayer/S. Osah,GE-Y2,75,Monday,13:00,14:55,VCR,300,
+MSE 255,MSE 255 (Materials Science and Engineering),Materials Science and Engineering,P. Aggrey,MSE-Y2,85,Monday,13:00,13:55,PB020,220,M_MON_1300_PB020_MSE255
+MSE 255,MSE 255 (Metallurgical Engineering),Metallurgical Engineering,P. Aggrey,METE-Y2,70,Monday,13:00,13:55,PB020,220,M_MON_1300_PB020_MSE255
+MATH 251 A,Differential Equations & Linear Algebra,Petrochemical Engineering,J. K. K. ASAMOAH,PCE-Y2,75,Monday,13:00,14:55,PB001,300,M_MON_1300_PB001_MATH251A
+MATH 251 A,Differential Equations & Linear Algebra,Petroleum Engineering,R. E. EGHAN,PE-Y2,95,Monday,13:00,14:55,FOSS B4,250,M_MON_1300_FOSSB4_MATH251A
+TE 253,TE 253 (Telecommunication Engineering),Telecommunication Engineering,K. O. B Obour-Agyekum,TE-Y2,80,Monday,13:00,14:55,A110,180,
+EE 291,EE 291 Engineering Laboratory (Electrical and Electronic Engineering),Electrical and Electronic Engineering,E. A. Frimpong,EE-Y2,115,Monday,14:00,16:55,LAB,200,
+MSE 257,MSE 257 (Materials Science and Engineering),Materials Science and Engineering,P. Aggrey,MSE-Y2,85,Monday,14:00,14:55,ECR,220,
+ME 295 (P),ME 295 Laboratory Practicals (Agricultural Engineering),Agricultural Engineering,F. W. Adam,AGE-Y2,70,Monday,15:00,18:55,LAB,200,
+ME 281,ME 281 (Automobile Engineering),Automobile Engineering,S. Boahen,AME-Y2,60,Monday,15:00,16:55,FOSS B4,250,M_MON_1500_FOSSB4_ME281
+CE 271,CE 271 (Civil Engineering),Civil Engineering,Y. A. Tuffour/D.A.,CEV-Y2,130,Monday,15:00,16:55,VSLA,300,
+MATH 251 A,Differential Equations & Linear Algebra,Computer Engineering,F.A WIREKO,CE-Y2,110,Monday,15:00,16:55,NEB-TF,220,M_MON_1500_NEBTF_MATH251A
+MATH 251 A,Differential Equations & Linear Algebra,Geological Engineering,F. A. WIREKO,GED-Y2,70,Monday,15:00,16:55,NEB-TF,220,M_MON_1500_NEBTF_MATH251A
+GE 281,GE 281 (Geomatic Engineering),Geomatic Engineering,I. Dadzie/ C. Y. Asante,GE-Y2,75,Monday,15:00,16:55,N2,160,
+ME 281,ME 281 (Industrial Engineering),Industrial Engineering,S. Boahen,IE-Y2,65,Monday,15:00,16:55,FOSS B4,250,M_MON_1500_FOSSB4_ME281
+ME 281,ME 281 (Marine Engineering),Marine Engineering,S. Boahen,MME-Y2,55,Monday,15:00,16:55,FOSS B4,250,M_MON_1500_FOSSB4_ME281
+CHE 255,CHE 255 (Petrochemical Engineering),Petrochemical Engineering,E. S. Dogbe,PCE-Y2,75,Monday,15:00,15:55,PB212,220,
+CENG 291,Engineering in Society,Telecommunication Engineering,J. O. Agyemang,TE-Y2,80,Monday,15:00,16:55,LT,250,
+MME 255,MME 255 (Automobile Engineering),Automobile Engineering,D. E. K. Dzebre,AME-Y2,60,Monday,17:00,18:55,PB214,220,M_MON_1700_PB214_MME255
+CHE 259,CHE 259 (Chemical Engineering),Chemical Engineering,M. Mensah,CHE-Y2,95,Monday,17:00,18:55,PB008,220,
+MME 255,MME 255 (Industrial Engineering),Industrial Engineering,D. E. K. Dzebre,IE-Y2,65,Monday,17:00,18:55,PB214,220,M_MON_1700_PB214_MME255
+MME 255,MME 255 (Marine Engineering),Marine Engineering,D. E. K. Dzebre,MME-Y2,55,Monday,17:00,18:55,PB214,220,M_MON_1700_PB214_MME255
+ME 259,ME 259 (Mechanical Engineering),Mechanical Engineering,M. N. Sackey,ME-Y2,130,Monday,17:00,18:55,D/E,200,
+PE 251,PE 251 (Petroleum Engineering),Petroleum Engineering,C.D. Adenutsi,PE-Y2,95,Monday,17:00,18:55,LT,250,
+ENGL 263,Literature & Technical Communication,Aerospace Engineering,J. kuutiero,AERO-Y2,65,Tuesday,08:00,08:55,PB214,220,M_TUE_0800_PB214_ENGL263
+ME 259,ME 259 (Agricultural Engineering),Agricultural Engineering,E. A. Asante,AGE-Y2,70,Tuesday,08:00,12:25,MAIN LIB. LAB,150,
+BME 285,BME 285 (Biomedical Engineering),Biomedical Engineering,D. A. Y. Agyapong,BME-Y2,80,Tuesday,08:00,09:55,LT,250,
+ENGL 263,Literature & Technical Communication,Geomatic Engineering,J. kuutiero,GE-Y2,75,Tuesday,08:00,08:55,PB214,220,M_TUE_0800_PB214_ENGL263
+ME 261,ME 261 (Mechanical Engineering),Mechanical Engineering,J. Ampofo,ME-Y2,130,Tuesday,08:00,09:55,PB014,220,
+CENG 291,Engineering in Society,Petroleum Engineering,S. Erzuah,PE-Y2,95,Tuesday,08:00,09:55,PB008,220,
+TE 291 (P),TE 291 Laboratory Practicals (Telecommunication Engineering),Telecommunication Engineering,E. A. Affum,TE-Y2,80,Tuesday,08:00,12:25,LAB,200,
+AERO 293 (P),AERO 293 Laboratory Practicals (Aerospace Engineering),Aerospace Engineering,D. K. Oppong,AERO-Y2,65,Tuesday,09:00,12:25,LAB,200,
+CHE 255,CHE 255 (Chemical Engineering),Chemical Engineering,Zs. Momade,CHE-Y2,95,Tuesday,10:30,12:25,PB001,300,
+COE 251 (P),Data Structures & Algorithms (Practicals),Electrical and Electronic Engineering,P. Adjei,EE-Y2,115,Tuesday,10:30,13:55,LAB,200,
+MATH 251 A,Differential Equations & Linear Algebra,Geomatic Engineering,M. BOATENG,GE-Y2,75,Tuesday,10:30,12:25,PB212,220,
+ME 255,ME 255 (Mechanical Engineering),Mechanical Engineering,P. Y. Andoh,ME-Y2,130,Tuesday,10:30,12:25,FOSS B4,250,
+METE 251,METE 251 (Metallurgical Engineering),Metallurgical Engineering,E. Gikunoo,METE-Y2,70,Tuesday,10:30,11:25,PB208,220,
+CHE 255,CHE 255 (Petrochemical Engineering),Petrochemical Engineering,E. S. Dogbe,PCE-Y2,75,Tuesday,10:30,12:25,ROOM A,160,
+ME 251,Applied Thermodynamics I,Aerospace Engineering,Y. A. K. Fiagbe,AERO-Y2,65,Tuesday,13:00,14:55,VCR,300,
+CENG 291,Engineering in Society,Biomedical Engineering,N.K. Akrasi-Mensah,BME-Y2,80,Tuesday,13:00,14:55,PB008,220,
+CE 259,CE 259 (Civil Engineering),Civil Engineering,V. K. A. Acquaah,CEV-Y2,130,Tuesday,13:00,14:55,VSLA,300,
+COE 281,Object-Oriented Programming,Computer Engineering,T-S.M.A Adjaidoo,CE-Y2,110,Tuesday,13:00,14:55,NEB-FF1,220,
+GE 271 (P),GE 271 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,A. Arko-Adjei,GE-Y2,75,Tuesday,13:00,14:55,GIS LAB,120,
+ACF 255,Principles of Accounting & Finance,Materials Science and Engineering,C. Oppong,MSE-Y2,85,Tuesday,13:00,14:55,BLOCK D,160,
+GED 251,GED 251 (Metallurgical Engineering),Metallurgical Engineering,M. C. Wilson,METE-Y2,70,Tuesday,13:00,14:55,N2,160,
+ME 255,ME 255 (Petroleum Engineering),Petroleum Engineering,P. Y Andoh,PE-Y2,95,Tuesday,13:00,14:55,PB012,220,
+ME 255,ME 255 (Agricultural Engineering),Agricultural Engineering,S. Boahen,AGE-Y2,70,Tuesday,14:00,14:55,303,160,
+ME 261,ME 261 (Aerospace Engineering),Aerospace Engineering,J. Ampofo,AERO-Y2,65,Tuesday,15:00,16:55,PB201,220,M_TUE_1500_PB201_ME261
+ME 261,ME 261 (Automobile Engineering),Automobile Engineering,J. Ampofo,AME-Y2,60,Tuesday,15:00,16:55,PB201,220,M_TUE_1500_PB201_ME261
+MATH 251 A,Differential Equations & Linear Algebra,Chemical Engineering,B. BARNES,CHE-Y2,95,Tuesday,15:00,16:55,PB008,220,
+CENG 291,Engineering in Society,Computer Engineering,N.K. Akrasi-Mensah/P. Odame,CE-Y2,110,Tuesday,15:00,16:55,NEB-FF1,220,
+EE 271,EE 271 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,Y.O.M. Sekyere,EE-Y2,115,Tuesday,15:00,16:55,NEB-SF,220,
+GED 251,GED 251 (Geological Engineering),Geological Engineering,M. C. Wilson,GED-Y2,70,Tuesday,15:00,15:55,PB208,220,
+GE 261 (P),GE 261 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,J. W. D. Ayer/S. Osah,GE-Y2,75,Tuesday,15:00,18:55,ROOM A,160,
+MATH 251 A,Differential Equations & Linear Algebra,Industrial Engineering,F. A. WIREKO,IE-Y2,65,Tuesday,15:00,16:55,FOSS B4,250,M_TUE_1500_FOSSB4_MATH251A
+MATH 251 A,Differential Equations & Linear Algebra,Telecommunication Engineering,F. A. WIREKO,TE-Y2,80,Tuesday,15:00,16:55,FOSS B4,250,M_TUE_1500_FOSSB4_MATH251A
+CHE 261,CHE 261 (Petrochemical Engineering),Petrochemical Engineering,J. Bonsu,PCE-Y2,75,Tuesday,16:00,17:55,N2,160,
+CENG 291,Engineering in Society,Aerospace Engineering,D. K. Oppong,AERO-Y2,65,Tuesday,17:00,18:55,PB212,220,
+ME 251,Applied Thermodynamics I,Agricultural Engineering,Y.A.K. Fiagbe,AGE-Y2,70,Tuesday,17:00,18:55,PB008,220,
+CENG 291,Engineering in Society,Automobile Engineering,K.O. Amoabeng,AME-Y2,60,Tuesday,17:00,18:55,ENG AUDIT,1200,M_TUE_1700_ENGAUDIT_CENG291
+CE 257,CE 257 (Civil Engineering),Civil Engineering,J. B. Osei/ A. Ababio-Donkor,CEV-Y2,130,Tuesday,17:00,18:55,NEB-FF1,220,
+MATH 251 A,Differential Equations & Linear Algebra,Electrical and Electronic Engineering,B. BARNES,EE-Y2,115,Tuesday,17:00,18:55,NEB-SF,220,
+CENG 291,Engineering in Society,Industrial Engineering,F. K. A. Nyarko,IE-Y2,65,Tuesday,17:00,18:55,ENG AUDIT,1200,M_TUE_1700_ENGAUDIT_CENG291
+CENG 291,Engineering in Society,Marine Engineering,F. W. Adam,MME-Y2,55,Tuesday,17:00,18:55,ENG AUDIT,1200,M_TUE_1700_ENGAUDIT_CENG291
+CENG 291,Engineering in Society,Mechanical Engineering,S. Boahen,ME-Y2,130,Tuesday,17:00,18:55,ENG AUDIT,1200,M_TUE_1700_ENGAUDIT_CENG291
+TE 255,TE 255 (Telecommunication Engineering),Telecommunication Engineering,J. O. Agyemang,TE-Y2,80,Tuesday,18:00,18:55,PB020,220,
+ME 295 (P),ME 295 Laboratory Practicals (Aerospace Engineering),Aerospace Engineering,D. K. Oppong,AERO-Y2,65,Wednesday,08:00,12:25,LAB,200,
+CENG 291,Engineering in Society,Agricultural Engineering,J. D. Lavie,AGE-Y2,70,Wednesday,08:00,09:55,VSLA,300,
+COE 271,Computer Organisation & Architecture,Biomedical Engineering,B. Kommey,BME-Y2,80,Wednesday,08:00,09:55,PB008,220,
+CENG 291,Engineering in Society,Civil Engineering,H. Essandoh/E. Appiah-Effah,CEV-Y2,130,Wednesday,08:00,09:55,ENG AUDIT,1200,
+MATH 251 B,Vector Calculus & Numerical Analysis,Computer Engineering,F.A WIREKO,CE-Y2,110,Wednesday,08:00,09:55,NEB-GF,250,M_WED_0800_NEBGF_MATH251B
+MATH 251 B,Vector Calculus & Numerical Analysis,Geological Engineering,F.A. WIREKO,GED-Y2,70,Wednesday,08:00,09:55,NEB-GF,250,M_WED_0800_NEBGF_MATH251B
+GE 251,GE 251 (Geomatic Engineering),Geomatic Engineering,T. Tienaah/ H. A. Ahorsu,GE-Y2,75,Wednesday,08:00,09:55,PB212,220,
+MSE 257,MSE 257 (Materials Science and Engineering),Materials Science and Engineering,P. Aggrey,MSE-Y2,85,Wednesday,08:00,09:55,ECR,220,
+ME 295 (P),ME 295 Laboratory Practicals (Mechanical Engineering),Mechanical Engineering,D. A. Quansah,ME-Y2,130,Wednesday,08:00,12:25,LAB,200,
+MSE 251,MSE 251 (Metallurgical Engineering),Metallurgical Engineering,A. A. Adjaottor,METE-Y2,70,Wednesday,08:00,09:55,N2,160,
+PE 257,PE 257 (Petroleum Engineering),Petroleum Engineering,Y. Sokama,PE-Y2,95,Wednesday,08:00,09:55,N1,160,
+MME 291,MME 291 (Marine Engineering),Marine Engineering,I. Boneudi,MME-Y2,55,Wednesday,09:00,11:25,ROOM A,160,
+COE 281,Object-Oriented Programming,Biomedical Engineering,P. Adjei,BME-Y2,80,Wednesday,10:30,12:25,LAB,200,
+CE 251,CE 251 (Geological Engineering),Geological Engineering,J. O. Twumasi/ J.W. Ampofo,GED-Y2,70,Wednesday,10:30,12:25,LT,250,
+CENG 291,Engineering in Society,Geomatic Engineering,E. V. S. Kwarteng/K.,GE-Y2,75,Wednesday,10:30,12:25,PB201,220,
+MSE 255,MSE 255 (Materials Science and Engineering),Materials Science and Engineering,P. Aggrey,MSE-Y2,85,Wednesday,10:30,12:25,NEB-FF1,220,M_WED_1030_NEBFF1_MSE255
+MSE 255,MSE 255 (Metallurgical Engineering),Metallurgical Engineering,P. Aggrey,METE-Y2,70,Wednesday,10:30,12:25,NEB-FF1,220,M_WED_1030_NEBFF1_MSE255
+EE 287,EE 287 (Telecommunication Engineering),Telecommunication Engineering,J. D. Gadze,TE-Y2,80,Wednesday,10:30,11:25,VSLA,300,
+MATH 251 B,Vector Calculus & Numerical Analysis,Aerospace Engineering,F. A. WIREKO,AERO-Y2,65,Wednesday,13:00,14:55,FOSS B4,250,M_WED_1300_FOSSB4_MATH251B
+MATH 251 B,Vector Calculus & Numerical Analysis,Agricultural Engineering,F. A. WIREKO,AGE-Y2,70,Wednesday,13:00,14:55,FOSS B4,250,M_WED_1300_FOSSB4_MATH251B
+MATH 251 B,Vector Calculus & Numerical Analysis,Biomedical Engineering,R. E. EGHAN,BME-Y2,80,Wednesday,13:00,14:55,VSLA,300,M_WED_1300_VSLA_MATH251B
+CHE 261,CHE 261 (Chemical Engineering),Chemical Engineering,D. A. Anang,CHE-Y2,95,Wednesday,13:00,14:55,NEB-FF2,220,
+COE 251,Data Structures & Algorithms,Electrical and Electronic Engineering,P. Adjei,EE-Y2,115,Wednesday,13:00,14:55,NEB-SF,220,
+MATH 251 B,Vector Calculus & Numerical Analysis,Geomatic Engineering,M. BOATENG,GE-Y2,75,Wednesday,13:00,14:55,303,160,
+MATH 251 B,Vector Calculus & Numerical Analysis,Materials Science and Engineering,J. K. K. ASAMOAH,MSE-Y2,85,Wednesday,13:00,14:55,PB001,300,M_WED_1300_PB001_MATH251B
+MATH 251 B,Vector Calculus & Numerical Analysis,Metallurgical Engineering,J. K. K. ASAMOAH,METE-Y2,70,Wednesday,13:00,14:55,PB001,300,M_WED_1300_PB001_MATH251B
+MATH 251 B,Vector Calculus & Numerical Analysis,Petroleum Engineering,R. E. EGHAN,PE-Y2,95,Wednesday,13:00,14:55,VSLA,300,M_WED_1300_VSLA_MATH251B
+TE 253,TE 253 (Telecommunication Engineering),Telecommunication Engineering,K. O. B Obour-Agyekum,TE-Y2,80,Wednesday,13:00,13:55,PB214,220,
+ME 255,ME 255 (Automobile Engineering),Automobile Engineering,D. E. K. Dzebre,AME-Y2,60,Wednesday,15:00,15:55,NEB-GF,250,M_WED_1500_NEBGF_ME255
+BME 265,BME 265 (Biomedical Engineering),Biomedical Engineering,Prince Odame,BME-Y2,80,Wednesday,15:00,16:55,PB208,220,
+MATH 251 B,Vector Calculus & Numerical Analysis,Civil Engineering,F. A. WIREKO,CEV-Y2,130,Wednesday,15:00,16:55,PB214,220,
+COE 261,Discrete Mathematics for Computer Engineering,Computer Engineering,N.K. Akrasi-Mensah/E. T.,CE-Y2,110,Wednesday,15:00,16:55,NEB-FF1,220,
+EE 265,EE 265 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,D. Kwegyir,EE-Y2,115,Wednesday,15:00,16:55,NEB-SF,220,
+GED 251,GED 251 (Geological Engineering),Geological Engineering,M. C. Wilson,GED-Y2,70,Wednesday,15:00,16:55,303,160,
+GE 263 (P),GE 263 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,T. Tienaah/A. A. Acheampong,GE-Y2,75,Wednesday,15:00,18:55,PRACTICALS,250,
+ME 255,ME 255 (Industrial Engineering),Industrial Engineering,D. E. K. Dzebre,IE-Y2,65,Wednesday,15:00,15:55,NEB-GF,250,M_WED_1500_NEBGF_ME255
+MME 255,MME 255 (Marine Engineering),Marine Engineering,D. E. K. Dzebre,MME-Y2,55,Wednesday,15:00,15:55,NEB-GF,250,M_WED_1500_NEBGF_ME255
+ME 255,ME 255 (Aerospace Engineering),Aerospace Engineering,A. Agyei-Agyemang,AERO-Y2,65,Wednesday,16:00,17:55,206,160,
+ME 265,ME 265 (Agricultural Engineering),Agricultural Engineering,F. K. Forson,AGE-Y2,70,Wednesday,16:00,16:55,PB201,220,
+SOC 255,Sociology for Engineers,Metallurgical Engineering,K. Boateng,METE-Y2,70,Wednesday,16:00,17:55,VCR,300,
+TE 251,TE 251 (Telecommunication Engineering),Telecommunication Engineering,E. A. Affum,TE-Y2,80,Wednesday,17:00,18:55,PB001,300,
+ECON 183/ACF,Principles of Economics I / Accounting & Finance,Biomedical Engineering,P. Owusu Takyi/E. Yeboah,BME-Y2,80,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+CHE 257,CHE 257 (Chemical Engineering),Chemical Engineering,P. Boakye,CHE-Y2,95,Thursday,08:00,09:55,PB014,220,M_THU_0800_PB014_CHE257
+ECON 183/ACF,Principles of Economics I / Accounting & Finance,Computer Engineering,P. Owusu Takyi/E. Yeboah,CE-Y2,110,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+CE 255,CE 255 (Geological Engineering),Geological Engineering,J.W. Ampofo/J. O. Twumasi,GED-Y2,70,Thursday,08:00,09:55,303,160,
+MATH 251 B,Vector Calculus & Numerical Analysis,Marine Engineering,M. BOATENG,MME-Y2,55,Thursday,08:00,09:55,FOSS B4,250,M_THU_0800_FOSSB4_MATH251B
+ECON 183,Principles of Economics I,Materials Science and Engineering,P. Owusu Takyi,MSE-Y2,85,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+MATH 251 B,Vector Calculus & Numerical Analysis,Mechanical Engineering,M. BOATENG,ME-Y2,130,Thursday,08:00,09:55,FOSS B4,250,M_THU_0800_FOSSB4_MATH251B
+METE 251,METE 251 (Metallurgical Engineering),Metallurgical Engineering,E. Gikunoo,METE-Y2,70,Thursday,08:00,09:55,PB208,220,
+CHE 257,CHE 257 (Petrochemical Engineering),Petrochemical Engineering,P. Boakye,PCE-Y2,75,Thursday,08:00,09:55,PB014,220,M_THU_0800_PB014_CHE257
+ECON 183/ACF,Principles of Economics I / Accounting & Finance,Telecommunication Engineering,P. Owusu Takyi/E. Yeboah,TE-Y2,80,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+COE 281,Object-Oriented Programming,Biomedical Engineering,P. Adjei,BME-Y2,80,Thursday,10:30,12:25,PB208,220,
+CENG 291,Engineering in Society,Chemical Engineering,E. K. Baah-Ennumh,CHE-Y2,95,Thursday,10:30,12:25,PB008,220,
+MATH 251 B,Vector Calculus & Numerical Analysis,Electrical and Electronic Engineering,B. BARNES,EE-Y2,115,Thursday,10:30,12:25,NEB-SF,220,
+GE 251 (P),GE 251 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,T. Tienaah/ H. A. Ahorsu,GE-Y2,75,Thursday,10:30,13:55,PRACTICALS,250,
+MATH 251 B,Vector Calculus & Numerical Analysis,Industrial Engineering,F. A. WIREKO,IE-Y2,65,Thursday,10:30,12:25,FOSS B4,250,M_THU_1030_FOSSB4_MATH251B
+MSE 253,MSE 253 (Materials Science and Engineering),Materials Science and Engineering,S. Kwofie,MSE-Y2,85,Thursday,10:30,12:25,PB214,220,M_THU_1030_PB214_MSE253
+MSE 253,MSE 253 (Metallurgical Engineering),Metallurgical Engineering,S. Kwofie,METE-Y2,70,Thursday,10:30,12:25,PB214,220,M_THU_1030_PB214_MSE253
+CENG 291,Engineering in Society,Petrochemical Engineering,E. Kwao-Boateng,PCE-Y2,75,Thursday,10:30,12:25,ECR,220,
+MATH 251 B,Vector Calculus & Numerical Analysis,Telecommunication Engineering,F.A. WIREKO,TE-Y2,80,Thursday,10:30,12:25,FOSS B4,250,M_THU_1030_FOSSB4_MATH251B
+COE 291,Computer Engineering Lab I,Computer Engineering,All Staff,CE-Y2,110,Thursday,11:30,14:55,LAB,200,
+ME 255,ME 255 (Agricultural Engineering),Agricultural Engineering,S. Boahen,AGE-Y2,70,Thursday,13:00,14:55,FOSS B3,200,
+ME 251,Applied Thermodynamics I,Automobile Engineering,G.F.K. Tay,AME-Y2,60,Thursday,13:00,14:55,PB201,220,M_THU_1300_PB201_ME251
+CHE 257,CHE 257 (Chemical Engineering),Chemical Engineering,P. Boakye,CHE-Y2,95,Thursday,13:00,13:55,PB014,220,M_THU_1300_PB014_CHE257
+GED 253,GED 253 (Geological Engineering),Geological Engineering,E. Mensah,GED-Y2,70,Thursday,13:00,14:55,A110,180,
+ME 251,Applied Thermodynamics I,Industrial Engineering,G.F.K. Tay,IE-Y2,65,Thursday,13:00,14:55,PB201,220,M_THU_1300_PB201_ME251
+ME 251,Applied Thermodynamics I,Marine Engineering,G.F.K. Tay,MME-Y2,55,Thursday,13:00,14:55,PB201,220,M_THU_1300_PB201_ME251
+MSE 251,MSE 251 (Materials Science and Engineering),Materials Science and Engineering,A. A. Adjaottor,MSE-Y2,85,Thursday,13:00,13:55,LT,250,M_THU_1300_LT_MSE251
+ME 255,ME 255 (Mechanical Engineering),Mechanical Engineering,P. Y. Andoh,ME-Y2,130,Thursday,13:00,13:55,VSLA,300,
+MSE 251,MSE 251 (Metallurgical Engineering),Metallurgical Engineering,A. A. Adjaottor,METE-Y2,70,Thursday,13:00,13:55,LT,250,M_THU_1300_LT_MSE251
+CHE 257,CHE 257 (Petrochemical Engineering),Petrochemical Engineering,P. Boakye,PCE-Y2,75,Thursday,13:00,13:55,PB014,220,M_THU_1300_PB014_CHE257
+TE 291 (P),TE 291 Laboratory Practicals (Telecommunication Engineering),Telecommunication Engineering,E. A. Affum,TE-Y2,80,Thursday,13:00,16:55,LAB,200,
+CHE 255,CHE 255 (Chemical Engineering),Chemical Engineering,Zs. Momade,CHE-Y2,95,Thursday,14:00,14:55,PB008,220,
+EE 265,EE 265 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,D. Kwegyir,EE-Y2,115,Thursday,14:00,14:55,VSLA,300,
+GE 281 (P),GE 281 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,I. Dadzie,GE-Y2,75,Thursday,14:00,14:55,VCR,300,
+PE 255,PE 255 (Petroleum Engineering),Petroleum Engineering,L. Boampong,PE-Y2,95,Thursday,14:00,15:55,NEB-FF2,220,
+MATH 251 B,Vector Calculus & Numerical Analysis,Automobile Engineering,J. K. K. ASAMOAH,AME-Y2,60,Thursday,15:00,16:55,VSLA,300,M_THU_1500_VSLA_MATH251B
+MATH 251 B,Vector Calculus & Numerical Analysis,Chemical Engineering,B. BARNES,CHE-Y2,95,Thursday,15:00,16:55,PB201,220,
+CE 255,CE 255 (Civil Engineering),Civil Engineering,J.W. Ampofo/J. Owusu-Twumasi,CEV-Y2,130,Thursday,15:00,16:55,FOSS B4,250,
+ECON 183,Principles of Economics I,Electrical and Electronic Engineering,P. Owusu Takyi,EE-Y2,115,Thursday,15:00,15:55,TBA,150,
+GED 251 (P),GED 251 Laboratory Practicals (Geological Engineering),Geological Engineering,M.C Wilson,GED-Y2,70,Thursday,15:00,16:55,PRACTICALS,250,
+ME 261,ME 261 (Industrial Engineering),Industrial Engineering,J. Ampofo,IE-Y2,65,Thursday,15:00,16:55,PB001,300,M_THU_1500_PB001_ME261
+ME 261,ME 261 (Marine Engineering),Marine Engineering,J. Ampofo,MME-Y2,55,Thursday,15:00,16:55,PB001,300,M_THU_1500_PB001_ME261
+GED 251,GED 251 (Metallurgical Engineering),Metallurgical Engineering,M. C. Wilson,METE-Y2,70,Thursday,15:00,15:55,PB212,220,
+MATH 251 B,Vector Calculus & Numerical Analysis,Petrochemical Engineering,J. K. K. ASAMOAH,PCE-Y2,75,Thursday,15:00,16:55,VSLA,300,M_THU_1500_VSLA_MATH251B
+ME 255,ME 255 (Aerospace Engineering),Aerospace Engineering,A. Agyei-Agyemang,AERO-Y2,65,Thursday,16:00,16:55,N2,160,
+ECON 183,Principles of Economics I,Electrical and Electronic Engineering,P. Owusu Takyi,EE-Y2,115,Thursday,16:00,16:55,LT,250,
+PE 251,PE 251 (Petroleum Engineering),Petroleum Engineering,C.D. Adenutsi,PE-Y2,95,Thursday,16:00,16:55,A110,180,
+ME 259 (P),ME 259 Laboratory Practicals (Agricultural Engineering),Agricultural Engineering,E. A. Asante,AGE-Y2,70,Thursday,17:00,18:55,D/E,200,
+FC 181,French for Communication I,Biomedical Engineering,A. Ocloo,BME-Y2,80,Thursday,17:00,18:55,ENG AUDIT,1200,M_THU_1700_ENGAUDIT_FC181
+FC 181,French for Communication I,Computer Engineering,F. M. Newman,CE-Y2,110,Thursday,17:00,18:55,ENG AUDIT,1200,M_THU_1700_ENGAUDIT_FC181
+FC 181,French for Communication I,Electrical and Electronic Engineering,H. Osei-Danso,EE-Y2,115,Thursday,17:00,18:55,ENG AUDIT,1200,M_THU_1700_ENGAUDIT_FC181
+FC 181,French for Communication I,Materials Science and Engineering,H. Osei-Danso,MSE-Y2,85,Thursday,17:00,18:55,ENG AUDIT,1200,M_THU_1700_ENGAUDIT_FC181
+ME 251,Applied Thermodynamics I,Mechanical Engineering,Y. A. K. Fiagbe,ME-Y2,130,Thursday,17:00,18:55,NEB-FF1,220,
+PE 253,PE 253 (Petroleum Engineering),Petroleum Engineering,J. A. Quaye,PE-Y2,95,Thursday,17:00,18:55,PB001,300,
+FC 181,French for Communication I,Telecommunication Engineering,Alexander Ocloo,TE-Y2,80,Thursday,17:00,18:55,ENG AUDIT,1200,M_THU_1700_ENGAUDIT_FC181
+ME 281,ME 281 (Aerospace Engineering),Aerospace Engineering,K. O. Amoabeng,AERO-Y2,65,Friday,08:00,09:55,NEB-FF1,220,M_FRI_0800_NEBFF1_ME281
+ME 259,ME 259 (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y2,60,Friday,08:00,09:55,MAIN LIB. LAB,150,
+BME 285,BME 285 (Biomedical Engineering),Biomedical Engineering,D. A. Y. Agyapong,BME-Y2,80,Friday,08:00,09:55,PB201,220,
+CHE 253,CHE 253 (Chemical Engineering),Chemical Engineering,J. Bonsu,CHE-Y2,95,Friday,08:00,09:55,PB008,220,
+COE 281,Object-Oriented Programming,Computer Engineering,T-S.M.A Adjaidoo,CE-Y2,110,Friday,08:00,13:55,LAB,200,
+EE 291,EE 291 Engineering Laboratory (Electrical and Electronic Engineering),Electrical and Electronic Engineering,E. A. Frimpong,EE-Y2,115,Friday,08:00,12:25,LAB,200,
+GE 271 (P),GE 271 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,A. Arko-Adjei,GE-Y2,75,Friday,08:00,11:25,PRACTICALS,250,
+ME 281,ME 281 (Mechanical Engineering),Mechanical Engineering,K. O. Amoabeng,ME-Y2,130,Friday,08:00,09:55,NEB-FF1,220,M_FRI_0800_NEBFF1_ME281
+GED 251 (P),GED 251 Laboratory Practicals (Metallurgical Engineering),Metallurgical Engineering,M. C. Wilson,METE-Y2,70,Friday,08:00,09:55,LAB,200,
+AERO 293 (P),AERO 293 Laboratory Practicals (Aerospace Engineering),Aerospace Engineering,D. K. Oppong,AERO-Y2,65,Friday,10:30,12:25,LAB,200,
+ENGL 263,Literature & Technical Communication,Agricultural Engineering,P. Yeboah,AGE-Y2,70,Friday,10:30,11:25,NEB-SF,220,M_FRI_1030_NEBSF_ENGL263
+CE 255,CE 255 (Civil Engineering),Civil Engineering,J.W. Ampofo/J. Owusu-Twumasi,CEV-Y2,130,Friday,10:30,12:25,FOSS B4,250,
+CE 251,CE 251 (Geological Engineering),Geological Engineering,J. O. Twumasi/ J.W. Ampofo,GED-Y2,70,Friday,10:30,12:25,A110,180,
+ENGL 263,Literature & Technical Communication,Industrial Engineering,P. Yeboah,IE-Y2,65,Friday,10:30,11:25,NEB-SF,220,M_FRI_1030_NEBSF_ENGL263
+CENG 291,Engineering in Society,Materials Science and Engineering,P. Aggrey,MSE-Y2,85,Friday,10:30,12:25,NEB-FF1,220,M_FRI_1030_NEBFF1_CENG291
+CENG 291,Engineering in Society,Metallurgical Engineering,S. Akromah,METE-Y2,70,Friday,10:30,12:25,NEB-FF1,220,M_FRI_1030_NEBFF1_CENG291
+PCE 253,PCE 253 (Petrochemical Engineering),Petrochemical Engineering,M. F. Baidoo,PCE-Y2,75,Friday,10:30,12:25,PB012,220,
+PE 259,PE 259 (Petroleum Engineering),Petroleum Engineering,I. Gyamfi,PE-Y2,95,Friday,10:30,12:25,PB201,220,
+AME 295,AME 295 Engineering Laboratory (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y2,60,Friday,11:30,14:55,LAB,200,
+BME 265,BME 265 (Biomedical Engineering),Biomedical Engineering,Prince Odame,BME-Y2,80,Friday,11:30,12:25,PB008,220,
+IE 295,IE 295 Engineering Laboratory (Industrial Engineering),Industrial Engineering,G. F. K. Tay,IE-Y2,65,Friday,11:30,14:55,LAB,200,
+ME 259,ME 259 (Marine Engineering),Marine Engineering,G. K. K. Ayetor,MME-Y2,55,Friday,11:30,13:55,MAIN LIB. LAB,150,
+BME 291,BME 291 (Biomedical Engineering),Biomedical Engineering,D. A. Addo,BME-Y2,80,Friday,13:00,14:55,NEB-FF2,220,
+CE 259,CE 259 (Civil Engineering),Civil Engineering,V. K. A. Acquaah,CEV-Y2,130,Friday,13:00,14:55,NEB-FF1,220,
+EE 261,EE 261 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,F. B. Effah,EE-Y2,115,Friday,13:00,14:55,NEB-GF,250,
+CENG 291,Engineering in Society,Geological Engineering,A. K. Kwaw,GED-Y2,70,Friday,13:00,14:55,PB208,220,
+GE 263,GE 263 (Geomatic Engineering),Geomatic Engineering,T. Tienaah/A. A. Acheampong,GE-Y2,75,Friday,13:00,14:55,ECR,220,
+PE 259,PE 259 Laboratory Practicals (Petroleum Engineering),Petroleum Engineering,I. Gyamfi,PE-Y2,95,Friday,13:00,14:55,PRACTICALS,250,
+COE 253,Digital Systems Design,Computer Engineering,P. A Kwabi,CE-Y2,110,Friday,14:00,14:55,NEB-SF,220,
+CE 257,CE 257 (Civil Engineering),Civil Engineering,J. B. Osei/ A. Ababio-Donkor,CEV-Y2,130,Friday,15:00,16:55,NEB-GF,250,
+SES 171,Environmental Studies for Engineers,Marine Engineering,D. Afrifa,MME-Y2,55,Friday,15:00,16:55,304,160,
+MSE 253,MSE 253 (Materials Science and Engineering),Materials Science and Engineering,S. Kwofie,MSE-Y2,85,Friday,15:00,15:55,PB020,220,M_FRI_1500_PB020_MSE253
+MSE 253,MSE 253 (Metallurgical Engineering),Metallurgical Engineering,S. Kwofie,METE-Y2,70,Friday,15:00,15:55,PB020,220,M_FRI_1500_PB020_MSE253
+TE 255,TE 255 (Telecommunication Engineering),Telecommunication Engineering,J. O. Agyemang,TE-Y2,80,Friday,15:00,16:55,NEB-FF2,220,
+ME 259,ME 259 (Industrial Engineering),Industrial Engineering,G. K. K. Ayetor,IE-Y2,65,Friday,16:00,17:55,MAIN LIB. LAB,150,
+SKILL DEVT,Engineering Skills Development,Chemical Engineering,Staff,CHE-Y2,95,Friday,17:00,18:55,ENG AUDIT,1200,M_FRI_1700_ENGAUDIT_SKILLDEVT
+SKILL DEVT,Engineering Skills Development,Computer Engineering,Staff,CE-Y2,110,Friday,17:00,18:55,ENG AUDIT,1200,M_FRI_1700_ENGAUDIT_SKILLDEVT
+SKILL DEVT,Engineering Skills Development,Electrical and Electronic Engineering,Staff,EE-Y2,115,Friday,17:00,18:55,ENG AUDIT,1200,M_FRI_1700_ENGAUDIT_SKILLDEVT
+SKILL DEVT,Engineering Skills Development,Geomatic Engineering,Staff,GE-Y2,75,Friday,17:00,18:55,ENG AUDIT,1200,M_FRI_1700_ENGAUDIT_SKILLDEVT
+SES 171,Environmental Studies for Engineers,Marine Engineering,D. Afrifa,MME-Y2,55,Friday,17:00,18:55,PRACTICALS,250,
+SKILL DEVT,Engineering Skills Development,Materials Science and Engineering,Staff,MSE-Y2,85,Friday,17:00,18:55,ENG AUDIT,1200,M_FRI_1700_ENGAUDIT_SKILLDEVT
+SKILL DEVT,Engineering Skills Development,Mechanical Engineering,Staff,ME-Y2,130,Friday,17:00,18:55,ENG AUDIT,1200,M_FRI_1700_ENGAUDIT_SKILLDEVT
+STAT 253,Engineering Statistics & Probability,Aerospace Engineering,C. F. A. Yirenkyi,AERO-Y3,65,Monday,08:00,09:55,NEB-TF,220,M_MON_0800_NEBTF_STAT253
+CHE 359,CHE 359 (Chemical Engineering),Chemical Engineering,L. Darkwah,CHE-Y3,95,Monday,08:00,09:55,PB201,220,
+GED 365,GED 365 (Geological Engineering),Geological Engineering,B.A. Brako,GED-Y3,70,Monday,08:00,09:55,PB001,300,
+STAT 253,Engineering Statistics & Probability,Geomatic Engineering,C. F. A Yirenkyi,GE-Y3,75,Monday,08:00,09:55,NEB-TF,220,M_MON_0800_NEBTF_STAT253
+STAT 253,Engineering Statistics & Probability,Industrial Engineering,C. F. A. Yirenkyi,IE-Y3,65,Monday,08:00,09:55,NEB-TF,220,M_MON_0800_NEBTF_STAT253
+MATH 351,Engineering Numerical Methods,Mechanical Engineering,R. N. BORKOR,ME-Y3,130,Monday,08:00,09:55,NEB-SF,220,
+PCE 357,PCE 357 (Petrochemical Engineering),Petrochemical Engineering,M. Mensah,PCE-Y3,75,Monday,08:00,09:55,206,160,
+PE 367,PE 367 (Petroleum Engineering),Petroleum Engineering,S. Adjei,PE-Y3,95,Monday,08:00,09:55,VCR,300,
+AME 381,AME 381 Engineering Laboratory (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y3,60,Monday,10:30,14:55,LAB,200,
+COE 381,Software Engineering,Biomedical Engineering,E. Keelson,BME-Y3,80,Monday,10:30,12:25,ENG AUDIT,1200,M_MON_1030_ENGAUDIT_COE381
+COE 371,Operating Systems,Computer Engineering,A. S. Agbemenu,CE-Y3,110,Monday,10:30,12:25,NEB-FF1,220,
+COE 381,Software Engineering,Electrical and Electronic Engineering,E. Keelson,EE-Y3,115,Monday,10:30,12:25,ENG AUDIT,1200,M_MON_1030_ENGAUDIT_COE381
+GED 365 (P),GED 365 Laboratory Practicals (Geological Engineering),Geological Engineering,B.A. Brako,GED-Y3,70,Monday,10:30,13:55,N2,160,
+GE 351,GE 351 (Geomatic Engineering),Geomatic Engineering,T. Tienaah/ H. A. Ahorsu,GE-Y3,75,Monday,10:30,13:55,GIS LAB,120,
+MSE 353,MSE 353 (Materials Science and Engineering),Materials Science and Engineering,P. Aggrey,MSE-Y3,85,Monday,10:30,12:25,PB201,220,M_MON_1030_PB201_MSE353
+STAT 253,Engineering Statistics & Probability,Mechanical Engineering,C. F. A Yirenkyi,ME-Y3,130,Monday,10:30,12:25,VSLA,300,
+MSE 353,MSE 353 (Metallurgical Engineering),Metallurgical Engineering,P. Aggrey,METE-Y3,70,Monday,10:30,12:25,PB201,220,M_MON_1030_PB201_MSE353
+CHE 357,CHE 357 (Petrochemical Engineering),Petrochemical Engineering,Kwao-Boateng,PCE-Y3,75,Monday,10:30,12:25,ECR,220,
+AE 353 (P),AE 353 Laboratory Practicals (Agricultural Engineering),Agricultural Engineering,J. O. Akowuah,AGE-Y3,70,Monday,11:30,14:55,LAB,200,
+CHE 359,CHE 359 (Chemical Engineering),Chemical Engineering,L. Darkwah,CHE-Y3,95,Monday,11:30,12:25,PB214,220,
+CHE 355,CHE 355 (Chemical Engineering),Chemical Engineering,ALL STAFF,CHE-Y3,95,Monday,13:00,14:55,N1,160,
+GE 381,GE 381 (Civil Engineering),Civil Engineering,A. Arko-Adjei/K. Obeng,CEV-Y3,130,Monday,13:00,14:55,VSLA,300,
+MME 355,MME 355 (Marine Engineering),Marine Engineering,J.E. Deh,MME-Y3,55,Monday,13:00,14:55,ROOM A,160,
+PCE 353,PCE 353 Engineering Laboratory (Petrochemical Engineering),Petrochemical Engineering,M. Mensah,PCE-Y3,75,Monday,13:00,17:55,LAB,200,
+PE 353,PE 353 (Petroleum Engineering),Petroleum Engineering,S. Adjei,PE-Y3,95,Monday,13:00,13:55,PB012,220,
+TE 391 (P),TE 391 Laboratory Practicals (Telecommunication Engineering),Telecommunication Engineering,F. A. Acheampong,TE-Y3,80,Monday,13:00,14:55,LAB,200,
+COE 381,Software Engineering,Computer Engineering,E. Keelson,CE-Y3,110,Monday,14:00,15:55,NEB-SF,220,
+MSE 355,MSE 355 (Materials Science and Engineering),Materials Science and Engineering,S. Akromah,MSE-Y3,85,Monday,14:00,14:55,PB020,220,M_MON_1400_PB020_MSE355
+METE 355,METE 355 (Metallurgical Engineering),Metallurgical Engineering,S. Akromah,METE-Y3,70,Monday,14:00,14:55,PB020,220,M_MON_1400_PB020_MSE355
+ME 355,ME 355 (Agricultural Engineering),Agricultural Engineering,A. Agyei-Agyemang,AGE-Y3,70,Monday,15:00,16:55,PB201,220,
+CHE 355,CHE 355 (Chemical Engineering),Chemical Engineering,ALL STAFF,CHE-Y3,95,Monday,15:00,16:55,NEB-FF2,220,
+EE 371,EE 371 Engineering Laboratory (Electrical and Electronic Engineering),Electrical and Electronic Engineering,Y.O.M. Sekyere,EE-Y3,115,Monday,15:00,16:55,LAB,200,
+GED 375,GED 375 Laboratory Practicals (Geological Engineering),Geological Engineering,S. S. R. Gidigasu,GED-Y3,70,Monday,15:00,17:55,PRACTICALS,250,
+CE 367,CE 367 (Geomatic Engineering),Geomatic Engineering,A. A.Donkor/M. Salifu,GE-Y3,75,Monday,15:00,16:55,PB001,300,
+MME 365,MME 365 (Marine Engineering),Marine Engineering,K.O. Amoabeng,MME-Y3,55,Monday,15:00,16:55,PB208,220,
+PE 363,PE 363 (Petroleum Engineering),Petroleum Engineering,J. Borkloe,PE-Y3,95,Monday,15:00,16:55,303,160,
+TE 357,TE 357 (Telecommunication Engineering),Telecommunication Engineering,J. D. Gadze,TE-Y3,80,Monday,15:00,16:55,PB214,220,
+AME 365,AME 365 (Automobile Engineering),Automobile Engineering,F. K. Forson,AME-Y3,60,Monday,16:00,16:55,ECR,220,
+CE 361,CE 361 (Civil Engineering),Civil Engineering,N.A.K. Dzikunu-Bansah,CEV-Y3,130,Monday,16:00,16:55,NEB-SF,220,
+BME 387,BME 387 (Biomedical Engineering),Biomedical Engineering,I. Acquah,BME-Y3,80,Monday,17:00,18:55,A110,180,
+TE 385,TE 385 (Computer Engineering),Computer Engineering,B. Yeboah-Akowuah,CE-Y3,110,Monday,17:00,18:55,FOSS B4,250,
+EE 367,EE 367 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,P. Asigri,EE-Y3,115,Monday,17:00,18:55,NEB-TF,220,
+TE 351,TE 351 (Telecommunication Engineering),Telecommunication Engineering,K. O.-B. Obour Agyekum,TE-Y3,80,Monday,17:00,18:55,PB014,220,
+AE 351,AE 351 (Agricultural Engineering),Agricultural Engineering,N. Kyei-Baffour,AGE-Y3,70,Tuesday,08:00,09:55,PB001,300,
+AME 357,AME 357 (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y3,60,Tuesday,08:00,08:55,N2,160,
+COE 371,Operating Systems,Biomedical Engineering,A. S. Agbemenu,BME-Y3,80,Tuesday,08:00,09:55,304,160,
+CHE 351,CHE 351 (Chemical Engineering),Chemical Engineering,E. G. Ankudey,CHE-Y3,95,Tuesday,08:00,09:55,PB020,220,
+CE 355,CE 355 (Civil Engineering),Civil Engineering,K.A. Adjei/C. Gyamfi,CEV-Y3,130,Tuesday,08:00,09:55,FOSS B4,250,
+COE 381,Software Engineering,Computer Engineering,E. Keelson,CE-Y3,110,Tuesday,08:00,09:55,LAB,200,
+CE 391,CE 391 (Geomatic Engineering),Geomatic Engineering,A. A. Donkor/ D.O. Atuah,GE-Y3,75,Tuesday,08:00,08:55,ECR,220,
+MATH 351,Engineering Numerical Methods,Industrial Engineering,G. E. AWASHIE,IE-Y3,65,Tuesday,08:00,09:55,NEB-FF1,220,M_TUE_0800_NEBFF1_MATH351
+PCE 351,PCE 351 (Petrochemical Engineering),Petrochemical Engineering,E. S. Dogbe,PCE-Y3,75,Tuesday,08:00,09:55,303,160,
+MATH 351,Engineering Numerical Methods,Telecommunication Engineering,G. E. AWASHIE,TE-Y3,80,Tuesday,08:00,09:55,NEB-FF1,220,M_TUE_0800_NEBFF1_MATH351
+ME 363,ME 363 (Aerospace Engineering),Aerospace Engineering,F. W. Adams,AERO-Y3,65,Tuesday,09:00,11:25,ECR,220,M_TUE_0900_ECR_ME363
+ME 363,ME 363 (Marine Engineering),Marine Engineering,F. W. Adams,MME-Y3,55,Tuesday,09:00,11:25,ECR,220,M_TUE_0900_ECR_ME363
+MSE 355,MSE 355 Engineering Laboratory (Materials Science and Engineering),Materials Science and Engineering,S. Akromah,MSE-Y3,85,Tuesday,09:00,18:55,LAB,200,
+STAT 253,Engineering Statistics & Probability,Automobile Engineering,J. OKUTU,AME-Y3,60,Tuesday,10:30,12:25,NEB-SF,220,M_TUE_1030_NEBSF_STAT253
+COE 381,Software Engineering,Biomedical Engineering,E. Keelson,BME-Y3,80,Tuesday,10:30,12:25,LAB,200,
+CHE 357,CHE 357 (Chemical Engineering),Chemical Engineering,M. Rockson,CHE-Y3,95,Tuesday,10:30,12:25,PB201,220,
+GE 381 (P),GE 381 Laboratory Practicals (Civil Engineering),Civil Engineering,A. Arko-Adjei/K. Obeng,CEV-Y3,130,Tuesday,10:30,12:25,PRACTICALS,250,
+COE 371,Operating Systems,Computer Engineering,A. S. Agbemenu,CE-Y3,110,Tuesday,10:30,16:55,LAB,200,
+STAT 253,Engineering Statistics & Probability,Electrical and Electronic Engineering,J. OKUTU,EE-Y3,115,Tuesday,10:30,12:25,NEB-SF,220,M_TUE_1030_NEBSF_STAT253
+GED 357,GED 357 (Geological Engineering),Geological Engineering,E. K. Appiah-Adjei,GED-Y3,70,Tuesday,10:30,12:25,PB020,220,
+GE 353,GE 353 (Geomatic Engineering),Geomatic Engineering,I. Dadzie/ C. Y. Asante,GE-Y3,75,Tuesday,10:30,12:25,303,160,
+ME 365,ME 365 (Mechanical Engineering),Mechanical Engineering,F. K. Forson,ME-Y3,130,Tuesday,10:30,12:25,NEB-GF,250,
+METE 351,METE 351 (Metallurgical Engineering),Metallurgical Engineering,B. Koomson,METE-Y3,70,Tuesday,10:30,12:25,304,160,
+PCE 359,PCE 359 (Petrochemical Engineering),Petrochemical Engineering,C. D. Adenutsi,PCE-Y3,75,Tuesday,10:30,12:25,206,160,
+PE 355,PE 355 Engineering Laboratory (Petroleum Engineering),Petroleum Engineering,C.D. Adenutsi/K. Sarkodie,PE-Y3,95,Tuesday,10:30,12:25,LAB,200,
+AERO 351,AERO 351 (Aerospace Engineering),Aerospace Engineering,K. K. Bofah,AERO-Y3,65,Tuesday,13:00,14:55,ECR,220,
+AME 357,AME 357 Laboratory Practicals (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y3,60,Tuesday,13:00,16:55,PRACTICALS,250,
+STAT 253,Engineering Statistics & Probability,Biomedical Engineering,D. BENTEH,BME-Y3,80,Tuesday,13:00,14:55,NEB-SF,220,M_TUE_1300_NEBSF_STAT253
+EE 373,EE 373 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,C. M. Adrah,EE-Y3,115,Tuesday,13:00,14:55,ENG AUDIT,1200,
+STAT 253,Engineering Statistics & Probability,Geological Engineering,D. BENTEH,GED-Y3,70,Tuesday,13:00,14:55,NEB-SF,220,M_TUE_1300_NEBSF_STAT253
+GE 351,GE 351 (Geomatic Engineering),Geomatic Engineering,T. Tienaah/ H. A. Ahorsu,GE-Y3,75,Tuesday,13:00,14:55,A110,180,
+IE 357,IE 357 (Industrial Engineering),Industrial Engineering,M. A. Kesse,IE-Y3,65,Tuesday,13:00,14:55,ROOM A,160,
+STAT 253,Engineering Statistics & Probability,Marine Engineering,D. Benteh,MME-Y3,55,Tuesday,13:00,14:55,NEB-SF,220,M_TUE_1300_NEBSF_STAT253
+PE 351,PE 351 (Petroleum Engineering),Petroleum Engineering,M. Hameed,PE-Y3,95,Tuesday,13:00,14:55,304,160,
+CHE 353,CHE 353 Engineering Laboratory (Chemical Engineering),Chemical Engineering,M. Mensah,CHE-Y3,95,Tuesday,14:00,16:55,LAB,200,
+ME 365,ME 365 (Agricultural Engineering),Agricultural Engineering,F. K. Forson,AGE-Y3,70,Tuesday,15:00,16:55,PB020,220,
+GED 369,GED 369 Laboratory Practicals (Geological Engineering),Geological Engineering,D.O.B. Nuamah/A. B.,GED-Y3,70,Tuesday,15:00,16:55,PRACTICALS,250,
+ME 361,ME 361 (Mechanical Engineering),Mechanical Engineering,S. M. Sackey,ME-Y3,130,Tuesday,15:00,16:55,NEB-TF,220,
+PE 357,PE 357 (Petroleum Engineering),Petroleum Engineering,K. Sarkodie,PE-Y3,95,Tuesday,15:00,16:55,PB212,220,
+TE 353,TE 353 (Telecommunication Engineering),Telecommunication Engineering,K. O. B. Obour-Agyekum,TE-Y3,80,Tuesday,15:00,16:55,VSLA,300,
+AE 351 (P),AE 351 Laboratory Practicals (Agricultural Engineering),Agricultural Engineering,N. Kyei-Baffour,AGE-Y3,70,Tuesday,17:00,18:55,A110,180,
+COE 387,Embedded Systems,Biomedical Engineering,G. S. Klogo,BME-Y3,80,Tuesday,17:00,18:55,NEB-GF,250,M_TUE_1700_NEBGF_COE387
+STAT 253,Engineering Statistics & Probability,Civil Engineering,J. OKUTU,CEV-Y3,130,Tuesday,17:00,18:55,FOSS B4,250,
+COE 387,Embedded Systems,Computer Engineering,G. S. Klogo,CE-Y3,110,Tuesday,17:00,18:55,NEB-GF,250,M_TUE_1700_NEBGF_COE387
+EE 371,EE 371 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,Y.O.M. Sekyere,EE-Y3,115,Tuesday,17:00,18:55,NEB-TF,220,
+GE 353 (P),GE 353 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,I. Dadzie/ C. Y. Asante,GE-Y3,75,Tuesday,17:00,18:55,PB201,220,
+TE 355,TE 355 (Telecommunication Engineering),Telecommunication Engineering,K. A. P. Agyekum,TE-Y3,80,Tuesday,17:00,17:55,PB014,220,
+AE 381,AE 381 (Agricultural Engineering),Agricultural Engineering,W. Amponsah,AGE-Y3,70,Wednesday,08:00,09:55,PB001,300,
+TE 385,TE 385 (Biomedical Engineering),Biomedical Engineering,B. Yeboah-Akowuah,BME-Y3,80,Wednesday,08:00,09:55,VCR,300,
+CHE 351,CHE 351 (Chemical Engineering),Chemical Engineering,E. G. Ankudey,CHE-Y3,95,Wednesday,08:00,09:55,PB201,220,
+STAT 253,Engineering Statistics & Probability,Computer Engineering,J. OKUTU,CE-Y3,110,Wednesday,08:00,09:55,NEB-TF,220,
+EE 371,EE 371 Engineering Laboratory (Electrical and Electronic Engineering),Electrical and Electronic Engineering,Y.O.M. Sekyere,EE-Y3,115,Wednesday,08:00,09:55,LAB,200,
+GED 357,GED 357 (Geological Engineering),Geological Engineering,E. K. Appiah-Adjei,GED-Y3,70,Wednesday,08:00,09:55,A110,180,
+GE 361,GE 361 (Geomatic Engineering),Geomatic Engineering,Y. M. Asare/A.A. Duker,GE-Y3,75,Wednesday,08:00,09:55,206,160,
+MSE 359,MSE 359 (Materials Science and Engineering),Materials Science and Engineering,K. Mensah-Darkwa,MSE-Y3,85,Wednesday,08:00,09:55,PB208,220,
+PCE 351,PCE 351 (Petrochemical Engineering),Petrochemical Engineering,E. S. Dogbe,PCE-Y3,75,Wednesday,08:00,08:55,PB014,220,
+PE 361,PE 361 (Petroleum Engineering),Petroleum Engineering,C.D. Adenutsi,PE-Y3,95,Wednesday,08:00,09:55,304,160,
+ME 365,ME 365 (Mechanical Engineering),Mechanical Engineering,F. K. Forson,ME-Y3,130,Wednesday,09:00,09:55,PB014,220,
+AERO 351,AERO 351 (Aerospace Engineering),Aerospace Engineering,K. K. Bofah,AERO-Y3,65,Wednesday,10:30,11:25,PB020,220,
+ME 361,ME 361 (Automobile Engineering),Automobile Engineering,J. Ampofo,AME-Y3,60,Wednesday,10:30,12:25,N1,160,M_WED_1030_N1_ME361
+BME 387,BME 387 (Biomedical Engineering),Biomedical Engineering,I. Acquah,BME-Y3,80,Wednesday,10:30,11:25,PB012,220,
+CHE 363,CHE 363 (Chemical Engineering),Chemical Engineering,P. Boakye,CHE-Y3,95,Wednesday,10:30,12:25,NEB-SF,220,M_WED_1030_NEBSF_CHE363
+CE 367,CE 367 (Civil Engineering),Civil Engineering,K.A. Tutu/ M. Salifu,CEV-Y3,130,Wednesday,10:30,12:25,NEB-TF,220,
+COE 381,Software Engineering,Electrical and Electronic Engineering,E. Keelson,EE-Y3,115,Wednesday,10:30,12:25,LAB,200,
+IE 355,IE 355 (Industrial Engineering),Industrial Engineering,G. Takyi,IE-Y3,65,Wednesday,10:30,11:25,PB212,220,
+ME 361,ME 361 (Marine Engineering),Marine Engineering,J. Ampofo,MME-Y3,55,Wednesday,10:30,12:25,N1,160,M_WED_1030_N1_ME361
+ME 373,ME 373 (Mechanical Engineering),Mechanical Engineering,F. Davis,ME-Y3,130,Wednesday,10:30,12:25,FOSS B4,250,
+MSE 359,MSE 359 (Metallurgical Engineering),Metallurgical Engineering,K. Mensah-Darkwa,METE-Y3,70,Wednesday,10:30,12:25,PB208,220,
+CHE 363,CHE 363 (Petrochemical Engineering),Petrochemical Engineering,P. Boakye,PCE-Y3,75,Wednesday,10:30,12:25,NEB-SF,220,M_WED_1030_NEBSF_CHE363
+ME 365,ME 365 (Agricultural Engineering),Agricultural Engineering,F. K. Forson,AGE-Y3,70,Wednesday,11:30,12:25,PB020,220,
+BME 355,BME 355 (Biomedical Engineering),Biomedical Engineering,P. Odame,BME-Y3,80,Wednesday,11:30,12:25,PB212,220,
+PE 357,PE 357 (Petroleum Engineering),Petroleum Engineering,K. Sarkodie,PE-Y3,95,Wednesday,11:30,12:25,PB012,220,
+ME 355,ME 355 (Agricultural Engineering),Agricultural Engineering,A. Agyei-Agyemang,AGE-Y3,70,Wednesday,13:00,13:55,PB020,220,
+AME 365,AME 365 (Automobile Engineering),Automobile Engineering,F. K. Forson,AME-Y3,60,Wednesday,13:00,14:55,PB012,220,
+COE 387,Embedded Systems,Biomedical Engineering,G. S. Klogo,BME-Y3,80,Wednesday,13:00,14:55,NEB-GF,250,M_WED_1300_NEBGF_COE387
+CHE 361,CHE 361 (Chemical Engineering),Chemical Engineering,Z. Momade,CHE-Y3,95,Wednesday,13:00,14:55,N1,160,
+COE 387,Embedded Systems,Computer Engineering,G. S. Klogo,CE-Y3,110,Wednesday,13:00,14:55,NEB-GF,250,M_WED_1300_NEBGF_COE387
+EE 373,EE 373 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,C. M. Adrah,EE-Y3,115,Wednesday,13:00,14:55,NEB-TF,220,
+IE 365,IE 365 (Industrial Engineering),Industrial Engineering,G. Takyi,IE-Y3,65,Wednesday,13:00,14:55,PB212,220,
+MME 353,MME 353 (Marine Engineering),Marine Engineering,E. A. Frimpong,MME-Y3,55,Wednesday,13:00,14:55,304,160,
+METE 351,METE 351 (Metallurgical Engineering),Metallurgical Engineering,B. Koomson,METE-Y3,70,Wednesday,13:00,13:55,PB008,220,
+CHE 357,CHE 357 (Petrochemical Engineering),Petrochemical Engineering,Kwao-Boateng,PCE-Y3,75,Wednesday,13:00,13:55,PB208,220,
+AERO 391,AERO 391 (Aerospace Engineering),Aerospace Engineering,D.K. Oppong,AERO-Y3,65,Wednesday,14:00,14:55,VCR,300,
+GE 361 (P),GE 361 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,Y. M. Asare/A.A. Duker,GE-Y3,75,Wednesday,14:00,16:55,PRACTICALS,250,
+TE 351,TE 351 (Telecommunication Engineering),Telecommunication Engineering,K. O.-B. Obour Agyekum,TE-Y3,80,Wednesday,14:00,14:55,PB214,220,
+MME 373,MME 373 (Automobile Engineering),Automobile Engineering,P. Y. Andoh,AME-Y3,60,Wednesday,15:00,15:55,PB001,300,M_WED_1500_PB001_MME373
+GED 379,GED 379 (Geological Engineering),Geological Engineering,Staff,GED-Y3,70,Wednesday,15:00,16:55,PB020,220,
+IE 363,IE 363 (Industrial Engineering),Industrial Engineering,S. M. Sackey,IE-Y3,65,Wednesday,15:00,16:55,PB212,220,
+MME 373,MME 373 (Marine Engineering),Marine Engineering,P. Y. Andoh,MME-Y3,55,Wednesday,15:00,15:55,PB001,300,M_WED_1500_PB001_MME373
+MSE 351,MSE 351 (Materials Science and Engineering),Materials Science and Engineering,K. Mensah-Darkwa,MSE-Y3,85,Wednesday,15:00,17:55,LT,250,
+ME 363,ME 363 (Mechanical Engineering),Mechanical Engineering,F. W. Adam,ME-Y3,130,Wednesday,15:00,16:55,NEB-TF,220,
+METE 353,METE 353 (Metallurgical Engineering),Metallurgical Engineering,B. Koomson,METE-Y3,70,Wednesday,15:00,15:55,PB012,220,
+TE 355,TE 355 (Telecommunication Engineering),Telecommunication Engineering,A. C. Amenuvor K. A. P. Agyekum,TE-Y3,80,Wednesday,15:00,16:55,PB014,220,
+MATH 351,Engineering Numerical Methods,Computer Engineering,R. N. BORKOR,CE-Y3,110,Wednesday,16:00,17:55,FOSS B4,250,
+MATH 351,Engineering Numerical Methods,Automobile Engineering,J. K. K. ASAMOAH,AME-Y3,60,Wednesday,17:00,18:55,PB201,220,M_WED_1700_PB201_MATH351
+MATH 351,Engineering Numerical Methods,Biomedical Engineering,J. K. K. ASAMOAH,BME-Y3,80,Wednesday,17:00,18:55,PB201,220,M_WED_1700_PB201_MATH351
+CE 353,CE 353 (Civil Engineering),Civil Engineering,J. Owusu-Twumasi/ M.,CEV-Y3,130,Wednesday,17:00,18:55,NEB-FF1,220,
+EE 387,EE 387 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,D. Opoku,EE-Y3,115,Wednesday,17:00,18:55,NEB-TF,220,
+GED 375,GED 375 (Geological Engineering),Geological Engineering,S. S. R. Gidigasu,GED-Y3,70,Wednesday,17:00,18:55,PB020,220,
+ECON 183,Principles of Economics I,Aerospace Engineering,P. Owusu Takyi,AERO-Y3,65,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+AE 351,AE 351 (Agricultural Engineering),Agricultural Engineering,N. Kyei-Baffour,AGE-Y3,70,Thursday,08:00,08:55,PB201,220,
+ECON 183,Principles of Economics I,Chemical Engineering,P. Owusu Takyi,CHE-Y3,95,Thursday,08:00,08:55,ENG AUDIT,1200,
+CE 361,CE 361 Engineering Laboratory (Civil Engineering),Civil Engineering,N.A.K. Dzikunu-Bansah,CEV-Y3,130,Thursday,08:00,12:25,LAB,200,
+COE 353,Microprocessor Systems & Interfacing,Computer Engineering,T-S.M.A Adjaidoo,CE-Y3,110,Thursday,08:00,09:55,NEB-SF,220,
+GED 369,GED 369 (Geological Engineering),Geological Engineering,D.O.B. Nuamah/A. B.,GED-Y3,70,Thursday,08:00,09:55,PB001,300,
+ECON 183/ACF,Principles of Economics I / Accounting & Finance,Geomatic Engineering,P. Owusu Takyi/E. Yeboah,GE-Y3,75,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+METE 357,METE 357 (Materials Science and Engineering),Materials Science and Engineering,S. Kwofie,MSE-Y3,85,Thursday,08:00,09:55,PB008,220,M_THU_0800_PB008_METE357
+ECON 183,Principles of Economics I,Mechanical Engineering,P. Owusu Takyi,ME-Y3,130,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+METE 357,METE 357 (Metallurgical Engineering),Metallurgical Engineering,S. Kwofie,METE-Y3,70,Thursday,08:00,09:55,PB008,220,M_THU_0800_PB008_METE357
+ECON 183,Principles of Economics I,Petrochemical Engineering,P. Owusu Takyi,PCE-Y3,75,Thursday,08:00,09:55,ENG AUDIT,1200,M_THU_0800_ENGAUDIT_ECON183
+PE 353,PE 353 (Petroleum Engineering),Petroleum Engineering,S. Adjei,PE-Y3,95,Thursday,08:00,09:55,ECR,220,
+ME 361,ME 361 (Automobile Engineering),Automobile Engineering,J. Ampofo,AME-Y3,60,Thursday,09:00,09:55,206,160,M_THU_0900_206_ME361
+COE 371,Operating Systems,Biomedical Engineering,A. S. Agbemenu,BME-Y3,80,Thursday,09:00,09:55,LAB,200,
+ECON 151,Elements of Economics,Chemical Engineering,P. O. Takyi,CHE-Y3,95,Thursday,09:00,09:55,ENG AUDIT,1200,
+ME 361,ME 361 (Marine Engineering),Marine Engineering,J. Ampofo,MME-Y3,55,Thursday,09:00,09:55,206,160,M_THU_0900_206_ME361
+AE 373,AE 373 (Agricultural Engineering),Agricultural Engineering,J. Aveyire,AGE-Y3,70,Thursday,10:30,12:25,A110,180,
+AME 395,AME 395 Engineering Laboratory (Automobile Engineering),Automobile Engineering,D. E. K. Dzebre,AME-Y3,60,Thursday,10:30,13:55,LAB,200,
+BME 355,BME 355 (Biomedical Engineering),Biomedical Engineering,P. Odame,BME-Y3,80,Thursday,10:30,12:25,VCR,300,
+COE 353,Microprocessor Systems & Interfacing,Computer Engineering,T-S.M.A Adjaidoo,CE-Y3,110,Thursday,10:30,15:55,LAB,200,
+MATH 351,Engineering Numerical Methods,Electrical and Electronic Engineering,G. E. AWASHIE,EE-Y3,115,Thursday,10:30,12:25,NEB-GF,250,M_THU_1030_NEBGF_MATH351
+GE 371,GE 371 (Geomatic Engineering),Geomatic Engineering,C. Fosu/S. Osah,GE-Y3,75,Thursday,10:30,12:25,LT,250,
+IE 355,IE 355 (Industrial Engineering),Industrial Engineering,G. Takyi,IE-Y3,65,Thursday,10:30,12:25,N1,160,
+MATH 351,Engineering Numerical Methods,Marine Engineering,G. E. AWASHIE,MME-Y3,55,Thursday,10:30,12:25,NEB-GF,250,M_THU_1030_NEBGF_MATH351
+METE 355,METE 355 Engineering Laboratory (Metallurgical Engineering),Metallurgical Engineering,S. Akromah,METE-Y3,70,Thursday,10:30,17:55,LAB,200,
+EE 371,EE 371 (Telecommunication Engineering),Telecommunication Engineering,F.A. Acheampong,TE-Y3,80,Thursday,10:30,12:25,PB020,220,
+CHE 353,CHE 353 Engineering Laboratory (Chemical Engineering),Chemical Engineering,M. Mensah,CHE-Y3,95,Thursday,11:30,12:25,LAB,200,
+PCE 355,PCE 355 (Petrochemical Engineering),Petrochemical Engineering,Z. Momade,PCE-Y3,75,Thursday,11:30,13:55,N2,160,
+PE 359,PE 359 (Petroleum Engineering),Petroleum Engineering,S. Erzuah,PE-Y3,95,Thursday,11:30,14:55,303,160,
+MATH 351,Engineering Numerical Methods,Aerospace Engineering,G. E. AWASHIE,AERO-Y3,65,Thursday,13:00,14:55,FOSS B4,250,M_THU_1300_FOSSB4_MATH351
+COE 371,Operating Systems,Biomedical Engineering,A. S. Agbemenu,BME-Y3,80,Thursday,13:00,15:55,LAB,200,
+CHE 355,CHE 355 (Chemical Engineering),Chemical Engineering,ALL STAFF,CHE-Y3,95,Thursday,13:00,15:55,PB208,220,
+CE 359,CE 359 (Civil Engineering),Civil Engineering,F. Charkley,CEV-Y3,130,Thursday,13:00,15:55,NEB-FF1,220,
+EE 357,EE 357 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,E. Twumasi,EE-Y3,115,Thursday,13:00,13:55,NEB-GF,250,
+MATH 351,Engineering Numerical Methods,Geological Engineering,G. E. Awashie,GED-Y3,70,Thursday,13:00,14:55,FOSS B4,250,M_THU_1300_FOSSB4_MATH351
+IE 351,IE 351 (Industrial Engineering),Industrial Engineering,L. D. Mensah,IE-Y3,65,Thursday,13:00,14:55,PB212,220,
+MME 365,MME 365 (Marine Engineering),Marine Engineering,K.O. Amoabeng,MME-Y3,55,Thursday,13:00,13:55,PB008,220,
+TE 357,TE 357 (Telecommunication Engineering),Telecommunication Engineering,J. D. Gadze,TE-Y3,80,Thursday,13:00,13:55,NEB-FF2,220,
+ME 373,ME 373 (Mechanical Engineering),Mechanical Engineering,F. Davis,ME-Y3,130,Thursday,14:00,14:55,NEB-GF,250,
+AERO 395 (P),AERO 395 Laboratory Practicals (Aerospace Engineering),Aerospace Engineering,E. A. Adjei,AERO-Y3,65,Thursday,15:00,16:55,LAB,200,
+AE 353,AE 353 (Agricultural Engineering),Agricultural Engineering,J. O. Akowuah,AGE-Y3,70,Thursday,15:00,16:55,PB008,220,
+AME 373,AME 373 (Automobile Engineering),Automobile Engineering,P.Y. Andoh,AME-Y3,60,Thursday,15:00,16:55,304,160,M_THU_1500_304_AME373
+GED 369,GED 369 Laboratory Practicals (Geological Engineering),Geological Engineering,D.O.B. Nuamah/A. B.,GED-Y3,70,Thursday,15:00,16:55,PRACTICALS,250,
+CE 391,CE 391 (Geomatic Engineering),Geomatic Engineering,A.A. Donkor/ D.O. Atuah,GE-Y3,75,Thursday,15:00,15:55,A110,180,
+AME 373,AME 373 (Marine Engineering),Marine Engineering,P.Y. Andoh,MME-Y3,55,Thursday,15:00,16:55,304,160,M_THU_1500_304_AME373
+PE 363,PE 363 (Petroleum Engineering),Petroleum Engineering,J. Borkloe,PE-Y3,95,Thursday,15:00,15:55,206,160,
+EE 367,EE 367 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,P. Asigri,EE-Y3,115,Thursday,16:00,16:55,NEB-FF1,220,
+CE 391,CE 391 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,A.A. Donkor/ D.O. Atuah,GE-Y3,75,Thursday,16:00,17:55,PRACTICALS,250,
+ME 361,ME 361 (Mechanical Engineering),Mechanical Engineering,S. M. Sackey,ME-Y3,130,Thursday,16:00,16:55,NEB-SF,220,
+EE 357,EE 357 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,E. Twumasi,EE-Y3,115,Thursday,17:00,18:55,NEB-SF,220,
+FC 181,French for Communication I,Petrochemical Engineering,F.M. Newman,PCE-Y3,75,Thursday,17:00,18:55,ENG AUDIT,1200,M_THU_1700_ENGAUDIT_FC181
+MATH 351,Engineering Numerical Methods,Agricultural Engineering,R.N. Borkor,AGE-Y3,70,Friday,08:00,09:55,NEB-TF,220,M_FRI_0800_NEBTF_MATH351
+AME 371,AME 371 (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y3,60,Friday,08:00,09:55,ECR,220,
+COE 387,Embedded Systems,Biomedical Engineering,G. S. Klogo,BME-Y3,80,Friday,08:00,13:55,LAB,200,
+MATH 351,Engineering Numerical Methods,Civil Engineering,R. N. BORKOR,CEV-Y3,130,Friday,08:00,09:55,NEB-TF,220,M_FRI_0800_NEBTF_MATH351
+COE 387,Embedded Systems,Computer Engineering,G. S. Klogo,CE-Y3,110,Friday,08:00,13:55,LAB,200,
+EE 387,EE 387 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,D. Opoku,EE-Y3,115,Friday,08:00,09:55,FOSS B4,250,
+GED 351,GED 351 (Geological Engineering),Geological Engineering,G. Foli / B. A. Brako,GED-Y3,70,Friday,08:00,09:55,PB020,220,
+ME 395 (P),ME 395 Laboratory Practicals (Mechanical Engineering),Mechanical Engineering,S. Boahen,ME-Y3,130,Friday,08:00,09:55,LAB,200,
+CHE 365,CHE 365 (Petrochemical Engineering),Petrochemical Engineering,L. Darkwah,PCE-Y3,75,Friday,08:00,09:55,PB012,220,
+PE 361,PE 361 (Petroleum Engineering),Petroleum Engineering,C.D. Adenutsi,PE-Y3,95,Friday,08:00,09:55,206,160,
+EE 371,EE 371 (Telecommunication Engineering),Telecommunication Engineering,F.A. Acheampong,TE-Y3,80,Friday,08:00,08:55,VSLA,300,
+MSE 357,MSE 357 (Materials Science and Engineering),Materials Science and Engineering,S. O. Bota,MSE-Y3,85,Friday,09:00,12:25,VSLA,300,M_FRI_0900_VSLA_MSE357
+MSE 357,MSE 357 (Metallurgical Engineering),Metallurgical Engineering,S.O. Bota,METE-Y3,70,Friday,09:00,12:25,VSLA,300,M_FRI_0900_VSLA_MSE357
+AERO 391,AERO 391 (Aerospace Engineering),Aerospace Engineering,D.K. Oppong,AERO-Y3,65,Friday,10:30,12:25,PB214,220,
+AE 373,AE 373 (Agricultural Engineering),Agricultural Engineering,J. Aveyire,AGE-Y3,70,Friday,10:30,12:25,PB020,220,
+CHE 371,CHE 371 (Chemical Engineering),Chemical Engineering,B. Asante,CHE-Y3,95,Friday,10:30,12:25,NEB-FF2,220,
+CE 353,CE 353 (Civil Engineering),Civil Engineering,J. Owusu-Twumasi/ M.,CEV-Y3,130,Friday,10:30,12:25,NEB-GF,250,
+EE 367,EE 367 Engineering Laboratory (Electrical and Electronic Engineering),Electrical and Electronic Engineering,P. Asigri,EE-Y3,115,Friday,10:30,12:25,LAB,200,
+GED 351 (P),GED 351 Laboratory Practicals (Geological Engineering),Geological Engineering,G. Foli / B. A. Brako,GED-Y3,70,Friday,10:30,13:55,PRACTICALS,250,
+GE 371 (P),GE 371 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,Prof. C. Fosu,GE-Y3,75,Friday,10:30,12:25,VCR,300,
+AME 371,AME 371 (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y3,60,Friday,11:30,12:25,206,160,
+MME 395,MME 395 Engineering Laboratory (Marine Engineering),Marine Engineering,M. N. Sackey,MME-Y3,55,Friday,11:30,14:55,LAB,200,
+FC 181,French for Communication I,Chemical Engineering,B. Ampong,CHE-Y3,95,Friday,13:00,14:55,ENG AUDIT,1200,M_FRI_1300_ENGAUDIT_FC181
+CE 391,CE 391 (Civil Engineering),Civil Engineering,K.A. Tutu/ C. Adams,CEV-Y3,130,Friday,13:00,13:55,NEB-SF,220,
+EE 371,EE 371 Engineering Laboratory (Electrical and Electronic Engineering),Electrical and Electronic Engineering,Y.O.M. Sekyere,EE-Y3,115,Friday,13:00,14:55,LAB,200,
+FC 181,French for Communication I,Geomatic Engineering,H. Osei-Danso,GE-Y3,75,Friday,13:00,14:55,ENG AUDIT,1200,M_FRI_1300_ENGAUDIT_FC181
+IE 367,IE 367 (Industrial Engineering),Industrial Engineering,C. Asiedu,IE-Y3,65,Friday,13:00,14:55,303,160,
+CE 391,CE 391 Laboratory Practicals (Civil Engineering),Civil Engineering,K.A. Tutu/ C. Adams,CEV-Y3,130,Friday,14:00,16:55,PRACTICALS,250,
+CHE 357,CHE 357 (Chemical Engineering),Chemical Engineering,M. Rockson,CHE-Y3,95,Friday,15:00,15:55,PB201,220,
+GE 353 (P),GE 353 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,I. Dadzie/ C. Y. Asante,GE-Y3,75,Friday,15:00,16:55,PB001,300,
+STAT 253,Engineering Statistics & Probability,Materials Science and Engineering,D. Benteh,MSE-Y3,85,Friday,15:00,16:55,PB014,220,M_FRI_1500_PB014_STAT253
+STAT 253,Engineering Statistics & Probability,Metallurgical Engineering,D. Benteh,METE-Y3,70,Friday,15:00,16:55,PB014,220,M_FRI_1500_PB014_STAT253
+CHE 355,CHE 355 Senior Engineering Project (Chemical Engineering),Chemical Engineering,ALL STAFF,CHE-Y3,95,Friday,16:00,18:55,PROJECT,300,
+GED 379,GED 379 (Geological Engineering),Geological Engineering,A. C. Amenuvor,GED-Y3,70,Friday,17:00,17:55,PB214,220,
+ME 473,ME 473 (Aerospace Engineering),Aerospace Engineering,F. K. A. Nyarko,AERO-Y4,65,Monday,08:00,09:55,D/E,200,
+AME 455,AME 455 (Automobile Engineering),Automobile Engineering,C.K.K. Sekyere,AME-Y4,60,Monday,08:00,09:55,ROOM A,160,M_MON_0800_ROOMA_AME455
+BME 451,BME 451 (Biomedical Engineering),Biomedical Engineering,E. K. T. Addison,BME-Y4,80,Monday,08:00,09:55,N2,160,
+CHE 467,CHE 467 (Chemical Engineering),Chemical Engineering,N.Y. Asiedu,CHE-Y4,95,Monday,08:00,09:55,PB012,220,
+CE 463,CE 463 (Civil Engineering),Civil Engineering,R.A. Buamah/ H.M.K Essandoh,CEV-Y4,130,Monday,08:00,09:55,NEB-FF2,220,
+EE 467,EE 467 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,E. K. Anto,EE-Y4,115,Monday,08:00,09:55,ENG AUDIT,1200,
+GED 451,GED 451 (Geological Engineering),Geological Engineering,G. Foli/B.O.B. Nuamah,GED-Y4,70,Monday,08:00,11:25,PB214,220,
+GE 461 (P),GE 461 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,E. O. Akrofi/J.W.D.,GE-Y4,75,Monday,08:00,12:25,304,160,
+MME 455,MME 455 (Marine Engineering),Marine Engineering,C.K.K. Sekyere,MME-Y4,55,Monday,08:00,09:55,ROOM A,160,M_MON_0800_ROOMA_AME455
+ME 473,ME 473 (Mechanical Engineering),Mechanical Engineering,F. K. A. Nyarko,ME-Y4,130,Monday,08:00,09:55,D/E,200,
+CHE 471,CHE 471 (Petrochemical Engineering),Petrochemical Engineering,R. Johnson,PCE-Y4,75,Monday,08:00,09:55,LT,250,
+AERO 483,AERO 483 (Aerospace Engineering),Aerospace Engineering,D.K. Oppong,AERO-Y4,65,Monday,10:30,12:25,N1,160,
+AE 453,AE 453 (Agricultural Engineering),Agricultural Engineering,F. Kemausour,AGE-Y4,70,Monday,10:30,11:25,206,160,
+BME 451,BME 451 (Biomedical Engineering),Biomedical Engineering,E. K. T. Addison,BME-Y4,80,Monday,10:30,11:25,PB008,220,
+CHE 463,CHE 463 (Chemical Engineering),Chemical Engineering,D. A. Anang,CHE-Y4,95,Monday,10:30,12:25,PB208,220,
+MME 467,MME 467 (Marine Engineering),Marine Engineering,K. O. Amoabeng,MME-Y4,55,Monday,10:30,12:25,ROOM A,160,
+CHE 463,CHE 463 (Petrochemical Engineering),Petrochemical Engineering,D. A. Anang,PCE-Y4,75,Monday,10:30,12:25,PB201,220,
+AE 453,AE 453 Laboratory Practicals (Agricultural Engineering),Agricultural Engineering,F. Kemausour,AGE-Y4,70,Monday,11:30,13:55,PRACTICALS,250,
+AERO 473,AERO 473 (Aerospace Engineering),Aerospace Engineering,D.K. Oppong,AERO-Y4,65,Monday,13:00,14:55,304,160,
+CE 467,CE 467 (Civil Engineering),Civil Engineering,Y.A. Tuffour/ D.A. Obeng,CEV-Y4,130,Monday,13:00,14:55,PB214,220,
+COE 457,Artificial Intelligence & Machine Learning,Computer Engineering,H. Nunoo-Mensah,CE-Y4,110,Monday,13:00,14:55,PB008,220,
+EE 463,EE 463 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,D. Kwagyire,EE-Y4,115,Monday,13:00,13:55,ENG AUDIT,1200,
+GE 451 (P),GE 451 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,C. Fosu/C. Y. Asante,GE-Y4,75,Monday,13:00,17:55,PRACTICALS,250,
+ME 477,ME 477 (Mechanical Engineering),Mechanical Engineering,G.Y. Obeng,ME-Y4,130,Monday,13:00,13:55,ECR,220,
+TE 451,TE 451 (Telecommunication Engineering),Telecommunication Engineering,J.O. Agyemang,TE-Y4,80,Monday,13:00,13:55,303,160,
+ME 491,Engineering Management & Law,Biomedical Engineering,L. D. Mensah/C. Asiedu,BME-Y4,80,Monday,14:00,15:55,ENG AUDIT,1200,M_MON_1400_ENGAUDIT_ME491
+ME 491,Engineering Management & Law,Industrial Engineering,L. D. Mensah/C. Asiedu,IE-Y4,65,Monday,14:00,15:55,ENG AUDIT,1200,M_MON_1400_ENGAUDIT_ME491
+ME 491,Engineering Management & Law,Materials Science and Engineering,L. D. Mensah/C. Asiedu,MSE-Y4,85,Monday,14:00,15:55,ENG AUDIT,1200,M_MON_1400_ENGAUDIT_ME491
+ME 491,Engineering Management & Law,Mechanical Engineering,L. D. Mensah/C. Asiedu,ME-Y4,130,Monday,14:00,15:55,ENG AUDIT,1200,M_MON_1400_ENGAUDIT_ME491
+ME 491,Engineering Management & Law,Metallurgical Engineering,L. D. Mensah/C. Asiedu,METE-Y4,70,Monday,14:00,15:55,ENG AUDIT,1200,M_MON_1400_ENGAUDIT_ME491
+PCE 451,PCE 451 (Petrochemical Engineering),Petrochemical Engineering,M. F. Baidoo,PCE-Y4,75,Monday,14:00,15:55,PB012,220,
+TE 455,TE 455 (Telecommunication Engineering),Telecommunication Engineering,A.R. Ahmed,TE-Y4,80,Monday,14:00,14:55,303,160,
+AME 485,AME 485 (Automobile Engineering),Automobile Engineering,S. A. Frimpong,AME-Y4,60,Monday,15:00,16:55,206,160,
+ME 467,ME 467 (Aerospace Engineering),Aerospace Engineering,D. A. Quansah,AERO-Y4,65,Monday,17:00,18:55,PB212,220,
+CE 477A,CE 477A (Civil Engineering),Civil Engineering,S.I.K. Ampadu/ F.J. Ayeh,CEV-Y4,130,Monday,17:00,18:55,PB012,220,
+CE 477A,CE 477A (Geological Engineering),Geological Engineering,S. I. K. Ampadu/B. Ali,GED-Y4,70,Monday,17:00,18:55,PB020,220,
+ME 467,ME 467 (Mechanical Engineering),Mechanical Engineering,D. A. Quansah,ME-Y4,130,Monday,17:00,18:55,VSLA,300,
+TE 463,TE 463 (Telecommunication Engineering),Telecommunication Engineering,K.S.O. Kwakye,TE-Y4,80,Monday,17:00,18:55,PB001,300,
+AE 471,AE 471 (Agricultural Engineering),Agricultural Engineering,A. Bart-Plange,AGE-Y4,70,Tuesday,08:00,09:55,N1,160,
+CHE 461,CHE 461 (Chemical Engineering),Chemical Engineering,J. Bonsu,CHE-Y4,95,Tuesday,08:00,09:55,PB012,220,M_TUE_0800_PB012_CHE461
+CE 475,CE 475 (Civil Engineering),Civil Engineering,J.B. Osei/ V.M.K. Ampadu,CEV-Y4,130,Tuesday,08:00,09:55,NEB-GF,250,
+COE 475,VLSI & Digital IC Design,Electrical and Electronic Engineering,C. M. Adrah,EE-Y4,115,Tuesday,08:00,09:55,NEB-SF,220,
+GED 459,GED 459 (Geological Engineering),Geological Engineering,S. K. Y. Gawu/B. A.,GED-Y4,70,Tuesday,08:00,09:55,VSLA,300,
+ME 477,ME 477 (Mechanical Engineering),Mechanical Engineering,G.Y. Obeng,ME-Y4,130,Tuesday,08:00,09:55,206,160,
+CHE 461,CHE 461 (Petrochemical Engineering),Petrochemical Engineering,J. Bonsu,PCE-Y4,75,Tuesday,08:00,09:55,PB012,220,M_TUE_0800_PB012_CHE461
+TE 455,TE 455 (Telecommunication Engineering),Telecommunication Engineering,A.R. Ahmed,TE-Y4,80,Tuesday,08:00,09:55,PB212,220,
+AME 495,AME 495 (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y4,60,Tuesday,09:00,09:55,ROOM A,160,
+IE 457,IE 457 (Industrial Engineering),Industrial Engineering,G. Takyi,IE-Y4,65,Tuesday,09:00,09:55,VCR,300,
+MSE 453,MSE 453 (Materials Science and Engineering),Materials Science and Engineering,A. Andrews,MSE-Y4,85,Tuesday,09:00,09:55,PB201,220,M_TUE_0900_PB201_MSE453
+METE 457,METE 457 (Metallurgical Engineering),Metallurgical Engineering,A. Andrews,METE-Y4,70,Tuesday,09:00,09:55,PB201,220,M_TUE_0900_PB201_MSE453
+AE 457,AE 457 (Agricultural Engineering),Agricultural Engineering,J. O. Darko,AGE-Y4,70,Tuesday,10:30,12:25,NEB-FF2,220,
+AME 495,AME 495 Engineering Laboratory (Automobile Engineering),Automobile Engineering,G. K. K. Ayetor,AME-Y4,60,Tuesday,10:30,13:55,LAB,200,
+BME 461,BME 461 (Biomedical Engineering),Biomedical Engineering,P. Odame,BME-Y4,80,Tuesday,10:30,12:25,N1,160,
+CHE 455,CHE 455 (Chemical Engineering),Chemical Engineering,E. K Baah-Ennumh,CHE-Y4,95,Tuesday,10:30,12:25,VSLA,300,
+COE 475,VLSI & Digital IC Design,Electrical and Electronic Engineering,C. M. Adrah,EE-Y4,115,Tuesday,10:30,11:25,ENG AUDIT,1200,
+GED 459 (P),GED 459 Laboratory Practicals (Geological Engineering),Geological Engineering,S. K. Y. Gawu,GED-Y4,70,Tuesday,10:30,12:25,PRACTICALS,250,
+GE 461,GE 461 (Geomatic Engineering),Geomatic Engineering,E. O. Akrofi/J.W.D.,GE-Y4,75,Tuesday,10:30,12:25,A110,180,
+IE 451,IE 451 (Industrial Engineering),Industrial Engineering,S. M. Sackey,IE-Y4,65,Tuesday,10:30,11:25,LT,250,
+MSE 457,MSE 457 (Materials Science and Engineering),Materials Science and Engineering,F. O. Agyemang,MSE-Y4,85,Tuesday,10:30,12:25,PB014,220,M_TUE_1030_PB014_MSE457
+MSE 457,MSE 457 (Metallurgical Engineering),Metallurgical Engineering,F. O. Agyemang,METE-Y4,70,Tuesday,10:30,12:25,PB014,220,M_TUE_1030_PB014_MSE457
+PE 465,PE 465 (Petroleum Engineering),Petroleum Engineering,K. Sarkodie,PE-Y4,95,Tuesday,10:30,12:25,PB012,220,
+CE 463,CE 463 (Civil Engineering),Civil Engineering,R.A. Buamah/ H.M.K Essandoh,CEV-Y4,130,Tuesday,11:30,12:25,ECR,220,
+AE 457,AE 457 Engineering Laboratory (Agricultural Engineering),Agricultural Engineering,J. O. Darko,AGE-Y4,70,Tuesday,13:00,14:55,LAB,200,
+CHE 451,CHE 451 (Chemical Engineering),Chemical Engineering,B. Afotey,CHE-Y4,95,Tuesday,13:00,14:55,PB001,300,M_TUE_1300_PB001_CHE451
+IE 455,IE 455 (Industrial Engineering),Industrial Engineering,L. D. Mensah,IE-Y4,65,Tuesday,13:00,14:55,PB212,220,
+ME 483,ME 483 (Mechanical Engineering),Mechanical Engineering,S.M. Sackey,ME-Y4,130,Tuesday,13:00,14:55,PB014,220,
+CHE 451,CHE 451 (Petrochemical Engineering),Petrochemical Engineering,B. Afortey,PCE-Y4,75,Tuesday,13:00,14:55,PB001,300,M_TUE_1300_PB001_CHE451
+PE 473,PE 473 (Petroleum Engineering),Petroleum Engineering,J. A. Quaye,PE-Y4,95,Tuesday,13:00,14:55,NEB-FF2,220,
+TE 457,TE 457 (Telecommunication Engineering),Telecommunication Engineering,J.J. Kponyo,TE-Y4,80,Tuesday,13:00,14:55,PB201,220,
+CE 471,CE 471 (Civil Engineering),Civil Engineering,G.K. Anornu/ C. Gyamfi,CEV-Y4,130,Tuesday,14:00,14:55,N1,160,
+GE 451,GE 451 (Geomatic Engineering),Geomatic Engineering,C. Fosu/C. Y. Asante,GE-Y4,75,Tuesday,14:00,15:55,LT,250,
+ME 465,ME 465 (Aerospace Engineering),Aerospace Engineering,C. K. K. Sekyre,AERO-Y4,65,Tuesday,15:00,16:55,206,160,
+AE 471 (P),AE 471 Laboratory Practicals (Agricultural Engineering),Agricultural Engineering,A. Bart-Plange,AGE-Y4,70,Tuesday,15:00,16:55,304,160,
+CHE 459,CHE 459 (Chemical Engineering),Chemical Engineering,G. Ohemeng-Boahen,CHE-Y4,95,Tuesday,15:00,15:55,PB214,220,
+CE 451,CE 451 (Civil Engineering),Civil Engineering,M. Adom Asamoah/ J.B.,CEV-Y4,130,Tuesday,15:00,16:55,NEB-FF2,220,
+COE 451,Computer Networks & Security,Computer Engineering,G.S. Klogo,CE-Y4,110,Tuesday,15:00,17:55,ECR,220,
+TE 481,TE 481 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,K. A.B. Opare,EE-Y4,115,Tuesday,15:00,16:55,303,160,
+GED 465,GED 465 (Geological Engineering),Geological Engineering,B. Ali,GED-Y4,70,Tuesday,15:00,16:55,NEB-GF,250,
+IE 453,IE 453 Engineering Laboratory (Industrial Engineering),Industrial Engineering,R. Opoku,IE-Y4,65,Tuesday,15:00,17:55,LAB,200,
+ME 465,ME 465 (Mechanical Engineering),Mechanical Engineering,C.K.K. Sekyere,ME-Y4,130,Tuesday,15:00,16:55,N1,160,
+PE 457,PE 457 Engineering Laboratory (Petroleum Engineering),Petroleum Engineering,S. Erzuah,PE-Y4,95,Tuesday,15:00,15:55,LAB,200,
+CE 461,CE 461 (Geomatic Engineering),Geomatic Engineering,K.B. Nyarko/ E. Appiah-Effah,GE-Y4,75,Tuesday,16:00,17:55,LT,250,
+TE 451,TE 451 (Telecommunication Engineering),Telecommunication Engineering,J.O. Agyemang,TE-Y4,80,Tuesday,16:00,17:55,PB214,220,
+ME 451,ME 451 (Aerospace Engineering),Aerospace Engineering,R. Opoku,AERO-Y4,65,Tuesday,17:00,18:55,206,160,M_TUE_1700_206_ME451
+CE 473,CE 473 (Civil Engineering),Civil Engineering,S. I. K. Ampadu/Y.,CEV-Y4,130,Tuesday,17:00,18:55,PB208,220,
+ME 451,ME 451 (Mechanical Engineering),Mechanical Engineering,R. Opoku,ME-Y4,130,Tuesday,17:00,18:55,206,160,M_TUE_1700_206_ME451
+AERO 495,AERO 495 (Aerospace Engineering),Aerospace Engineering,P. O. Tawiah,AERO-Y4,65,Wednesday,08:00,09:55,METAL LAB,100,
+CHE 459,CHE 459 (Chemical Engineering),Chemical Engineering,G. Ohemeng-Boahen,CHE-Y4,95,Wednesday,08:00,09:55,303,160,
+COE 451,Computer Networks & Security,Computer Engineering,G.S. Klogo,CE-Y4,110,Wednesday,08:00,09:55,LAB,200,
+TE 481,TE 481 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,K. A.B. Opare,EE-Y4,115,Wednesday,08:00,09:55,PB012,220,
+GED 461,GED 461 (Geological Engineering),Geological Engineering,B. Ali,GED-Y4,70,Wednesday,08:00,09:55,NEB-FF2,220,
+ME 455,ME 455 (Mechanical Engineering),Mechanical Engineering,P. Y. Andoh,ME-Y4,130,Wednesday,08:00,09:55,PB214,220,
+PCE 457,PCE 457 (Petrochemical Engineering),Petrochemical Engineering,D. A. Anang,PCE-Y4,75,Wednesday,08:00,09:55,ROOM B,160,
+AERO 495,AERO 495 (Aerospace Engineering),Aerospace Engineering,P. O. Tawiah,AERO-Y4,65,Wednesday,10:30,11:25,ROOM B,160,
+AE 451,AE 451 (Agricultural Engineering),Agricultural Engineering,S. K. Agodzo,AGE-Y4,70,Wednesday,10:30,12:25,303,160,
+BME 463,BME 463 (Biomedical Engineering),Biomedical Engineering,D. A. Y. Agyapong,BME-Y4,80,Wednesday,10:30,12:25,206,160,
+CE 477B,CE 477B (Civil Engineering),Civil Engineering,S.I.K. Ampadu/ F.J. Ayeh,CEV-Y4,130,Wednesday,10:30,12:25,PB214,220,M_WED_1030_PB214_CE477B
+COE 453,Distributed Systems,Computer Engineering,E. Keelson,CE-Y4,110,Wednesday,10:30,12:25,LAB,200,
+CE 477B,CE 477B (Geological Engineering),Geological Engineering,S. I. K. Ampadu/B. Ali,GED-Y4,70,Wednesday,10:30,12:25,PB214,220,M_WED_1030_PB214_CE477B
+GE 475,GE 475 (Geomatic Engineering),Geomatic Engineering,A. A. Duker/ J. A. Quaye-Balla,GE-Y4,75,Wednesday,10:30,12:25,PB001,300,
+MSE 451,MSE 451 (Materials Science and Engineering),Materials Science and Engineering,E. K. A. Asare,MSE-Y4,85,Wednesday,10:30,13:55,VCR,300,
+METE 451,METE 451 (Metallurgical Engineering),Metallurgical Engineering,B. Koomson,METE-Y4,70,Wednesday,10:30,12:25,PB008,220,
+CHE 455,CHE 455 (Petrochemical Engineering),Petrochemical Engineering,M. F. Baidoo,PCE-Y4,75,Wednesday,10:30,12:25,304,160,
+PE 455,PE 455 (Petroleum Engineering),Petroleum Engineering,W. Ampomah,PE-Y4,95,Wednesday,10:30,12:25,A110,180,
+TE 465,TE 465 (Telecommunication Engineering),Telecommunication Engineering,E.A. Ampoma,TE-Y4,80,Wednesday,10:30,12:25,NEB-FF2,220,
+AERO 473,AERO 473 (Aerospace Engineering),Aerospace Engineering,D.K. Oppong,AERO-Y4,65,Wednesday,11:30,12:25,ROOM B,160,
+IE 451,IE 451 (Industrial Engineering),Industrial Engineering,S. M. Sackey,IE-Y4,65,Wednesday,11:30,13:55,ECR,220,
+ME 483,ME 483 (Mechanical Engineering),Mechanical Engineering,S.M. Sackey,ME-Y4,130,Wednesday,11:30,12:25,VSLA,300,
+ME 491,Engineering Management & Law,Agricultural Engineering,S. Aikins,AGE-Y4,70,Wednesday,13:00,14:55,ENG AUDIT,1200,M_WED_1300_ENGAUDIT_ME491
+ME 491,Engineering Management & Law,Automobile Engineering,C. Asiedu,AME-Y4,60,Wednesday,13:00,14:55,ENG AUDIT,1200,M_WED_1300_ENGAUDIT_ME491
+CE 471,CE 471 (Civil Engineering),Civil Engineering,G.K. Anornu/ C. Gyamfi,CEV-Y4,130,Wednesday,13:00,14:55,PB014,220,
+ME 491,Engineering Management & Law,Computer Engineering,S. H. M Aikins,CE-Y4,110,Wednesday,13:00,14:55,ENG AUDIT,1200,M_WED_1300_ENGAUDIT_ME491
+ME 491,Engineering Management & Law,Electrical and Electronic Engineering,S. H. M Aikins,EE-Y4,115,Wednesday,13:00,14:55,ENG AUDIT,1200,M_WED_1300_ENGAUDIT_ME491
+MME 491,Engineering Management & Law,Marine Engineering,L.D. Mensah,MME-Y4,55,Wednesday,13:00,14:55,ENG AUDIT,1200,M_WED_1300_ENGAUDIT_ME491
+TE 453,TE 453 (Telecommunication Engineering),Telecommunication Engineering,J.D. Gadze / K.A.P. Agyekum,TE-Y4,80,Wednesday,13:00,13:55,LT,250,
+ME 451,ME 451 (Aerospace Engineering),Aerospace Engineering,R. Opoku,AERO-Y4,65,Wednesday,14:00,14:55,PB208,220,M_WED_1400_PB208_ME451
+BME 471,BME 471 (Biomedical Engineering),Biomedical Engineering,I. Acquah,BME-Y4,80,Wednesday,14:00,16:55,PB008,220,
+PCE 461,PCE 461 (Chemical Engineering),Chemical Engineering,G. Ohemeng-Boahen,CHE-Y4,95,Wednesday,14:00,15:55,ECR,220,M_WED_1400_ECR_PCE461
+ME 451,ME 451 (Mechanical Engineering),Mechanical Engineering,R. Opoku,ME-Y4,130,Wednesday,14:00,14:55,PB208,220,M_WED_1400_PB208_ME451
+PCE 461,PCE 461 (Petrochemical Engineering),Petrochemical Engineering,G. Ohemeng-Boahen,PCE-Y4,75,Wednesday,14:00,15:55,ECR,220,M_WED_1400_ECR_PCE461
+PCE 461,PCE 461 (Petroleum Engineering),Petroleum Engineering,G. Ohemeng-Boahene,PE-Y4,95,Wednesday,14:00,15:55,ECR,220,M_WED_1400_ECR_PCE461
+CE 457,CE 457 (Civil Engineering),Civil Engineering,S.N. Odai,CEV-Y4,130,Wednesday,15:00,15:55,ENG AUDIT,1200,
+EE 467,EE 467 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,E. K. Anto,EE-Y4,115,Wednesday,15:00,15:55,PB201,220,
+TE 457,TE 457 (Telecommunication Engineering),Telecommunication Engineering,J.J. Kponyo,TE-Y4,80,Wednesday,15:00,15:55,NEB-FF2,220,
+CE 461,CE 461 (Civil Engineering),Civil Engineering,K.B. Nyarko/E. Appiah-Effah,CEV-Y4,130,Wednesday,16:00,16:55,NEB-GF,250,
+COE 485,Wireless & Mobile Computing,Computer Engineering,K. O. Boateng,CE-Y4,110,Wednesday,16:00,16:55,PB001,300,
+CE 451,CE 451 (Civil Engineering),Civil Engineering,M. Adom Asamoah/ J.B.,CEV-Y4,130,Wednesday,17:00,18:55,A110,180,
+COE 457,Artificial Intelligence & Machine Learning,Computer Engineering,H. Nunoo-Mensah,CE-Y4,110,Wednesday,17:00,17:55,NEB-SF,220,
+ME 471,ME 471 (Mechanical Engineering),Mechanical Engineering,G.Y. Obeng,ME-Y4,130,Wednesday,17:00,18:55,NEB-FF2,220,
+ME 473,ME 473 (Aerospace Engineering),Aerospace Engineering,F. K. A. Nyarko,AERO-Y4,65,Thursday,08:00,09:55,VSLA,300,M_THU_0800_VSLA_ME473
+AE 459,AE 459 (Agricultural Engineering),Agricultural Engineering,S. H. M. Aikins,AGE-Y4,70,Thursday,08:00,09:55,N1,160,
+ME 453,ME 453 (Automobile Engineering),Automobile Engineering,Y. A. K. Fiagbe,AME-Y4,60,Thursday,08:00,09:55,VCR,300,M_THU_0800_VCR_ME453
+CHE 451,CHE 451 (Chemical Engineering),Chemical Engineering,B. Afotey,CHE-Y4,95,Thursday,08:00,09:55,NEB-TF,220,M_THU_0800_NEBTF_CHE451
+CE 473,CE 473 (Civil Engineering),Civil Engineering,S. I. K. Ampadu/Y.,CEV-Y4,130,Thursday,08:00,08:55,304,160,
+EE 463,EE 463 (Electrical and Electronic Engineering),Electrical and Electronic Engineering,D. Kwagyire,EE-Y4,115,Thursday,08:00,09:55,PB214,220,
+GED 457,GED 457 (Geological Engineering),Geological Engineering,E.K. Appiah-Adjei/All Staff,GED-Y4,70,Thursday,08:00,09:55,LT,250,
+CE 461,CE 461 (Geomatic Engineering),Geomatic Engineering,K.B. Nyarko/ E. Appiah-Effah,GE-Y4,75,Thursday,08:00,08:55,NEB-FF1,220,
+IE 457,IE 457 (Industrial Engineering),Industrial Engineering,G. Takyi,IE-Y4,65,Thursday,08:00,09:55,PB012,220,
+MME 453,MME 453 (Marine Engineering),Marine Engineering,Y. A. K. Fiagbe,MME-Y4,55,Thursday,08:00,09:55,VCR,300,M_THU_0800_VCR_ME453
+MSE 453,MSE 453 (Materials Science and Engineering),Materials Science and Engineering,A. Andrews,MSE-Y4,85,Thursday,08:00,09:55,PB020,220,M_THU_0800_PB020_MSE453
+ME 473,ME 473 (Mechanical Engineering),Mechanical Engineering,F. K. A. Nyarko,ME-Y4,130,Thursday,08:00,09:55,VSLA,300,M_THU_0800_VSLA_ME473
+METE 457,METE 457 (Metallurgical Engineering),Metallurgical Engineering,A. Andrews,METE-Y4,70,Thursday,08:00,09:55,PB020,220,M_THU_0800_PB020_MSE453
+CHE 451,CHE 451 (Petrochemical Engineering),Petrochemical Engineering,B. Afortey,PCE-Y4,75,Thursday,08:00,09:55,NEB-TF,220,M_THU_0800_NEBTF_CHE451
+TE 453,TE 453 (Telecommunication Engineering),Telecommunication Engineering,J.D. Gadze / K.A.P. Agyekum,TE-Y4,80,Thursday,08:00,09:55,NEB-FF2,220,
+AE 459 (P),AE 459 Laboratory Practicals (Agricultural Engineering),Agricultural Engineering,S. H. M. Aikins,AGE-Y4,70,Thursday,10:30,12:25,PB212,220,
+BME 463,BME 463 (Biomedical Engineering),Biomedical Engineering,D. A. Y. Agyapong,BME-Y4,80,Thursday,10:30,11:25,206,160,
+CE 457,CE 457 (Civil Engineering),Civil Engineering,S.N. Odai,CEV-Y4,130,Thursday,10:30,12:25,VSLA,300,
+COE 485,Wireless & Mobile Computing,Computer Engineering,K. O. Boateng,CE-Y4,110,Thursday,10:30,12:25,NEB-TF,220,
+GE 463,GE 463 (Geomatic Engineering),Geomatic Engineering,E. K. Forkuo/ E. V. S. Kwarten,GE-Y4,75,Thursday,10:30,12:25,PB001,300,
+MSE 455,MSE 455 (Materials Science and Engineering),Materials Science and Engineering,E. K. Arthur,MSE-Y4,85,Thursday,10:30,12:25,PB014,220,M_THU_1030_PB014_MSE455
+MSE 455,MSE 455 (Metallurgical Engineering),Metallurgical Engineering,E. K. Arthur,METE-Y4,70,Thursday,10:30,12:25,PB014,220,M_THU_1030_PB014_MSE455
+PE 453,PE 453 Engineering Laboratory (Petroleum Engineering),Petroleum Engineering,All Academic Staff,PE-Y4,95,Thursday,10:30,12:25,LAB,200,
+AME 467,AME 467 (Automobile Engineering),Automobile Engineering,S. A. Frimpong,AME-Y4,60,Thursday,11:30,13:55,PB012,220,
+ME 499,ME 499 (Aerospace Engineering),Aerospace Engineering,L.D. Mensah,AERO-Y4,65,Thursday,13:00,14:55,N1,160,
+AE 451 (P),AE 451 Laboratory Practicals (Agricultural Engineering),Agricultural Engineering,S. K. Agodzo,AGE-Y4,70,Thursday,13:00,14:55,LAB,200,
+BME 461,BME 461 (Biomedical Engineering),Biomedical Engineering,P. Odame,BME-Y4,80,Thursday,13:00,14:55,304,160,
+COE 475,VLSI & Digital IC Design,Computer Engineering,E. K. Akowuah,CE-Y4,110,Thursday,13:00,14:55,PB214,220,
+GE 463 (P),GE 463 Laboratory Practicals (Geomatic Engineering),Geomatic Engineering,E. K. Forkuo/ E. V. S. Kwarten,GE-Y4,75,Thursday,13:00,17:55,PRACTICALS,250,
+IE 459,IE 459 (Industrial Engineering),Industrial Engineering,C. Asiedu,IE-Y4,65,Thursday,13:00,14:55,ROOM A,160,
+MME 473,MME 473 (Marine Engineering),Marine Engineering,M. N. Sackey,MME-Y4,55,Thursday,13:00,14:55,ROOM B,160,
+ME 453,ME 453 (Mechanical Engineering),Mechanical Engineering,Y.A.K. Fiagbe,ME-Y4,130,Thursday,13:00,14:55,NEB-TF,220,
+METE 451,METE 451 (Metallurgical Engineering),Metallurgical Engineering,B. Koomson,METE-Y4,70,Thursday,13:00,13:55,VCR,300,
+PCE 455,PCE 455 (Petrochemical Engineering),Petrochemical Engineering,E. Kwaw-Boateng,PCE-Y4,75,Thursday,13:00,14:55,ECR,220,
+PE 451,PE 451 (Petroleum Engineering),Petroleum Engineering,J.A. Quaye,PE-Y4,95,Thursday,13:00,14:55,206,160,
+CHE 457,CHE 457 Engineering Laboratory (Chemical Engineering),Chemical Engineering,J. K. Bonsu,CHE-Y4,95,Thursday,14:00,16:55,LAB,200,
+CE 467,CE 467 (Civil Engineering),Civil Engineering,Y.A. Tuffour/ D.A. Obeng,CEV-Y4,130,Thursday,14:00,14:55,PB012,220,
+GED 461,GED 461 (Geological Engineering),Geological Engineering,B. Ali,GED-Y4,70,Thursday,14:00,14:55,LT,250,
+AERO 491,AERO 491 Senior Engineering Project (Aerospace Engineering),Aerospace Engineering,G. Takyi,AERO-Y4,65,Thursday,15:00,16:55,ROOM A,160,
+MME 465,MME 465 (Marine Engineering),Marine Engineering,C. K. K. Sekyere,MME-Y4,55,Thursday,15:00,16:55,ROOM B,160,
+MSE 457,MSE 457 (Materials Science and Engineering),Materials Science and Engineering,F. O. Agyemang,MSE-Y4,85,Thursday,15:00,15:55,NEB-TF,220,M_THU_1500_NEBTF_MSE457
+MSE 457,MSE 457 (Metallurgical Engineering),Metallurgical Engineering,F. O. Agyemang,METE-Y4,70,Thursday,15:00,15:55,NEB-TF,220,M_THU_1500_NEBTF_MSE457
+CE 461,CE 461 (Civil Engineering),Civil Engineering,K.B. Nyarko/E. Appiah-Effah,CEV-Y4,130,Thursday,16:00,17:55,PB014,220,
+COE 453,Distributed Systems,Computer Engineering,E. Keelson,CE-Y4,110,Thursday,16:00,18:55,PB208,220,
+COE 475,VLSI & Digital IC Design,Electrical and Electronic Engineering,C. M. Adrah,EE-Y4,115,Thursday,16:00,17:55,NEB-TF,220,
+PE 455,PE 455 (Petroleum Engineering),Petroleum Engineering,W. Ampomah,PE-Y4,95,Thursday,16:00,16:55,NEB-FF2,220,
+AERO 483,AERO 483 (Aerospace Engineering),Aerospace Engineering,D.K. Oppong,AERO-Y4,65,Thursday,17:00,17:55,N1,160,
+AE 497,AE 497 Senior Engineering Project (Agricultural Engineering),Agricultural Engineering,All Academic Staff,AGE-Y4,70,Friday,08:00,16:55,PROJECT,300,
+BME 497,BME 497 Senior Engineering Project (Biomedical Engineering),Biomedical Engineering,All Staff,BME-Y4,80,Friday,08:00,14:55,PROJECT,300,
+CHE 453,CHE 453 Senior Engineering Project (Chemical Engineering),Chemical Engineering,All Lecturers,CHE-Y4,95,Friday,08:00,16:55,PROJECT,300,
+CE 479,CE 479 (Civil Engineering),Civil Engineering,F. Owusu-Nimo,CEV-Y4,130,Friday,08:00,09:55,ROOM B,160,
+COE 497,Final Year Design Project I,Computer Engineering,All Academic Staff,CE-Y4,110,Friday,08:00,12:25,PROJECT,300,
+EE 497,EE 497 Senior Engineering Project (Electrical and Electronic Engineering),Electrical and Electronic Engineering,All Lecturers,EE-Y4,115,Friday,08:00,16:55,PROJECT,300,
+GED 475,GED 475 (Geological Engineering),Geological Engineering,E. K. Appiah-Adjei,GED-Y4,70,Friday,08:00,11:25,303,160,
+GE 491,GE 491 Senior Engineering Project (Geomatic Engineering),Geomatic Engineering,All Lecturers,GE-Y4,75,Friday,08:00,17:55,PROJECT,300,
+MME 453,MME 453 Engineering Laboratory (Marine Engineering),Marine Engineering,Y. A. K. Fiagbe,MME-Y4,55,Friday,08:00,09:55,LAB,200,
+ME 455,ME 455 (Mechanical Engineering),Mechanical Engineering,P. Y. Andoh,ME-Y4,130,Friday,08:00,09:55,304,160,
+PCE 453,PCE 453 Senior Engineering Project (Petrochemical Engineering),Petrochemical Engineering,All Lecturers,PCE-Y4,75,Friday,08:00,09:55,PROJECT,300,
+TE 497,TE 497 Senior Engineering Project (Telecommunication Engineering),Telecommunication Engineering,All Staff,TE-Y4,80,Friday,08:00,16:55,PROJECT,300,
+AERO 497,AERO 497 Senior Engineering Project (Aerospace Engineering),Aerospace Engineering,All Academic Staff,AERO-Y4,65,Friday,09:00,17:55,PROJECT,300,
+MSE 497,MSE 497 Senior Engineering Project (Materials Science and Engineering),Materials Science and Engineering,All Lecturers,MSE-Y4,85,Friday,09:00,16:55,PROJECT,300,
+ME 453,ME 453 Engineering Laboratory (Automobile Engineering),Automobile Engineering,Y. A. K. Fiagbe,AME-Y4,60,Friday,10:30,13:55,LAB,200,
+CE 479,CE 479 (Civil Engineering),Civil Engineering,F. Owusu-Nimo,CEV-Y4,130,Friday,10:30,11:25,LT,250,
+IE 461,IE 461 (Industrial Engineering),Industrial Engineering,C. Asiedu,IE-Y4,65,Friday,10:30,12:25,ROOM B,160,
+MME 495,MME 495 (Marine Engineering),Marine Engineering,K. O. Amoabeng,MME-Y4,55,Friday,10:30,12:25,ROOM A,160,
+ME 471,ME 471 Engineering Laboratory (Mechanical Engineering),Mechanical Engineering,G.Y. Obeng,ME-Y4,130,Friday,10:30,12:25,LAB,200,
+PCE 453,PCE 453 (Petrochemical Engineering),Petrochemical Engineering,All Lecturers,PCE-Y4,75,Friday,10:30,12:25,PB212,220,
+PE 459,PE 459 (Petroleum Engineering),Petroleum Engineering,K. Sarkodie/L. Boampong,PE-Y4,95,Friday,10:30,12:25,PB014,220,
+CE 475,CE 475 (Civil Engineering),Civil Engineering,J.B. Osei/ V.M.K. Ampadu,CEV-Y4,130,Friday,11:30,13:55,N2,160,
+GED 457,GED 457 Senior Engineering Project (Geological Engineering),Geological Engineering,E.K. Appiah-Adjei/All Staff,GED-Y4,70,Friday,11:30,17:55,PROJECT,300,
+METE 497,METE 497 Senior Engineering Project (Metallurgical Engineering),Metallurgical Engineering,All Lecturers,METE-Y4,70,Friday,11:30,16:55,PROJECT,300,
+COE 475,VLSI & Digital IC Design,Computer Engineering,E. K. Akowuah,CE-Y4,110,Friday,13:00,14:55,PB020,220,
+PCE 453,PCE 453 Senior Engineering Project (Petrochemical Engineering),Petrochemical Engineering,All Lecturers,PCE-Y4,75,Friday,13:00,16:55,PROJECT,300,
+PE 451,PE 451 (Petroleum Engineering),Petroleum Engineering,J.A. Quaye,PE-Y4,95,Friday,13:00,13:55,PB012,220,
+AME 497,AME 497 Senior Engineering Project (Automobile Engineering),Automobile Engineering,All Lecturers,AME-Y4,60,Friday,14:00,18:55,PROJECT,300,
+CE 497,CE 497 Senior Engineering Project (Civil Engineering),Civil Engineering,E. Appiah-Effah/ F.N. Charkley,CEV-Y4,130,Friday,14:00,15:55,LT,250,
+ME 453,ME 453 Engineering Laboratory (Mechanical Engineering),Mechanical Engineering,Y.A.K. Fiagbe,ME-Y4,130,Friday,14:00,17:55,LAB,200,
+BME 497,BME 497 Senior Engineering Project (Biomedical Engineering),Biomedical Engineering,All Staff,BME-Y4,80,Friday,15:00,16:55,ENG AUDIT,1200,M_FRI_1500_ENGAUDIT_BME497
+COE 497,Final Year Design Project I,Computer Engineering,All Academic Staff,CE-Y4,110,Friday,15:00,16:55,ENG AUDIT,1200,M_FRI_1500_ENGAUDIT_BME497
+PE 457,PE 457 (Petroleum Engineering),Petroleum Engineering,S. Erzuah,PE-Y4,95,Friday,15:00,18:55,PB008,220,
+CE 495,CE 495 (Civil Engineering),Civil Engineering,All Staff,CEV-Y4,130,Friday,16:00,16:55,LT,250,
+MME 497,MME 497 Senior Engineering Project (Marine Engineering),Marine Engineering,All Lecturers,MME-Y4,55,Friday,16:00,18:55,PROJECT,300,

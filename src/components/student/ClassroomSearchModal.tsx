@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { Search, MapPin, Users, CheckCircle2, XCircle, Wind, Tv, Volume2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { MapPin, CheckCircle2, XCircle, Wind, Tv, Volume2 } from 'lucide-react';
 import { Classroom, DayOfWeek } from '../../types';
-import { useKNUSTStore } from '../../db/store';
-import { CAMPUS_DAYS, findClassroomAvailability } from '../../services/schedulingEngine';
+import { ClassroomAvailabilityResponse, useKNUSTStore } from '../../db/store';
+import { CAMPUS_DAYS } from '../../services/schedulingEngine';
 import { Modal } from '../common/Modal';
 
 interface ClassroomSearchModalProps {
@@ -29,46 +29,58 @@ export const ClassroomSearchModal: React.FC<ClassroomSearchModalProps> = ({
   onSelectClassroom,
   requiredCapacity = 0
 }) => {
-  const { context } = useKNUSTStore();
+  const { classrooms, checkClassroomAvailability } = useKNUSTStore();
   const [day, setDay] = useState<DayOfWeek>(initialDay);
   const [startTime, setStartTime] = useState(initialStartTime);
   const [endTime, setEndTime] = useState(initialEndTime);
   const [minCapacity, setMinCapacity] = useState(requiredCapacity || 0);
   const [buildingFilter, setBuildingFilter] = useState<string>('ALL');
+  const [availability, setAvailability] = useState<ClassroomAvailabilityResponse | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  const availability = findClassroomAvailability(
-    day,
-    startTime,
-    endTime,
-    minCapacity,
-    context
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+    setLoading(true);
+    checkClassroomAvailability({
+      day,
+      startTime,
+      endTime,
+      requiredCapacity: minCapacity
+    }).then(res => {
+      if (cancelled) return;
+      setLoading(false);
+      if (res.success && res.result) {
+        setAvailability(res.result);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, day, startTime, endTime, minCapacity]);
+
+  const buildings = Array.from(new Set(classrooms.map(c => c.building)));
+
+  const filteredAvailable = (availability?.availableClassrooms || []).filter(item =>
+    buildingFilter === 'ALL' ? true : item.classroom.building === buildingFilter
   );
 
-  const buildings = Array.from(new Set(context.classrooms.map(c => c.building)));
-
-  const filteredAvailable = availability.availableClassrooms.filter(item => {
-    if (buildingFilter !== 'ALL' && item.classroom.building !== buildingFilter) return false;
-    return true;
-  });
-
-  const filteredOccupied = availability.occupiedClassrooms.filter(item => {
-    if (buildingFilter !== 'ALL' && item.classroom.building !== buildingFilter) return false;
-    return true;
-  });
+  const filteredOccupied = (availability?.occupiedClassrooms || []).filter(item =>
+    buildingFilter === 'ALL' ? true : item.classroom.building === buildingFilter
+  );
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Classroom Availability & Venue Search"
-      subtitle="Find unoccupied lecture halls, check seat capacities, and locate study venues"
+      title="Hall & Classroom Availability"
+      subtitle="Check open lecture venues and seat capacities for teaching or makeup sessions"
       maxWidth="4xl"
     >
       <div className="space-y-4">
-        {/* Search controls */}
         <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
           <div>
-            <label className="font-semibold text-slate-700 block mb-1">Day of Week</label>
+            <label className="font-semibold text-slate-700 block mb-1">Day</label>
             <select
               value={day}
               onChange={(e) => setDay(e.target.value as DayOfWeek)}
@@ -99,20 +111,19 @@ export const ClassroomSearchModal: React.FC<ClassroomSearchModalProps> = ({
           </div>
 
           <div>
-            <label className="font-semibold text-slate-700 block mb-1">Min Capacity (Seats)</label>
+            <label className="font-semibold text-slate-700 block mb-1">Min Capacity</label>
             <input
               type="number"
               min="0"
               step="10"
               value={minCapacity}
               onChange={(e) => setMinCapacity(Number(e.target.value))}
-              placeholder="e.g. 100"
-              className="w-full bg-white border border-slate-300 rounded-lg p-2 font-medium"
+              className="w-full bg-white border border-slate-300 rounded-lg p-2 font-mono font-medium"
             />
           </div>
 
           <div>
-            <label className="font-semibold text-slate-700 block mb-1">Building / Block</label>
+            <label className="font-semibold text-slate-700 block mb-1">Building</label>
             <select
               value={buildingFilter}
               onChange={(e) => setBuildingFilter(e.target.value)}
@@ -126,83 +137,81 @@ export const ClassroomSearchModal: React.FC<ClassroomSearchModalProps> = ({
           </div>
         </div>
 
-        {/* Results summary stats */}
-        <div className="flex items-center gap-4 text-xs font-medium px-1">
-          <span className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            <span>{filteredAvailable.length} Available Rooms</span>
+        <div className="flex items-center gap-3 text-xs font-medium px-1">
+          <span className="inline-flex items-center gap-1.5 text-[#0F3D2E] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 tabular-nums">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>{filteredAvailable.length} Available</span>
           </span>
-          <span className="flex items-center gap-1.5 text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-            <XCircle className="w-4 h-4 text-slate-400" />
-            <span>{filteredOccupied.length} Currently Booked</span>
+          <span className="inline-flex items-center gap-1.5 text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200 tabular-nums">
+            <XCircle className="w-3.5 h-3.5 text-slate-400" />
+            <span>{filteredOccupied.length} Occupied</span>
           </span>
         </div>
 
-        {/* Available Rooms Grid */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Available Rooms ({day} {startTime} - {endTime})
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Available Halls ({day} {startTime}–{endTime})
           </h4>
 
-          {filteredAvailable.length === 0 ? (
+          {loading ? (
+            <div className="p-8 text-center text-xs text-slate-400">Checking hall schedule...</div>
+          ) : filteredAvailable.length === 0 ? (
             <div className="p-6 bg-slate-50 rounded-xl text-center text-slate-400 text-xs border border-slate-200">
-              No classrooms available matching this time slot and capacity criteria.
+              No available halls match the selected time window and capacity.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
-              {filteredAvailable.map(({ classroom, fitsCapacity, excessSeats }) => (
+              {filteredAvailable.map(({ classroom, fitsCapacity }) => (
                 <div
                   key={classroom.id}
-                  className="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-xs transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-slate-200 bg-white flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                          <MapPin className="w-4 h-4 text-emerald-600" />
+                          <MapPin className="w-3.5 h-3.5 text-[#0F3D2E]" />
                           <span>{classroom.name}</span>
                         </div>
-                        <p className="text-xs text-slate-500">{classroom.building} ({classroom.floor || 'Ground'})</p>
+                        <p className="text-xs text-slate-500">{classroom.building}</p>
                       </div>
 
-                      <span className={`px-2 py-0.5 rounded-md font-mono text-xs font-bold ${
-                        fitsCapacity ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-                      }`}>
+                      <span
+                        className={`px-2 py-0.5 rounded font-mono text-xs font-semibold tabular-nums ${
+                          fitsCapacity ? 'bg-emerald-50 text-[#0F3D2E] border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
+                        }`}
+                      >
                         {classroom.capacity} seats
                       </span>
                     </div>
 
-                    {/* Features */}
                     <div className="flex items-center gap-3 mt-2.5 text-[11px] text-slate-500">
                       {classroom.hasAirConditioning && (
-                        <span className="flex items-center gap-1 text-sky-700" title="Air Conditioned">
-                          <Wind className="w-3.5 h-3.5" /> AC
+                        <span className="flex items-center gap-1">
+                          <Wind className="w-3 h-3" /> AC
                         </span>
                       )}
                       {classroom.hasProjector && (
-                        <span className="flex items-center gap-1 text-emerald-700" title="Projector Equipped">
-                          <Tv className="w-3.5 h-3.5" /> Projector
+                        <span className="flex items-center gap-1">
+                          <Tv className="w-3 h-3" /> Projector
                         </span>
                       )}
                       {classroom.hasAudioSystem && (
-                        <span className="flex items-center gap-1 text-purple-700" title="PA Sound System">
-                          <Volume2 className="w-3.5 h-3.5" /> PA Audio
+                        <span className="flex items-center gap-1">
+                          <Volume2 className="w-3 h-3" /> Audio
                         </span>
                       )}
                     </div>
-
-                    {classroom.notes && (
-                      <p className="text-[11px] text-slate-400 mt-1 italic line-clamp-1">{classroom.notes}</p>
-                    )}
                   </div>
 
                   {onSelectClassroom && (
                     <button
+                      type="button"
                       onClick={() => {
                         onSelectClassroom(classroom);
                         onClose();
                       }}
-                      className="mt-3 w-full py-1.5 bg-emerald-700 text-white font-semibold text-xs rounded-lg hover:bg-emerald-800 transition-colors cursor-pointer"
+                      className="mt-3 w-full py-1.5 bg-[#0F3D2E] text-white font-semibold text-xs rounded-lg hover:bg-[#134E3A] transition-colors cursor-pointer"
                     >
                       Select {classroom.name}
                     </button>
@@ -213,26 +222,24 @@ export const ClassroomSearchModal: React.FC<ClassroomSearchModalProps> = ({
           )}
         </div>
 
-        {/* Occupied Rooms Collapsible Section */}
         {filteredOccupied.length > 0 && (
           <div className="space-y-2 pt-2 border-t border-slate-200">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Occupied Rooms During This Slot ({filteredOccupied.length})
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Booked During Slot ({filteredOccupied.length})
             </h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
-              {filteredOccupied.map(({ classroom, courseCodes, lecturerName, occupiedBy }) => (
-                <div key={classroom.id} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-xs flex items-center justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1">
+              {filteredOccupied.map(({ classroom, courseCodes, occupiedBy }) => (
+                <div
+                  key={classroom.id}
+                  className="p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-xs flex items-center justify-between"
+                >
                   <div>
-                    <span className="font-bold text-slate-800">{classroom.name}</span>
-                    <span className="text-slate-500 text-[11px] ml-1.5">({classroom.building})</span>
-                    <div className="text-slate-600 font-medium text-[11px] mt-0.5">
-                      Booked by: <span className="font-semibold text-slate-900">{courseCodes.join('/')}</span>
-                    </div>
+                    <span className="font-semibold text-slate-800">{classroom.name}</span>
+                    <div className="text-slate-600 text-[11px]">{courseCodes.join('/')}</div>
                   </div>
-                  <div className="text-right text-[11px] text-slate-500">
-                    <div>{occupiedBy.startTime}-{occupiedBy.endTime}</div>
-                    <div className="truncate max-w-[120px]">{lecturerName}</div>
-                  </div>
+                  <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                    {occupiedBy.startTime}–{occupiedBy.endTime}
+                  </span>
                 </div>
               ))}
             </div>
