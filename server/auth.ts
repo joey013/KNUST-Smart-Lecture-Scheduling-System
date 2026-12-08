@@ -3,26 +3,28 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * KNUST Smart Class Scheduling System - Server Authentication & Session ID Registry
- * Implements scrypt passcode hashing, constant-time Session ID verification,
- * opaque bearer tokens, and strict server-side RBAC.
+ * Supports both persistent Node servers (AI Studio / Railway) and stateless serverless
+ * functions (Vercel) via HMAC-SHA256 signed bearer tokens and seeded Session IDs.
  */
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Lecturer, StudentGroup, UserRole } from '../src/types';
+import { IS_VERCEL, resolveDataDir } from './storagePaths';
 
 export interface SessionIdRecord {
   entityId: string;
   role: 'STUDENT' | 'LECTURER';
-  code: string; // Display/label e.g. "CE-Y2" or "Prof. Kwame Boateng"
+  code: string;
   departmentId: string;
-  sessionId: string; // e.g. "STU-CEY2-9F3A1C" or "LEC-BOATENG-4B8E2D"
+  sessionId: string;
   createdAt: string;
   rotatedAt?: string;
 }
 
 interface PersistedAuthState {
+  tokenSecret?: string;
   adminSalt?: string;
   adminHash?: string;
   adminClaimedAt?: string;
@@ -41,7 +43,7 @@ export interface ActiveAuthSession {
   expiresAt: number;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = resolveDataDir();
 const AUTH_FILE = path.resolve(DATA_DIR, 'auth-state.json');
 
 if (!AUTH_FILE.startsWith(DATA_DIR + path.sep)) {
@@ -62,41 +64,101 @@ function constantTimeStringEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
-function generateSessionIdCode(prefix: 'STU' | 'LEC', rawLabel: string): string {
-  const slug = rawLabel
-    .toUpperCase()
-    .replace(/[^A-Z0-9]+/g, '')
-    .slice(0, 8) || 'USER';
+function resolveDeploymentSeed(persistedSecret?: string): string {
+  const envSecret = (process.env.SESSION_SECRET || '').trim();
+  if (envSecret.length >= 16) return envSecret;
+
+  if (!IS_VERCEL && persistedSecret && persistedSecret.length >= 32) {
+    return persistedSecret;
+  }
+
+  if (IS_VERCEL) {
+    // Stable across serverless lambdas within the Vercel project without requiring manual env setup
+    const vercelIdentity =
+      process.env.VERCEL_PROJECT_ID ||
+      process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+      process.env.VERCEL_GIT_REPO_ID ||
+      process.env.VERCEL_URL ||
+      process.env.VERCEL_DEPLOYMENT_ID ||
+      process.env.ADMIN_ACCESS_CODE;
+    if (vercelIdentity) {
+      return crypto
+        .createHash('sha256')
+        .update(`knust-coe-vercel:${vercelIdentity}`)
+        .digest('hex');
+    }
+  }
+
+  if (persistedSecret && persistedSecret.length >= 32) {
+    return persistedSecret;
+  }
+
+  return crypto.randomBytes(32).toString('hex');
+}
+
+function generateDeterministicSessionId(
+  prefix: 'STU' | 'LEC',
+  rawLabel: string,
+  entityId: string,
+  seedKey: string
+): string {
+  const slug =
+    rawLabel
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g, '')
+      .slice(0, 8) || 'USER';
+  const entropy = crypto
+    .createHmac('sha256', seedKey)
+    .update(`${prefix}:${entityId}`)
+    .digest('hex')
+    .slice(0, 6)
+    .toUpperCase();
+  return `${prefix}-${slug}-${entropy}`;
+}
+
+function generateRandomSessionId(prefix: 'STU' | 'LEC', rawLabel: string): string {
+  const slug =
+    rawLabel
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g, '')
+      .slice(0, 8) || 'USER';
   const entropy = crypto.randomBytes(3).toString('hex').toUpperCase();
   return `${prefix}-${slug}-${entropy}`;
 }
 
 export class AuthManager {
   private state: PersistedAuthState;
-  private activeTokens = new Map<string, ActiveAuthSession>();
+  private signingKey: string;
+  private revokedTokens = new Set<string>();
   private loginAttempts = new Map<string, { count: number; resetAt: number }>();
 
   constructor(initialGroups: StudentGroup[], initialLecturers: Lecturer[]) {
     this.state = this.loadState();
+    this.signingKey = resolveDeploymentSeed(this.state.tokenSecret);
+    if (!this.state.tokenSecret && !IS_VERCEL) {
+      this.state.tokenSecret = this.signingKey;
+      this.saveState();
+    }
     this.syncEntities(initialGroups, initialLecturers);
   }
 
   private loadState(): PersistedAuthState {
-    ensureDataDir();
-    if (fs.existsSync(AUTH_FILE)) {
-      try {
+    try {
+      ensureDataDir();
+      if (fs.existsSync(AUTH_FILE)) {
         const raw = fs.readFileSync(AUTH_FILE, 'utf8');
         const parsed = JSON.parse(raw) as Partial<PersistedAuthState>;
         return {
+          tokenSecret: parsed.tokenSecret,
           adminSalt: parsed.adminSalt,
           adminHash: parsed.adminHash,
           adminClaimedAt: parsed.adminClaimedAt,
           studentSessions: parsed.studentSessions || {},
           lecturerSessions: parsed.lecturerSessions || {}
         };
-      } catch {
-        // Recover gracefully with fresh auth state
       }
+    } catch {
+      // Recover gracefully with fresh auth state
     }
     return {
       studentSessions: {},
@@ -105,10 +167,20 @@ export class AuthManager {
   }
 
   private saveState() {
-    ensureDataDir();
-    const tmpFile = `${AUTH_FILE}.tmp`;
-    fs.writeFileSync(tmpFile, JSON.stringify(this.state, null, 2), { mode: 0o600 });
-    fs.renameSync(tmpFile, AUTH_FILE);
+    try {
+      ensureDataDir();
+      const tmpFile = `${AUTH_FILE}.tmp`;
+      fs.writeFileSync(tmpFile, JSON.stringify(this.state, null, 2), { mode: 0o600 });
+      fs.renameSync(tmpFile, AUTH_FILE);
+    } catch {
+      // Ignore read-only filesystem errors if storage is ephemeral
+    }
+  }
+
+  private signSessionToken(payload: Omit<ActiveAuthSession, 'token'>): string {
+    const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+    const sig = crypto.createHmac('sha256', this.signingKey).update(encoded).digest('base64url');
+    return `${encoded}.${sig}`;
   }
 
   public syncEntities(groups: StudentGroup[], lecturers: Lecturer[], pruneRemoved = false) {
@@ -119,11 +191,6 @@ export class AuthManager {
       for (const entityId of Object.keys(this.state.studentSessions)) {
         if (!activeGroupIds.has(entityId)) {
           delete this.state.studentSessions[entityId];
-          for (const [token, sess] of this.activeTokens.entries()) {
-            if (sess.role === 'STUDENT' && sess.entityId === entityId) {
-              this.activeTokens.delete(token);
-            }
-          }
           changed = true;
         }
       }
@@ -132,11 +199,6 @@ export class AuthManager {
       for (const entityId of Object.keys(this.state.lecturerSessions)) {
         if (!activeLecturerIds.has(entityId)) {
           delete this.state.lecturerSessions[entityId];
-          for (const [token, sess] of this.activeTokens.entries()) {
-            if (sess.role === 'LECTURER' && sess.entityId === entityId) {
-              this.activeTokens.delete(token);
-            }
-          }
           changed = true;
         }
       }
@@ -149,7 +211,7 @@ export class AuthManager {
           role: 'STUDENT',
           code: `${g.code} (${g.name})`,
           departmentId: g.departmentId,
-          sessionId: generateSessionIdCode('STU', g.code),
+          sessionId: generateDeterministicSessionId('STU', g.code, g.id, this.signingKey),
           createdAt: new Date().toISOString()
         };
         changed = true;
@@ -167,7 +229,12 @@ export class AuthManager {
           role: 'LECTURER',
           code: `${l.title ? l.title + ' ' : ''}${l.fullName}`.trim(),
           departmentId: l.departmentId,
-          sessionId: generateSessionIdCode('LEC', l.fullName.split(' ').pop() || l.id),
+          sessionId: generateDeterministicSessionId(
+            'LEC',
+            l.fullName.split(' ').pop() || l.id,
+            l.id,
+            this.signingKey
+          ),
           createdAt: new Date().toISOString()
         };
         changed = true;
@@ -253,25 +320,32 @@ export class AuthManager {
     this.loginAttempts.delete(clientKey);
   }
 
-  public loginWithAdminPasscode(passcode: string): { success: boolean; session?: ActiveAuthSession; error?: string } {
+  public loginWithAdminPasscode(passcode: string): {
+    success: boolean;
+    session?: ActiveAuthSession;
+    needsSetup?: boolean;
+    error?: string;
+  } {
     if (!this.isAdminConfigured()) {
-      return { success: false, error: 'Administrator setup required before signing in.' };
+      return {
+        success: false,
+        needsSetup: true,
+        error: 'Administrator setup required before signing in.'
+      };
     }
     if (!this.verifyAdminPasscode(passcode)) {
       return { success: false, error: 'Invalid administrator passcode.' };
     }
-    const token = crypto.randomBytes(32).toString('hex');
     const now = Date.now();
-    const session: ActiveAuthSession = {
-      token,
+    const payload: Omit<ActiveAuthSession, 'token'> = {
       role: 'ADMIN',
       entityId: 'admin-1',
       displayName: 'College Academic Affairs Administrator',
       createdAt: now,
       expiresAt: now + SESSION_TTL_MS
     };
-    this.activeTokens.set(token, session);
-    return { success: true, session };
+    const token = this.signSessionToken(payload);
+    return { success: true, session: { token, ...payload } };
   }
 
   public loginWithSessionId(
@@ -308,10 +382,8 @@ export class AuthManager {
       };
     }
 
-    const token = crypto.randomBytes(32).toString('hex');
     const now = Date.now();
-    const session: ActiveAuthSession = {
-      token,
+    const payload: Omit<ActiveAuthSession, 'token'> = {
       role: matchedRecord.role,
       entityId: matchedRecord.entityId,
       displayName: matchedRecord.code,
@@ -320,24 +392,61 @@ export class AuthManager {
       createdAt: now,
       expiresAt: now + SESSION_TTL_MS
     };
-    this.activeTokens.set(token, session);
-    return { success: true, session };
+    const token = this.signSessionToken(payload);
+    return { success: true, session: { token, ...payload } };
   }
 
   public verifyToken(token: string | undefined): ActiveAuthSession | null {
-    if (!token) return null;
-    const session = this.activeTokens.get(token);
-    if (!session) return null;
-    if (Date.now() > session.expiresAt) {
-      this.activeTokens.delete(token);
+    if (!token || this.revokedTokens.has(token)) return null;
+    const dotIndex = token.indexOf('.');
+    if (dotIndex <= 0) return null;
+
+    const encoded = token.slice(0, dotIndex);
+    const providedSig = token.slice(dotIndex + 1);
+    const expectedSig = crypto
+      .createHmac('sha256', this.signingKey)
+      .update(encoded)
+      .digest('base64url');
+
+    const bufProvided = Buffer.from(providedSig, 'utf8');
+    const bufExpected = Buffer.from(expectedSig, 'utf8');
+    if (bufProvided.length !== bufExpected.length || !crypto.timingSafeEqual(bufProvided, bufExpected)) {
       return null;
     }
-    return session;
+
+    try {
+      const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as Omit<
+        ActiveAuthSession,
+        'token'
+      >;
+      if (!payload || typeof payload.expiresAt !== 'number' || Date.now() > payload.expiresAt) {
+        return null;
+      }
+
+      if (payload.role === 'STUDENT') {
+        const rec = this.state.studentSessions[payload.entityId];
+        if (!rec || (payload.sessionIdHint && rec.sessionId !== payload.sessionIdHint)) {
+          return null;
+        }
+      } else if (payload.role === 'LECTURER') {
+        const rec = this.state.lecturerSessions[payload.entityId];
+        if (!rec || (payload.sessionIdHint && rec.sessionId !== payload.sessionIdHint)) {
+          return null;
+        }
+      }
+
+      return { token, ...payload };
+    } catch {
+      return null;
+    }
   }
 
   public revokeToken(token: string | undefined) {
     if (token) {
-      this.activeTokens.delete(token);
+      this.revokedTokens.add(token);
+      if (this.revokedTokens.size > 5000) {
+        this.revokedTokens.clear();
+      }
     }
   }
 
@@ -357,16 +466,9 @@ export class AuthManager {
     if (!existing) return null;
 
     const label = role === 'STUDENT' ? existing.code.split(' ')[0] : existing.code.split(' ').pop() || entityId;
-    existing.sessionId = generateSessionIdCode(role === 'STUDENT' ? 'STU' : 'LEC', label);
+    existing.sessionId = generateRandomSessionId(role === 'STUDENT' ? 'STU' : 'LEC', label);
     existing.rotatedAt = new Date().toISOString();
     this.saveState();
-
-    // Revoke active tokens belonging to this entity when their Session ID is rotated
-    for (const [token, sess] of this.activeTokens.entries()) {
-      if (sess.role === role && sess.entityId === entityId) {
-        this.activeTokens.delete(token);
-      }
-    }
 
     return existing;
   }

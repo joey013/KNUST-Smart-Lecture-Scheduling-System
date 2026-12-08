@@ -45,6 +45,7 @@ import {
   validateCsvRows
 } from '../src/services/csvParser';
 import { ActiveAuthSession, AuthManager } from './auth';
+import { resolveDataDir, resolveDraft4CsvPath } from './storagePaths';
 
 export interface ServerStoreData {
   departments: Department[];
@@ -57,9 +58,8 @@ export interface ServerStoreData {
   auditHistory: SchedulingHistoryRecord[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = resolveDataDir();
 const STORE_FILE = path.resolve(DATA_DIR, 'schedule-store.json');
-const DRAFT4_CSV_PATH = path.resolve(process.cwd(), 'public', 'KNUST_CoE_Draft4_First_Semester_2026_2027.csv');
 
 if (!STORE_FILE.startsWith(DATA_DIR + path.sep)) {
   throw new Error('Invalid store file path.');
@@ -100,11 +100,11 @@ export class ServerScheduleStore {
   }
 
   private loadStore(): ServerStoreData {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
-    }
-    if (fs.existsSync(STORE_FILE)) {
-      try {
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+      }
+      if (fs.existsSync(STORE_FILE)) {
         const raw = fs.readFileSync(STORE_FILE, 'utf8');
         const parsed = JSON.parse(raw) as Partial<ServerStoreData>;
         if (parsed.departments && parsed.lectureSessions && parsed.classrooms) {
@@ -119,22 +119,76 @@ export class ServerScheduleStore {
             auditHistory: Array.isArray(parsed.auditHistory) ? parsed.auditHistory : INITIAL_AUDIT_HISTORY
           };
         }
+      }
+    } catch {
+      // Fall through to fresh initialization
+    }
+
+    // Automatically bootstrap from Official Draft 4 CSV when available on fresh startup
+    const draft4Path = resolveDraft4CsvPath();
+    if (draft4Path) {
+      try {
+        const csvText = fs.readFileSync(draft4Path, 'utf8');
+        const { headers, rows } = parseCsvText(csvText);
+        if (headers.length > 0 && rows.length > 0) {
+          const mapping = autoDetectColumnMapping(headers);
+          const emptyCtx: SchedulingContext = {
+            sessions: [],
+            classrooms: [],
+            lecturers: [],
+            studentGroups: [],
+            courses: [],
+            departments: []
+          };
+          const validationItems = validateCsvRows(rows, mapping, emptyCtx);
+          const conversion = convertCsvToSessions(validationItems, emptyCtx, {
+            freshCatalog: true
+          });
+          if (conversion.sessions.length > 0) {
+            const bootData: ServerStoreData = {
+              departments: dedupeById(conversion.createdDepartments, INITIAL_DEPARTMENTS),
+              studentGroups: dedupeById(conversion.createdStudentGroups, INITIAL_STUDENT_GROUPS),
+              courses: dedupeById(conversion.createdCourses, INITIAL_COURSES),
+              lecturers: dedupeById(conversion.createdLecturers, INITIAL_LECTURERS),
+              classrooms: dedupeById(conversion.createdClassrooms, INITIAL_CLASSROOMS),
+              lectureSessions: dedupeById(conversion.sessions, []),
+              notifications: [],
+              auditHistory: [
+                {
+                  id: `hist-boot-${Date.now()}`,
+                  sessionId: 'draft4-bootstrap',
+                  action: 'IMPORT',
+                  timestamp: new Date().toISOString(),
+                  performedBy: { id: 'system', name: 'College Academic Affairs', role: 'ADMIN' },
+                  details: `Auto-loaded Official Draft 4 timetable (${conversion.sessions.length} lecture sessions across ${conversion.createdStudentGroups.length} cohorts).`
+                }
+              ]
+            };
+            this.saveStore(bootData);
+            return bootData;
+          }
+        }
       } catch {
-        // Fall through to initial dataset
+        // Fallback to sample dataset if CSV bootstrap fails
       }
     }
+
     const fresh = createInitialDataset();
     this.saveStore(fresh);
     return fresh;
   }
 
   private saveStore(target: ServerStoreData = this.data) {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+      }
+      const tmpFile = `${STORE_FILE}.tmp`;
+      fs.writeFileSync(tmpFile, JSON.stringify(target), { mode: 0o600 });
+      fs.renameSync(tmpFile, STORE_FILE);
+    } catch {
+      // Ignore read-only filesystem errors in stateless deployments
     }
-    const tmpFile = `${STORE_FILE}.tmp`;
-    fs.writeFileSync(tmpFile, JSON.stringify(target), { mode: 0o600 });
-    fs.renameSync(tmpFile, STORE_FILE);
   }
 
   public getContext(): SchedulingContext {
@@ -776,10 +830,11 @@ export class ServerScheduleStore {
   }
 
   public importOfficialDraft4(auth: ActiveAuthSession) {
-    if (!fs.existsSync(DRAFT4_CSV_PATH)) {
+    const draft4Path = resolveDraft4CsvPath();
+    if (!draft4Path) {
       return { success: false, error: 'Official Draft 4 CSV file was not found on the server.' };
     }
-    const csvText = fs.readFileSync(DRAFT4_CSV_PATH, 'utf8');
+    const csvText = fs.readFileSync(draft4Path, 'utf8');
     return this.commitImportedCsv(csvText, undefined, true, auth);
   }
 

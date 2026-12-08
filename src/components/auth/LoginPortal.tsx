@@ -93,7 +93,11 @@ export const LoginPortal: React.FC = () => {
     }
     const res = await loginWithAdminPasscode(adminPasscode);
     if (!res.success) {
-      setErrorMsg(res.error || 'Invalid administrator passcode.');
+      if (res.needsSetup) {
+        setErrorMsg(null);
+      } else {
+        setErrorMsg(res.error || 'Invalid administrator passcode.');
+      }
     }
   };
 

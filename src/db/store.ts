@@ -173,6 +173,9 @@ class KNUSTClientStore {
     });
     if (!res.ok || !res.body.token || !res.body.user) {
       this.isLoading = false;
+      if (res.body.error && res.body.error.toLowerCase().includes('already configured')) {
+        this.adminConfigured = true;
+      }
       this.notify();
       return { success: false, error: res.body.error || 'Failed to configure administrator passcode.' };
     }
@@ -185,17 +188,24 @@ class KNUSTClientStore {
     return { success: true };
   }
 
-  public async loginWithAdminPasscode(passcode: string): Promise<{ success: boolean; error?: string }> {
+  public async loginWithAdminPasscode(passcode: string): Promise<{ success: boolean; needsSetup?: boolean; error?: string }> {
     this.isLoading = true;
     this.notify();
-    const res = await this.apiFetch<{ token?: string; user?: AuthUser; error?: string }>('/api/auth/login', {
+    const res = await this.apiFetch<{ token?: string; user?: AuthUser; needsSetup?: boolean; error?: string }>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({ mode: 'ADMIN', passcode })
     });
     if (!res.ok || !res.body.token || !res.body.user) {
       this.isLoading = false;
+      if (res.body.needsSetup) {
+        this.adminConfigured = false;
+      }
       this.notify();
-      return { success: false, error: res.body.error || 'Invalid administrator passcode.' };
+      return {
+        success: false,
+        needsSetup: res.body.needsSetup,
+        error: res.body.error || 'Invalid administrator passcode.'
+      };
     }
     this.token = res.body.token;
     this.user = res.body.user;
