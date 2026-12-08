@@ -135,7 +135,7 @@ export class AuthManager {
   constructor(initialGroups: StudentGroup[], initialLecturers: Lecturer[]) {
     this.state = this.loadState();
     this.signingKey = resolveDeploymentSeed(this.state.tokenSecret);
-    if (!this.state.tokenSecret && !IS_VERCEL) {
+    if (!this.state.tokenSecret) {
       this.state.tokenSecret = this.signingKey;
       this.saveState();
     }
